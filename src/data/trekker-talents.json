@@ -1917,6 +1917,143 @@
       ]
     }
   ],
+  "121": [
+    {
+      "tier": 1,
+      "name": "Dependable Sister",
+      "desc": "When Kaede deals Skill DMG, increases the Ignis DMG taken by the target by <color=#0abec5>7%</color> for 12s, stacking up to 4 times.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "100"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1150"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Crit DMG",
+          "value": "6%"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "A Tipsy Midnight",
+      "desc": "If the Main Trekker has a shield, increases all of Kaede's DMG multipliers by <color=#0abec5>21%</color>.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "100"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1150"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Crit DMG",
+          "value": "6%"
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "Meticulous Budgeting",
+      "desc": "When any Trekker inflicts Ignis Mark on a target, increases Ignis Trekkers' ATK in the squad by <color=#0abec5>16.6%</color> for 15s.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "100"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1150"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Crit DMG",
+          "value": "6%"
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "name": "Stay Prepared",
+      "desc": "Increases Ignis DMG Kaede deals to elite or higher-tier targets by <color=#0abec5>30%</color>.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "100"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1150"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Crit DMG",
+          "value": "6%"
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "name": "Thrifty Homemaking",
+      "desc": "When an Ignis Trekker in the squad lands a crit hit, increases the target's Ignis DMG taken by <color=#0abec5>3.2%</color> for 10s, up to 6 stacks.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "100"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1150"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Crit DMG",
+          "value": "6%"
+        }
+      ]
+    }
+  ],
   "123": [
     {
       "tier": 1,

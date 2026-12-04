@@ -259,7 +259,7 @@ describe('character combat skills and potential brief descriptions', () => {
   it('all 41 characters have cooldowns and ultimate energy in character-combat.json', async () => {
     const combat = (await import('../../data/character-combat.json', { with: { type: 'json' } })).default as Record<string, any>;
     const ids = Object.keys(combat);
-    assert.strictEqual(ids.length, 42);
+    assert.strictEqual(ids.length, 43);
 
     for (const id of ids) {
       const c = combat[id];
@@ -292,7 +292,7 @@ describe('character combat skills and potential brief descriptions', () => {
   it('all 41 characters have briefDesc on potentials in potentials-db.json', async () => {
     const potentialsDb = (await import('../../data/potentials-db.json', { with: { type: 'json' } })).default as Record<string, any[]>;
     const ids = Object.keys(potentialsDb);
-    assert.strictEqual(ids.length, 42);
+    assert.strictEqual(ids.length, 43);
 
     for (const id of ids) {
       const pots = potentialsDb[id];

@@ -195,6 +195,20 @@
     "class": "Versatile",
     "attackType": "Ranged"
   },
+  "121": {
+    "id": 121,
+    "name": {
+      "EN": "Kaede",
+      "KR": "카에데",
+      "JP": "カエデ",
+      "CN": "枫",
+      "TW": "楓"
+    },
+    "star": 5,
+    "element": "Ignis",
+    "class": "Versatile",
+    "attackType": "Melee"
+  },
   "123": {
     "id": 123,
     "name": {

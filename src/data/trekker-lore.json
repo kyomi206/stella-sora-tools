@@ -209,6 +209,21 @@
       "cn": ""
     }
   },
+  "121": {
+    "name": "Kaede",
+    "profile": "\"It's so nice to meet you, Boss. My friends haven't been too much trouble, right?\"",
+    "birthday": "October 21st",
+    "address": "Petal Bloom Camp, Eastern Forest, Philae Outskirts",
+    "weapon": "Sword & Shield",
+    "experience": "3 years",
+    "style": "Steady",
+    "faction": "Petal Bloom",
+    "skillsText": "Part-time jobs, logistics, headpats",
+    "voiceActor": {
+      "jp": "村田綾香 (Ayaka Murata)",
+      "cn": "苏子芜 (Su Ziwu)"
+    }
+  },
   "123": {
     "name": "Ann",
     "profile": "\"Coco the Firefang is Ann's best friend. Wind is also Ann's friend. With help from these friends, Ann is the fastest Trekker around.\"",
@@ -1257,6 +1272,21 @@
     "voiceActor": {
       "jp": "三浦千幸 (Chiyuki Miura)",
       "cn": "苗子 (Miao Zi)"
+    }
+  },
+  "Kaede": {
+    "name": "Kaede",
+    "profile": "\"It's so nice to meet you, Boss. My friends haven't been too much trouble, right?\"",
+    "birthday": "October 21st",
+    "address": "Petal Bloom Camp, Eastern Forest, Philae Outskirts",
+    "weapon": "Sword & Shield",
+    "experience": "3 years",
+    "style": "Steady",
+    "faction": "Petal Bloom",
+    "skillsText": "Part-time jobs, logistics, headpats",
+    "voiceActor": {
+      "jp": "村田綾香 (Ayaka Murata)",
+      "cn": "苏子芜 (Su Ziwu)"
     }
   }
 }

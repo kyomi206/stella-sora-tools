@@ -1115,6 +1115,92 @@
       "energy": 285
     }
   },
+  "121": {
+    "id": 121,
+    "name": "Kaede",
+    "star": 5,
+    "element": "Ignis",
+    "class": "Versatile",
+    "stats": {
+      "1": {
+        "atk": 114,
+        "hp": 1335,
+        "vul": 0,
+        "def": 190
+      },
+      "70": {
+        "atk": 5565,
+        "hp": 65612,
+        "vul": 0,
+        "def": 190
+      },
+      "80": {
+        "atk": 7086,
+        "hp": 83547,
+        "vul": 0,
+        "def": 190
+      },
+      "90": {
+        "atk": 7426,
+        "hp": 87563,
+        "vul": 0,
+        "def": 190
+      }
+    },
+    "normalAtk": {
+      "name": "Ember Barrage",
+      "desc": "Transforms the short sword to deal DMG multiple times.\nStrike 1: Deals <color=#fb8037>&Param1&</color> and <color=#fb8037>&Param2&</color> of ATK as Ignis Auto Attack DMG.\nStrike 2: Deals <color=#fb8037>&Param3&</color> of ATK as Ignis Auto Attack DMG.\nStrike 3: Deals <color=#fb8037>&Param4&</color> of ATK as Ignis Auto Attack DMG.",
+      "params": [
+        "39%/45%/51%/69%/74%/80%/91%/95%/100%/110%/118%/125%/132%",
+        "43%/49%/56%/75%/81%/87%/99%/104%/109%/120%/129%/136%/144%",
+        "48%/55%/63%/84%/91%/98%/111%/117%/123%/135%/145%/153%/162%",
+        "51%/59%/66%/89%/96%/104%/118%/124%/130%/143%/153%/162%/171%"
+      ],
+      "icon": "12101_Normal",
+      "energyLimit": 10.368
+    },
+    "skill": {
+      "name": "Crimson Slam",
+      "desc": "Kaede fiercely bashes enemies with her shield, dealing <color=#fb8037>&Param2&</color> of ATK as AoE Ignis Skill DMG. The hit can trigger ##Ignis Mark#1016#, generating Flamebloom: deals <color=#fb8037>&Param5&</color> of ATK as AoE Ignis Mark DMG and applies ##Ember Stamen#4062#.\nWhen the shield attack deals DMG, Kaede gains ##Emberheat#4058#.\nAt 2 stacks of ##Emberheat#4058#, her next Main Skill is replaced with Crimson Slam: Blazing.\nWhen casting Crimson Slam: Blazing, Kaede raises her shield, gaining a shield equal to <color=#fb8037>&Param1&</color> of Max Base HP that lasts 8s, and fiercely bashes enemies, dealing <color=#fb8037>&Param3&</color> of ATK as AoE Ignis Skill DMG. She then unleashes Blazing Cleave on enemies, unfolding her greatsword for an all-out strike that deals <color=#fb8037>&Param4&</color> of ATK as AoE Ignis Auto Attack DMG.\nCasting Crimson Slam: Blazing converts all ##Emberheat#4058# into ##Searing Flame#4059#.",
+      "params": [
+        "8.9%/10.2%/11.6%/15.6%/16.8%/18.1%/20.6%/21.6%/22.7%/25%/26.7%/28.3%/30%",
+        "104%/120%/136%/183%/197%/212%/241%/254%/266%/293%/313%/332%/351%",
+        "209%/240%/272%/366%/395%/424%/483%/508%/533%/585%/627%/664%/702%",
+        "113%/129%/146%/197%/213%/228%/260%/273%/287%/315%/338%/358%/378%",
+        "28%/36%/45%/53%/61%/70%/78%/86%/95%",
+        "ATK",
+        "-2%",
+        3
+      ],
+      "icon": "12101_Skill_Main",
+      "energyLimit": 25.1868,
+      "cooldown": "4s"
+    },
+    "supportSkill": {
+      "name": "Ember Sanctuary",
+      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhen ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and applying ##Ignis Mark: Sacred Flame#2013#.",
+      "params": [
+        "429%/493%/557%/750%/810%/870%/990%/1041%/1093%/1200%/1286%/1363%/1440%",
+        12,
+        "57%/66%/74%/100%/108%/116%/132%/139%/146%/160%/171%/182%/192%"
+      ],
+      "icon": "12101_Skill_Support",
+      "cooldown": "16s"
+    },
+    "ultimate": {
+      "name": "Wheelspin Wildfire",
+      "desc": "Kaede unfolds her shield and hurls it forward, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Ultimate DMG to enemies along its path.\nThe shield rapidly grows and drifts slowly onward, dealing <color=#fb8037>&Param2&</color> of ATK as Ignis Ultimate DMG every 0.5s for 8s.\nKaede then detonates the shield, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Ultimate DMG, and fires 4 Wheelblades at random enemies, dealing <color=#fb8037>&Param4&</color> of ATK as Ignis Ultimate DMG.",
+      "params": [
+        "88%/101%/114%/153%/166%/178%/202%/213%/224%/245%/263%/279%/295%",
+        "51%/59%/66%/89%/96%/103%/118%/124%/130%/142%/153%/162%/171%",
+        "135%/155%/175%/236%/254%/273%/311%/327%/343%/377%/404%/428%/452%",
+        "43%/49%/56%/75%/81%/87%/99%/104%/109%/120%/129%/136%/144%"
+      ],
+      "icon": "12101_Ultra",
+      "cooldown": "30s",
+      "energy": 285
+    }
+  },
   "123": {
     "id": 123,
     "name": "Ann",

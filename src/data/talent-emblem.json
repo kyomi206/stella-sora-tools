@@ -1711,6 +1711,44 @@
           "target": "Leafia"
         }
       ]
+    ],
+    "Kaede": [
+      [
+        {
+          "stat": "Ignis taken",
+          "value": 0.28,
+          "target": "Ignis"
+        }
+      ],
+      [
+        {
+          "stat": "DMG Multiplier",
+          "value": 0.21,
+          "target": "Kaede"
+        }
+      ],
+      [
+        {
+          "stat": "ATK%",
+          "value": 0.166,
+          "target": "Ignis",
+          "requiresSquadMarkElement": "Ignis"
+        }
+      ],
+      [
+        {
+          "stat": "Ignis",
+          "value": 0.3,
+          "target": "Kaede"
+        }
+      ],
+      [
+        {
+          "stat": "Ignis taken",
+          "value": 0.192,
+          "target": "Ignis"
+        }
+      ]
     ]
   },
   "emblems": {

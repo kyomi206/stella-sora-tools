@@ -24,9 +24,9 @@ interface RawChar {
 }
 
 describe('Runic Disc catalog and exclusive banner helpers', () => {
-  it('loads all 106 discs with unique non-empty slugs', () => {
+  it('loads all 108 discs with unique non-empty slugs', () => {
     const all = getAllDiscs();
-    assert.equal(all.length, 106);
+    assert.equal(all.length, 108);
 
     const slugs = new Set<string>();
     for (const disc of all) {
@@ -51,7 +51,7 @@ describe('Runic Disc catalog and exclusive banner helpers', () => {
 
     const fiveStars = chars.filter((c) => c.star === 5);
     const fourStars = chars.filter((c) => c.star !== 5);
-    assert.equal(fiveStars.length, 26);
+    assert.equal(fiveStars.length, 27);
 
     for (const char of fiveStars) {
       const byId = getExclusiveDiscForTrekker(char.id);
@@ -71,6 +71,8 @@ describe('Runic Disc catalog and exclusive banner helpers', () => {
 
     assert.equal(getExclusiveDiscForTrekker('Chitose')?.discId, 214026);
     assert.equal(getExclusiveBannerByDiscId(214026)?.trekkerName, 'Chitose');
+    assert.equal(getExclusiveDiscForTrekker('Kaede')?.discId, 214070);
+    assert.equal(getExclusiveBannerByDiscId(214070)?.trekkerName, 'Kaede');
     assert.equal(getExclusiveBannerByDiscId(214031), undefined);
   });
 

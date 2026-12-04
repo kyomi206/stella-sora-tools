@@ -25,9 +25,9 @@ const combatDb = characterCombatData as unknown as Record<
 >;
 
 describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
-  it('resolves non-empty 5-tier talents for all 42 Trekkers including Leafia and aliases', () => {
+  it('resolves non-empty 5-tier talents for all 43 Trekkers including Kaede, Leafia and aliases', () => {
     const roster = Object.values(characters);
-    assert.equal(roster.length, 42);
+    assert.equal(roster.length, 43);
 
     for (const char of roster) {
       const tiers = getTalentTiers(String(char.id), char.name.EN);
@@ -73,7 +73,7 @@ describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
     assert.ok(!lv90Stats.has('Crit rate%'), 'Lv.90 emblems cannot roll Omni Crit Rate%');
   });
 
-  it('parses all 168 skills across all 42 Trekkers without returning empty results', () => {
+  it('parses all 172 skills across all 43 Trekkers without returning empty results', () => {
     const sources: AbilitySource[] = ['normalAtk', 'skill', 'supportSkill', 'ultimate'];
     let skillCount = 0;
 
@@ -90,7 +90,7 @@ describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
       }
     }
 
-    assert.equal(skillCount, 168);
+    assert.equal(skillCount, 172);
   });
 
   it('extracts multi-part MVs, hits, scaling stats, and ignores buff/duration percentages', () => {

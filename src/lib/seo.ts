@@ -9,7 +9,7 @@ export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
 export const DEFAULT_OG_ALT = 'KiyoStella — a Stella Sora utility web';
 export const SITE_REPO_URL = 'https://github.com/kyomi206/stella-sora-tools';
-export const CONTENT_LAST_MODIFIED = '2026-11-24';
+export const CONTENT_LAST_MODIFIED = '2026-12-04';
 
 export function normalizeCanonicalPath(path: string): string {
   if (!path || path === '/') return '/';

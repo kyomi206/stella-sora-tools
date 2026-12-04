@@ -2315,7 +2315,7 @@
     "mainSkill": {
       "id": 3010,
       "name": "Aromatic Steam",
-      "desc": "Increases the Skill DMG of Aqua Trekkers in the squad by <color=#ec6d21>{1}</color>.\u000bIf the main Trekker's HP is above {2}, increases the DMG of this hit by <color=#ec6d21>{3}</color>.",
+      "desc": "Increases the Skill DMG of Aqua Trekkers in the squad by <color=#ec6d21>{1}</color>.\u000bWhen any Aqua Trekker deals Skill DMG, if the Main Trekker's HP is above {2}, increases the DMG of this hit by <color=#ec6d21>{3}</color>.",
       "params": "7.5%,80%,8%/9%,80%,9.6%/10.5%,80%,11.2%/12%,80%,12.8%/13.5%,80%,14.4%/15%,80%,16%",
       "icon": "DiscSkill_4",
       "effectType": [
@@ -6837,7 +6837,7 @@
     "mainSkill": {
       "id": 4017,
       "name": "Fireworks",
-      "desc": "The main Ignis Trekker gains {1} stacks of Explosive Flame after casting a skill. Each stack increases Auto Attack DMG by <color=#ec6d21>{2}</color>, stacking up to {3} times. Each ammo used by the main Ignis Trekker grants one additional stack.\u000bWhen Explosive Flame is at max stacks, increases the main Ignis Trekker's Ignis Auto Attack DMG to targets by <color=#ec6d21>{4}</color> for {5}s. All Explosive Flame stacks are removed after {6}s.",
+      "desc": "The Main Ignis Trekker gains {1} stacks of Explosive Flame after casting a skill. Each stack increases Auto Attack DMG by <color=#ec6d21>{2}</color>, stacking up to {3} times. Each ammo used by the Main Ignis Trekker grants one additional stack.\u000bWhen Explosive Flame is at max stacks, the Main Ignis Trekker's Auto Attack DMG inflicts the following on the target: increases Ignis Auto Attack DMG taken by <color=#ec6d21>{4}</color> for {5}s. All Explosive Flame stacks are removed after {6}s.",
       "params": "3,7%,10,10%,12,3/3,8.4%,10,12%,12,3/3,9.8%,10,14%,12,3/3,11.2%,10,16%,12,3/3,12.6%,10,18%,12,3/3,14%,10,20%,12,3",
       "icon": "DiscSkill_214017",
       "effectType": [
@@ -9206,7 +9206,7 @@
     "secondarySkill2": {
       "id": 40332,
       "name": "Buried Past",
-      "desc": "When the target is killed, if the main Trekker is inflicted with Boulder, increases Terra squadmates' ATK by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "desc": "When the target is eliminated, if the Main Trekker is inflicted with Boulder, increases Terra squadmates' Skill DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
       "params": "1.6%,4,5/3.2%,4,5/4.8%,4,5/6.4%,4,5/8%,4,5",
       "requirements": [
         {
@@ -9331,7 +9331,7 @@
     "secondarySkill1": {
       "id": 40361,
       "name": "Iron Love Embrace",
-      "desc": "Increases Terra Trekkers' ATK by <color=#ec6d21>{1}</color>.\u000bWhen any Terra Trekker deals Skill DMG, if a support Terra Trekker is on the battlefield, increases the Skill DMG by <color=#ec6d21>{2}</color>.",
+      "desc": "Increases Terra Trekkers' ATK by <color=#ec6d21>{1}</color>.\u000bWhen any Terra Trekker deals Skill DMG, if a Support Terra Trekker is on the battlefield, increases this Skill DMG by <color=#ec6d21>{2}</color>.",
       "params": "2.5%,5%/5%,10%/7.5%,15%/10%,20%/12.5%,25%",
       "requirements": [
         {
@@ -10595,7 +10595,7 @@
     "secondarySkill2": {
       "id": 40442,
       "name": "Blossom's Requiring",
-      "desc": "After the main Terra Trekker deals DMG to targets inflicted with Spring Blossom {1} times, increases Terra squadmates' Skill DMG by <color=#ec6d21>{2}</color> for {3}s.",
+      "desc": "After the Main Terra Trekker deals Skill DMG to targets inflicted with Spring Blossom {1} times, increases Terra squadmates' Skill DMG by <color=#ec6d21>{2}</color> for {3}s.",
       "params": "10,10%,5/10,20%,5/10,30%,5/10,40%,5/10,50%,5",
       "requirements": [
         {
@@ -10748,7 +10748,7 @@
     "secondarySkill2": {
       "id": 40452,
       "name": "Lunar Mirage",
-      "desc": "When an Umbra Versatile Trekker deals Ultimate DMG to a target with max stacks of Dark Sakura, the Main Umbra Trekker gains Flower Feast for {1}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark that inflicts ##Dark Burn#2028#, increases own Skill Crit Rate by <color=#ec6d21>{2}</color> for {3}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark to activate the effects of ##Dark Shackles#2020#, increases own Auto Attack Crit DMG by <color=#ec6d21>{4}</color> for {5}s.",
+      "desc": "When an Umbra Versatile Trekker deals Ultimate DMG to a target with max stacks of Dark Sakura, the Main Umbra Trekker gains Flower Feast for {1}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark that inflicts ##Dark Burn#2028#, increases own Skill Crit Rate by <color=#ec6d21>{2}</color> for {3}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark that inflicts ##Dark Shackles#2020#, increases own Skill Crit DMG by <color=#ec6d21>{4}</color> for {5}s.",
       "params": "5,7.5%,30,15%,30/5,10%,30,20%,30/5,12.5%,30,25%,30/5,15%,30,30%,30/5,17.5%,30,35%,30",
       "requirements": [
         {
@@ -14114,6 +14114,388 @@
       "lv90": {
         "ATK": 883,
         "Terra DMG": "12%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214070": {
+    "id": 214070,
+    "name": "Labor of Love",
+    "star": 5,
+    "element": "Ignis",
+    "tag": [
+      "Element",
+      "Skills",
+      "Auto Attack"
+    ],
+    "char": [
+      "Kaede"
+    ],
+    "mainSkill": {
+      "id": 4070,
+      "name": "Labor of Love",
+      "nameCN": "乐在其中",
+      "nameJP": "幸せの秘密",
+      "nameKR": "즐거움 속에서",
+      "desc": "When the Main Trekker gains a Shield, Ignis Versatile Trekkers gain Mapleflame: increases Ignis DMG by <color=#ec6d21>{1}</color> for {2}s.\u000bWhen a Trekker with Mapleflame deals Skill DMG, increases the target's Ignis Skill DMG Taken by <color=#ec6d21>{3}</color> and Ignis Auto Attack DMG Taken by <color=#ec6d21>{4}</color> for {5}s.",
+      "descCN": "主控角色获得护盾时，火系均衡角色获得「枫火」：火系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒。\u000b附带「枫火」的角色造成技能伤害时，使目标受到火系技能伤害提升<color=#ec6d21>{3}</color>，受到火系普攻伤害提升<color=#ec6d21>{4}</color>，持续{5}秒。",
+      "descJP": "主力巡遊者がシールドを獲得した時、火属性のバランサー巡遊者は楓火を獲得する。楓火：{2}秒間、火属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000b楓火を保有する巡遊者がスキルダメージを与えた時、{5}秒間、その敵の火属性のスキル被ダメージが<color=#ec6d21>{3}</color>、火属性の通常攻撃被ダメージが<color=#ec6d21>{4}</color>増加する。",
+      "descKR": "메인 캐릭터가 보호막을 획득하면, 불 속성 밸런스 캐릭터가 「단풍 불꽃」을 획득해 불 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속된다. \u000b「단풍 불꽃」을 보유한 캐릭터가 스킬 피해를 입히면, 목표가 받는 불 속성 스킬 피해가 <color=#ec6d21>{3}</color> 증가하고, 받는 불 속성 일반 공격 피해가 <color=#ec6d21>{4}</color> 증가한다. {5}초간 지속된다.",
+      "effectType": [
+        "Ignis DMG (base)",
+        "ELEMENTTYPE_:(Ignis) Skill DMG Taken",
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG Taken"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214070_Buff",
+        "Icon_CommonBuff_DefenseDown"
+      ],
+      "params": "30%,15,15%,10%,6/36%,15,18%,12%,6/42%,15,21%,14%,6/48%,15,24%,16%,6/54%,15,27%,18%,6/60%,15,30%,20%,6",
+      "icon": "DiscSkill_214070",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill1": {
+      "id": 40701,
+      "name": "Maple Waltz",
+      "nameCN": "红枫漫舞",
+      "nameJP": "舞い散る楓葉",
+      "nameKR": "단풍의 춤",
+      "desc": "Increases the squad's Ignis DMG by <color=#ec6d21>{1}</color>.\u000bAfter an Ignis Versatile Trekker deals Skill DMG, increases Skill Crit DMG of Ignis Trekkers and Petal Bloom members in the squad by <color=#ec6d21>{2}</color> for {3}s.\u000bAfter an Ignis Versatile Trekker deals Auto Attack DMG, increases Auto Attack Crit DMG of Ignis Trekkers and Petal Bloom members in the squad by <color=#ec6d21>{4}</color> for {5}s.",
+      "descCN": "全队火系伤害提升<color=#ec6d21>{1}</color>。\u000b火系均衡角色造成技能伤害后，队伍内火系角色和花令旅团成员造成的技能暴击伤害提升<color=#ec6d21>{2}</color>，持续{3}秒。\u000b火系均衡角色造成普攻伤害后，队伍内火系角色和花令旅团成员造成的普攻暴击伤害提升<color=#ec6d21>{4}</color>，持续{5}秒。",
+      "descJP": "チーム全体の火属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000b火属性のバランサー巡遊者がスキルダメージを与えた時、{3}秒間、チーム内の火属性巡遊者と「花咲旅団」巡遊者のスキル会心ダメージが<color=#ec6d21>{2}</color>増加する。\u000b火属性のバランサー巡遊者が通常攻撃ダメージを与えた時、{5}秒間、チーム内の火属性巡遊者と「花咲旅団」巡遊者の通常攻撃会心ダメージが<color=#ec6d21>{4}</color>増加する。",
+      "descKR": "팀 전체의 불 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b불 속성 밸런스 캐릭터가 스킬 피해를 입힌 후, 팀 내 불 속성 캐릭터와 하나사키 여단 인원이 입히는 스킬 치명타 피해가 <color=#ec6d21>{2}</color> 증가한다. {3}초간 지속된다. \u000b불 속성 밸런스 캐릭터가 일반 공격 피해를 입힌 후, 팀 내 불 속성 캐릭터와 하나사키 여단 인원이 입히는 일반 공격 치명타 피해가 <color=#ec6d21>{4}</color> 증가한다. {5}초간 지속된다.",
+      "effectType": [
+        "Skill Crit DMG (base)",
+        "Normal Attack Crit DMG (base)",
+        "Ignis DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "4%,15%,5,15%,5/8%,20%,5,20%,5/12%,25%,5,25%,5/16%,30%,5,30%,5/20%,35%,5,35%,5",
+      "requirements": [
+        {
+          "Melody of Pummel": 10,
+          "Melody of Ignis": 10
+        },
+        {
+          "Melody of Pummel": 25,
+          "Melody of Ignis": 25
+        },
+        {
+          "Melody of Pummel": 40,
+          "Melody of Ignis": 40
+        },
+        {
+          "Melody of Pummel": 55,
+          "Melody of Ignis": 55
+        },
+        {
+          "Melody of Pummel": 70,
+          "Melody of Ignis": 70
+        }
+      ],
+      "icon": "DiscSkill_3",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill2": {
+      "id": 40702,
+      "name": "Tapestry of Flame",
+      "nameCN": "炽焰锦簇",
+      "nameJP": "咲き誇る炎",
+      "nameKR": "거센 불길의 꽃무리",
+      "desc": "When a Versatile Trekker gains Mapleflame, increases Auto Attack and Skill DMG of Ignis Trekkers and Petal Bloom members in the squad by <color=#ec6d21>{1}</color> for {2}s.",
+      "descCN": "均衡角色获得「枫火」时，队伍内火系角色和花令旅团成员造成的普攻和技能伤害提升<color=#ec6d21>{1}</color>，持续{2}秒。",
+      "descJP": "バランサー巡遊者が楓火を獲得した時、{2}秒間、チーム内の火属性巡遊者と「花咲旅団」巡遊者が与える通常攻撃ダメージとスキルダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "밸런스 캐릭터가 「단풍 불꽃」을 획득하면, 팀 내 불 속성 캐릭터와 하나사키 여단 인원이 입히는 일반 공격과 스킬 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속된다.",
+      "effectType": [
+        "Auto Attack DMG (base)",
+        "Skill DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "9%,15/18%,15/27%,15/36%,15/45%,15",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Luck": 15,
+          "Melody of Ignis": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Luck": 30,
+          "Melody of Ignis": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Luck": 45,
+          "Melody of Ignis": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Luck": 60,
+          "Melody of Ignis": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Luck": 75,
+          "Melody of Ignis": 75
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "supportNote": [
+      {
+        "Melody of Pummel": 2,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Pummel": 2,
+        "Melody of Ignis": 5
+      },
+      {
+        "Melody of Pummel": 2,
+        "Melody of Ignis": 6
+      },
+      {
+        "Melody of Pummel": 3,
+        "Melody of Ignis": 6
+      },
+      {
+        "Melody of Pummel": 3,
+        "Melody of Ignis": 7
+      },
+      {
+        "Melody of Pummel": 3,
+        "Melody of Ignis": 8
+      },
+      {
+        "Melody of Pummel": 4,
+        "Melody of Ignis": 8
+      },
+      {
+        "Melody of Pummel": 4,
+        "Melody of Ignis": 9
+      },
+      {
+        "Melody of Pummel": 4,
+        "Melody of Ignis": 10
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 15,
+        "Ignis DMG": "2%"
+      },
+      "lv80": {
+        "ATK": 936,
+        "Ignis DMG": "15%"
+      },
+      "lv90": {
+        "ATK": 981,
+        "Ignis DMG": "15%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214071": {
+    "id": 214071,
+    "name": "Welcome Back",
+    "star": 5,
+    "element": "Ignis",
+    "tag": [
+      "ATK",
+      "Skills",
+      "Auto Attack"
+    ],
+    "char": [
+      "Kaede",
+      "Nazuka",
+      "Fuyuka",
+      "Nazuna"
+    ],
+    "mainSkill": {
+      "id": 4071,
+      "name": "Welcome Home",
+      "nameCN": "欢迎回家",
+      "nameJP": "おかえりなさい",
+      "nameKR": "어서 와",
+      "desc": "When the Main Trekker gains a Shield, Ignis Versatile Trekkers gain Hearthfire: increases ATK by <color=#ec6d21>{1}</color> for {2}s.\u000bWhen a Trekker with Hearthfire deals Auto Attack DMG, increases the Ignis Main Trekker's Skill DMG by <color=#ec6d21>{3}</color> for {4}s.",
+      "descCN": "主控角色获得护盾时，火系均衡角色获得「炬火」：攻击力提升<color=#ec6d21>{1}</color>，持续{2}秒。\u000b附带「炬火」的角色造成普攻伤害时，火系主控角色造成的技能伤害提升<color=#ec6d21>{3}</color>，持续{4}秒。",
+      "descJP": "主力巡遊者がシールドを獲得した時、火属性のバランサー巡遊者は炬火を獲得する。\u000b炬火：{2}秒間、攻撃力が<color=#ec6d21>{1}</color>上昇する。\u000b炬火を保有する巡遊者が通常攻撃ダメージを与えた時、{4}秒間、火属性の主力巡遊者が与えるスキルダメージが<color=#ec6d21>{3}</color>増加する。",
+      "descKR": "메인 캐릭터가 보호막을 획득하면, 불 속성 밸런스 캐릭터가 「횃불」을 획득해 공격력이 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속된다. \u000b「횃불」을 보유한 캐릭터가 일반 공격 피해를 입히면, 불 속성 메인 캐릭터가 입히는 스킬 피해가 <color=#ec6d21>{3}</color> 증가한다. {4}초간 지속된다.",
+      "effectType": [
+        "ATK (%)",
+        "ELEMENTTYPE_:(Ignis) Skill DMG"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214071_Buff",
+        "No Icon"
+      ],
+      "params": "6%,15,7.5%,15/7.2%,15,9%,15/8.4%,15,10.5%,15/9.6%,15,12%,15/10.8%,15,13.5%,15/12%,15,15%,15",
+      "icon": "DiscSkill_214071",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill1": {
+      "id": 40711,
+      "name": "Kindled as One",
+      "nameCN": "聚火成炬",
+      "nameJP": "炎を束ねて",
+      "nameKR": "불씨 모여 횃불이 되어",
+      "desc": "Increases ATK of Ignis Trekkers and Petal Bloom members in the squad by <color=#ec6d21>{1}</color>.\u000bHearthfire gains an additional effect: increases Auto Attack DMG by <color=#ec6d21>{2}</color>.",
+      "descCN": "队伍中火系角色和花令旅团成员攻击力提升<color=#ec6d21>{1}</color>。\u000b「炬火」获得额外效果：普攻伤害提升<color=#ec6d21>{2}</color>。",
+      "descJP": "チーム内の火属性巡遊者と「花咲旅団」巡遊者の攻撃力が<color=#ec6d21>{1}</color>上昇する。\u000b炬火に追加効果が付与される：自身の通常攻撃ダメージが<color=#ec6d21>{2}</color>増加する。",
+      "descKR": "팀 내 불 속성 캐릭터와 하나사키 여단 인원의 공격력이 <color=#ec6d21>{1}</color> 증가한다. \u000b「횃불」이 추가 효과를 획득해 일반 공격 피해가 <color=#ec6d21>{2}</color> 증가한다.",
+      "effectType": [
+        "ATK (%)",
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,3%/4%,6%/6%,9%/8%,12%/10%,15%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Ignis": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Ignis": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Ignis": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Ignis": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Ignis": 70
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill2": {
+      "id": 40712,
+      "name": "Guiding Hearthlight",
+      "nameCN": "灯火归途",
+      "nameJP": "帰路を照らす灯",
+      "nameKR": "등불의 귀로",
+      "desc": "When a Versatile Trekker gains Hearthfire, increases Skill DMG of Ignis Trekkers and Petal Bloom members in the squad by <color=#ec6d21>{1}</color> for {2}s.",
+      "descCN": "均衡角色获得「炬火」时，队伍内火系角色和花令旅团成员造成的技能伤害提升<color=#ec6d21>{1}</color>，持续{2}秒。",
+      "descJP": "バランサー巡遊者が炬火を獲得した時、{2}秒間、チーム内の火属性巡遊者と「花咲旅団」巡遊者が与えるスキルダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "밸런스 캐릭터가 「횃불」을 획득하면, 팀 내 불 속성 캐릭터와 하나사키 여단 인원이 입히는 스킬 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속된다.",
+      "effectType": [
+        "Skill DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "5%,15/10%,15/15%,15/20%,15/25%,15",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Skill": 15,
+          "Melody of Ignis": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Skill": 30,
+          "Melody of Ignis": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Skill": 45,
+          "Melody of Ignis": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Skill": 60,
+          "Melody of Ignis": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Skill": 75,
+          "Melody of Ignis": 75
+        }
+      ],
+      "icon": "DiscSkill_1",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "supportNote": [
+      {
+        "Melody of Burst": 3,
+        "Melody of Ignis": 3
+      },
+      {
+        "Melody of Burst": 3,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Burst": 4,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Burst": 4,
+        "Melody of Ignis": 5
+      },
+      {
+        "Melody of Burst": 5,
+        "Melody of Ignis": 5
+      },
+      {
+        "Melody of Burst": 5,
+        "Melody of Ignis": 6
+      },
+      {
+        "Melody of Burst": 6,
+        "Melody of Ignis": 6
+      },
+      {
+        "Melody of Burst": 6,
+        "Melody of Ignis": 7
+      },
+      {
+        "Melody of Burst": 7,
+        "Melody of Ignis": 7
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Ignis DMG": "2%"
+      },
+      "lv80": {
+        "ATK": 842,
+        "Ignis DMG": "12%"
+      },
+      "lv90": {
+        "ATK": 883,
+        "Ignis DMG": "12%"
       }
     },
     "dupeAtk": [

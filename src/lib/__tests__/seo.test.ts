@@ -72,10 +72,10 @@ describe('KiyoStella SEO & AI Discoverability', () => {
   });
 
   it('sitemap() awaits community builds, updates lastModified, and excludes /damage and numeric aliases', async () => {
-    assert.equal(CONTENT_LAST_MODIFIED, '2026-11-24');
+    assert.equal(CONTENT_LAST_MODIFIED, '2026-12-04');
 
     const [entries, builds] = await Promise.all([sitemap(), getCachedCommunityBuilds()]);
-    const expectedCount = 159 + builds.length; // 11 static + 42 trekkers + 106 discs + public builds
+    const expectedCount = 162 + builds.length; // 11 static + 43 trekkers + 108 discs + public builds
     assert.equal(entries.length, expectedCount);
 
     const urls = entries.map((e) => e.url);
@@ -179,7 +179,7 @@ describe('KiyoStella SEO & AI Discoverability', () => {
     assert.ok(escaped.includes('\\u003c/script>'));
   });
 
-  it('llms.txt route includes /feedback, avoids "0 curated" text, and lists all 42 Trekkers', async () => {
+  it('llms.txt route includes /feedback, avoids "0 curated" text, and lists all 43 Trekkers', async () => {
     const res = await getLlmsTxt();
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('content-type'), 'text/plain; charset=utf-8');
@@ -245,7 +245,7 @@ describe('KiyoStella SEO & AI Discoverability', () => {
     assert.ok(pageSource.includes('Community Builds'));
   });
 
-  it('buildTrekkerDescription and buildDiscDescription stay within 50..160 chars across all 42 Trekkers and 106 Discs', () => {
+  it('buildTrekkerDescription and buildDiscDescription stay within 50..160 chars across all 43 Trekkers and 108 Discs', () => {
     const rawChars = JSON.parse(fs.readFileSync(CHARACTERS_PATH, 'utf8')) as Record<
       string,
       SSCharacter
@@ -254,7 +254,7 @@ describe('KiyoStella SEO & AI Discoverability', () => {
     const combatMap = JSON.parse(fs.readFileSync(COMBAT_PATH, 'utf8')) as Record<string, any>;
 
     const chars = Object.values(rawChars);
-    assert.equal(chars.length, 42);
+    assert.equal(chars.length, 43);
     for (const char of chars) {
       const lore = loreMap[String(char.id)] || loreMap[char.name.EN] || null;
       const combat = combatMap[String(char.id)] || null;
@@ -268,7 +268,7 @@ describe('KiyoStella SEO & AI Discoverability', () => {
     }
 
     const discs = getAllDiscs();
-    assert.equal(discs.length, 106);
+    assert.equal(discs.length, 108);
     for (const disc of discs) {
       const exclusive = getExclusiveBannerByDiscId(disc.id);
       const desc = buildDiscDescription(disc, exclusive?.trekkerName);

@@ -1805,6 +1805,404 @@
       "icon": "12001_Ultra"
     }
   },
+  "121": {
+    "id": 121,
+    "name": "Kaede",
+    "element": "Ignis",
+    "class": "Versatile",
+    "attackType": "Melee",
+    "star": 5,
+    "upgrade": [
+      {
+        "Backstage Ragged Hat": 5,
+        "Dorra": 7900
+      },
+      {
+        "Backstage Ragged Hat": 5,
+        "Spotlight Bowler": 10,
+        "Dorra": 19800
+      },
+      {
+        "Backstage Ragged Hat": 10,
+        "Spotlight Bowler": 15,
+        "Dorra": 44400
+      },
+      {
+        "Backstage Ragged Hat": 15,
+        "Spotlight Bowler": 25,
+        "Dorra": 66600
+      },
+      {
+        "Backstage Ragged Hat": 20,
+        "Spotlight Bowler": 40,
+        "Dorra": 146100
+      },
+      {
+        "Backstage Ragged Hat": 30,
+        "Spotlight Bowler": 55,
+        "Exeunt Bowler": 20,
+        "Dorra": 291600
+      },
+      {
+        "Spotlight Bowler": 75,
+        "Exeunt Bowler": 30,
+        "Dorra": 560200
+      },
+      {
+        "Spotlight Bowler": 95,
+        "Exeunt Bowler": 50,
+        "Dorra": 1121300
+      }
+    ],
+    "skillUpgrade": [
+      {
+        "Kung Fu Game Cartridge": 6,
+        "Chess Piece of Skill": 2,
+        "Dorra": 13300
+      },
+      {
+        "Kung Fu Game Cartridge": 12,
+        "Chess Piece of Skill": 6,
+        "Dorra": 17600
+      },
+      {
+        "Kung Fu Game Cartridge": 24,
+        "Fighting Game Cartridge": 3,
+        "Chess Piece of Skill": 10,
+        "Dorra": 49800
+      },
+      {
+        "Kung Fu Game Cartridge": 38,
+        "Fighting Game Cartridge": 8,
+        "Chess Piece of Skill": 24,
+        "Dorra": 100000
+      },
+      {
+        "Kung Fu Game Cartridge": 70,
+        "Fighting Game Cartridge": 14,
+        "Phantom Game Cartridge": 6,
+        "Chess Piece of Skill": 55,
+        "Dorra": 400000
+      },
+      {
+        "Colossus Essence": 1,
+        "Fighting Game Cartridge": 50,
+        "Phantom Game Cartridge": 18,
+        "Chess Piece of Skill": 232,
+        "Dorra": 900000
+      },
+      {
+        "Colossus Essence": 2,
+        "Fighting Game Cartridge": 90,
+        "Phantom Game Cartridge": 34,
+        "Chess Piece of Skill": 323,
+        "Dorra": 1600000
+      },
+      {
+        "Colossus Essence": 3,
+        "Fighting Game Cartridge": 140,
+        "Phantom Game Cartridge": 50,
+        "Chess Piece of Skill": 478,
+        "Dorra": 2300000
+      },
+      {
+        "Colossus Essence": 6,
+        "Fighting Game Cartridge": 200,
+        "Phantom Game Cartridge": 70,
+        "Chess Piece of Skill": 927,
+        "Dorra": 3400000
+      }
+    ],
+    "normalAtk": {
+      "id": 12110000,
+      "name": "Ember Barrage",
+      "nameCN": "飞火连斩",
+      "nameJP": "楓葉連舞",
+      "nameKR": "불꽃 연참",
+      "energyLimit": 10.368,
+      "desc": "Transforms the short sword to deal DMG multiple times.\nStrike 1: Deals <color=#fb8037>&Param1&</color> and <color=#fb8037>&Param2&</color> of ATK as Ignis Auto Attack DMG.\nStrike 2: Deals <color=#fb8037>&Param3&</color> of ATK as Ignis Auto Attack DMG.\nStrike 3: Deals <color=#fb8037>&Param4&</color> of ATK as Ignis Auto Attack DMG.",
+      "descCN": "使用短剑变换形态，连续造成伤害。\u000b一段：攻击力<color=#fb8037>&Param1&</color>、<color=#fb8037>&Param2&</color>火系普攻伤害\u000b二段：攻击力<color=#fb8037>&Param3&</color>火系普攻伤害\u000b三段：攻击力<color=#fb8037>&Param4&</color>火系普攻伤害",
+      "descJP": "短剣を変形させながら、連続でダメージを与える。\u000b1撃目：攻撃力の<color=#fb8037>&Param1&</color>と<color=#fb8037>&Param2&</color>の火属性の通常攻撃ダメージを与える。\u000b2撃目：攻撃力の<color=#fb8037>&Param3&</color>の火属性の通常攻撃ダメージを与える。\u000b3撃目：攻撃力の<color=#fb8037>&Param4&</color>の火属性の通常攻撃ダメージを与える。",
+      "descKR": "단검을 사용해 형태를 변환하며 연속으로 피해를 입힌다. \u000b1단계: 공격력 <color=#fb8037>&Param1&</color>, <color=#fb8037>&Param2&</color>의 불 속성 일반 공격 피해 \u000b2단계: 공격력 <color=#fb8037>&Param3&</color>의 불 속성 일반 공격 피해 \u000b3단계: 공격력 <color=#fb8037>&Param4&</color>의 불 속성 일반 공격 피해",
+      "damageType": [
+        "Auto Attack (1.5309e, from Normal attack, scale with Normal attack)",
+        "Auto Attack (1.9484e, from Normal attack, scale with Normal attack)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": [
+        "39%/45%/51%/69%/74%/80%/91%/95%/100%/110%/118%/125%/132%",
+        "43%/49%/56%/75%/81%/87%/99%/104%/109%/120%/129%/136%/144%",
+        "48%/55%/63%/84%/91%/98%/111%/117%/123%/135%/145%/153%/162%",
+        "51%/59%/66%/89%/96%/104%/118%/124%/130%/143%/153%/162%/171%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Auto Attack (1.5309e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "121100001",
+          "damageTag": [
+            "121NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (1.5309e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "121100002",
+          "damageTag": [
+            "121NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (1.9484e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "121100003",
+          "damageTag": [
+            "121NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (1.9484e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "121100004",
+          "damageTag": [
+            "121NrmAtk"
+          ]
+        }
+      ],
+      "icon": "12101_Normal"
+    },
+    "skill": {
+      "id": 12131000,
+      "name": "Crimson Slam",
+      "nameCN": "红叶重击",
+      "nameJP": "落火散華",
+      "nameKR": "단풍 강타",
+      "cooldown": "4s",
+      "energyLimit": 25.1868,
+      "desc": "Kaede fiercely bashes enemies with her shield, dealing <color=#fb8037>&Param2&</color> of ATK as AoE Ignis Skill DMG. The hit can trigger ##Ignis Mark#1016#, generating Flamebloom: deals <color=#fb8037>&Param5&</color> of ATK as AoE Ignis Mark DMG and applies ##Ember Stamen#4062#.\nWhen the shield attack deals DMG, Kaede gains ##Emberheat#4058#.\nAt 2 stacks of ##Emberheat#4058#, her next Main Skill is replaced with Crimson Slam: Blazing.\nWhen casting Crimson Slam: Blazing, Kaede raises her shield, gaining a shield equal to <color=#fb8037>&Param1&</color> of Max Base HP that lasts 8s, and fiercely bashes enemies, dealing <color=#fb8037>&Param3&</color> of ATK as AoE Ignis Skill DMG. She then unleashes Blazing Cleave on enemies, unfolding her greatsword for an all-out strike that deals <color=#fb8037>&Param4&</color> of ATK as AoE Ignis Auto Attack DMG.\nCasting Crimson Slam: Blazing converts all ##Emberheat#4058# into ##Searing Flame#4059#.",
+      "descCN": "枫举起盾牌对敌人发动一次猛烈的撞击，造成攻击力<color=#fb8037>&Param2&</color>的范围火系技能伤害，可触发##火系印记#1016#，产生「焰华」：造成攻击力<color=#fb8037>&Param5&</color>的范围火系印记伤害，并附加##火蕊#4062#。\u000b盾牌攻击造成伤害时，枫会获得##炽热#4058#。\u000b当##炽热#4058#叠加至2层后，下一次施放的主控技将会替换为「红叶重击·炽红」。\u000b「红叶重击·炽红」：枫举起盾牌，获得基础最大生命<color=#fb8037>&Param1&</color>的护盾，持续8秒，并对敌人发动一次猛烈的撞击，造成攻击力<color=#fb8037>&Param3&</color>的范围火系技能伤害。随后对敌人施放一次「炽红斩」：展开大剑对敌人使出全力一击，造成攻击力<color=#fb8037>&Param4&</color>的范围火系普攻伤害。\u000b施放「红叶重击·炽红」时，枫会将所有##炽热#4058#转化为##炽炎#4059#。\u000bParam6: &Param6& (EffectValue,EffectTypeFirstSubtype) \u000bParam7: &Param7& (EffectValue,EffectTypeParam1) \u000bParam8: &Param8& (BuffValue,Time)",
+      "descJP": "カエデは盾を構えて敵に強烈な一撃を加え、範囲内に攻撃力の<color=#fb8037>&Param2&</color>の火属性のスキルダメージを与える。この攻撃は##火属性の印#1016#を発動させ、焔華を発生させる。\u000b焔華：範囲内に攻撃力の<color=#fb8037>&Param5&</color>の火属性の印ダメージを与え、##焔蕊#4062#を付与する。\u000b盾の攻撃でダメージを与えた時、カエデは##灼熱#4058#を獲得する。\u000b##灼熱#4058#が2回重複すると、次に発動する主力スキルが「落火散華・錦火」に変化する。\u000b「落火散華・錦火」：カエデは盾を構え、8秒間持続する、基礎最大HPの<color=#fb8037>&Param1&</color>分のシールドを獲得する。続けて盾で敵に強烈な一撃を加え、範囲内に攻撃力の<color=#fb8037>&Param3&</color>の火属性のスキルダメージを与える。その後、大剣を展開して錦焔斬を放ち、範囲内に攻撃力の<color=#fb8037>&Param4&</color>の火属性の通常攻撃ダメージを与える。\u000b「落火散華・錦火」の発動時、カエデはすべての##灼熱#4058#を##熾炎#4059#に変換する。\u000bParam6: &Param6& (EffectValue,EffectTypeFirstSubtype) \u000bParam7: &Param7& (EffectValue,EffectTypeParam1) \u000bParam8: &Param8& (BuffValue,Time)",
+      "descKR": "카에데가 방패를 들고 적을 세차게 들이받아, 공격력 <color=#fb8037>&Param2&</color>의 불 속성 범위 스킬 피해를 입힌다. ##불 속성 표식#1016#을 발동하고, 「불의 꽃」을 생성해 공격력 <color=#fb8037>&Param5&</color>의 불 속성 범위 표식 피해를 입힌다. 또한 ##불의 꽃술#4062#을 부여한다. \u000b방패 공격이 피해를 입히면 카에데는 ##작열#4058#을 획득한다. \u000b##작열#4058#이 2스택 중첩되면 다음에 시전하는 메인 스킬이 「단풍 강타·붉은 불꽃」으로 변경된다. \u000b「단풍 강타·붉은 불꽃」: 카에데가 방패를 들면 기본 최대 HP <color=#fb8037>&Param1&</color>의 보호막을 획득한다. 8초간 지속된다. 또한 적을 세차게 들이받아 공격력 <color=#fb8037>&Param3&</color>의 불 속성 범위 스킬 피해를 입힌다. 이후 적에게 「붉은 불꽃 베기」를 1회 시전하여, 대검을 펼치며 적에게 강력한 일격을 가해 공격력 <color=#fb8037>&Param4&</color>의 불 속성 범위 일반 공격 피해를 입힌다. \u000b「단풍 강타·붉은 불꽃」 시전 시 카에데의 모든 ##작열#4058#이 ##적염#4059#으로 변경된다.\u000bParam6: &Param6& (EffectValue,EffectTypeFirstSubtype) \u000bParam7: &Param7& (EffectValue,EffectTypeParam1) \u000bParam8: &Param8& (BuffValue,Time)",
+      "damageType": [
+        "Skill (6.2967e, from Skill, scale with Skill)",
+        "Skill (8.3116e, from Skill, scale with Skill)",
+        "Auto Attack (8.5635e, from Skill, scale with Skill)",
+        "Mark (scale with Upgrade)"
+      ],
+      "effectType": [
+        "ATK (%)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_Buff_ElementTag_Fire6"
+      ],
+      "buffs": [
+        {
+          "id": 10120001,
+          "icon": "Icon_Buff_ElementTag_Fire6",
+          "duration": 3
+        }
+      ],
+      "params": [
+        "8.9%/10.2%/11.6%/15.6%/16.8%/18.1%/20.6%/21.6%/22.7%/25%/26.7%/28.3%/30%",
+        "104%/120%/136%/183%/197%/212%/241%/254%/266%/293%/313%/332%/351%",
+        "209%/240%/272%/366%/395%/424%/483%/508%/533%/585%/627%/664%/702%",
+        "113%/129%/146%/197%/213%/228%/260%/273%/287%/315%/338%/358%/378%",
+        "28%/36%/45%/53%/61%/70%/78%/86%/95%",
+        "ATK",
+        "-2%",
+        3
+      ],
+      "paramsTooltips": [
+        {},
+        {
+          "damageType": "Skill (6.2967e, from Skill, scale with Skill)",
+          "hitDamageId": "121310001",
+          "damageTag": [
+            "Skill",
+            "121_Shield_Damage",
+            "121_Flower_Damage",
+            "121_Base_Shield_Damage"
+          ]
+        },
+        {
+          "damageType": "Skill (8.3116e, from Skill, scale with Skill)",
+          "hitDamageId": "121310002",
+          "damageTag": [
+            "Skill",
+            "121_Shield_Damage",
+            "121_Flower_Damage",
+            "-967007645"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (8.5635e, from Skill, scale with Skill)",
+          "hitDamageId": "121310003",
+          "damageTag": [
+            "121NrmAtk",
+            "121_Sword_Damage"
+          ]
+        },
+        {
+          "damageType": "Mark (scale with Upgrade)",
+          "hitDamageId": "121000001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0s, hit interval 2s (2.0333s), 1 hits, Circle (radius 2)"
+          ],
+          "damageTag": [
+            "-1750536126"
+          ]
+        },
+        {
+          "effectType": "ATK (%)",
+          "effectId": 10120001,
+          "buffIcon": "Icon_Buff_ElementTag_Fire6",
+          "buffId": 10120001,
+          "buffDuration": 3
+        },
+        {
+          "effectType": "ATK (%)",
+          "effectId": 10120001,
+          "buffIcon": "Icon_Buff_ElementTag_Fire6",
+          "buffId": 10120001,
+          "buffDuration": 3
+        },
+        {
+          "buffIcon": "Icon_Buff_ElementTag_Fire6",
+          "buffId": 10120001,
+          "buffDuration": 3
+        }
+      ],
+      "icon": "12101_Skill_Main"
+    },
+    "supportSkill": {
+      "id": 12132000,
+      "name": "Ember Sanctuary",
+      "nameCN": "飞火庇护",
+      "nameJP": "落火散華・錦焔",
+      "nameKR": "불꽃의 비호",
+      "cooldown": "16s",
+      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhen ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and applying ##Ignis Mark: Sacred Flame#2013#.",
+      "descCN": "枫扔出盾牌保护主控角色，对其施加##庇护#4060#。\u000b随后枫会转向主控目标，对其施放一次「飞红刺」：造成攻击力<color=#fb8037>&Param1&</color>的火系普攻伤害。\u000b##庇护#4060#持续期间，每间隔1.5秒会发射1枚「火花转轮」攻击主控角色的目标，造成攻击力<color=#fb8037>&Param3&</color>的火系技能伤害，并附加##火系印记：圣焰#2013#。\u000bParam2: &Param2& (BuffValue,Time)",
+      "descJP": "カエデは盾を投げて主力巡遊者を守り、##気くばり#4060#を付与する。\u000b続けて主力巡遊者のターゲットに向き直り、錦穿火を1回放ち、攻撃力の<color=#fb8037>&Param1&</color>の火属性の通常攻撃ダメージを与える。\u000b##気くばり#4060#持続中、1.5秒ごとに主力巡遊者のターゲットに華一輪を1つ放って攻撃し、攻撃力の<color=#fb8037>&Param3&</color>の火属性のスキルダメージを与え、##火属性の印:聖炎#2013#を付与する。\u000bParam2: &Param2& (BuffValue,Time)",
+      "descKR": "카에데가 방패를 던져 메인 캐릭터를 보호하고, ##비호#4060#를 부여한다. \u000b이후 카에데가 메인 목표에게 돌아서서 「붉은 잎 찌르기」를 1회 가해, 공격력 <color=#fb8037>&Param1&</color>의 불 속성 일반 공격 피해를 입힌다. \u000b##비호#4060# 지속 기간 동안 1.5초마다 「불꽃 회전륜」을 1개 발사해 메인 캐릭터의 목표를 공격하고, 공격력 <color=#fb8037>&Param3&</color>의 불 속성 스킬 피해를 입힌다. 또한 ##불 속성 표식: 성염#2013#을 부여한다.\u000bParam2: &Param2& (BuffValue,Time)",
+      "damageType": [
+        "Auto Attack (from Skill, scale with Skill)",
+        "Skill (from Skill, scale with Skill)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "buffs": [
+        {
+          "id": 12100101,
+          "duration": 12
+        }
+      ],
+      "params": [
+        "429%/493%/557%/750%/810%/870%/990%/1041%/1093%/1200%/1286%/1363%/1440%",
+        12,
+        "57%/66%/74%/100%/108%/116%/132%/139%/146%/160%/171%/182%/192%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Auto Attack (from Skill, scale with Skill)",
+          "hitDamageId": "121320002",
+          "damageTag": [
+            "Skill",
+            "121NrmAtk",
+            "121_Pierce_Damage"
+          ]
+        },
+        {
+          "buffIcon": "No Icon",
+          "buffId": 12100101,
+          "buffDuration": 12
+        },
+        {
+          "damageType": "Skill (from Skill, scale with Skill)",
+          "hitDamageId": "121320001",
+          "hitSources": [
+            "AdventureBullet(Snapshot): 20 speed, 1s lifetime, Circle (radius 0.4)"
+          ],
+          "damageTag": [
+            "Skill",
+            "121_Flower_Damage"
+          ]
+        }
+      ],
+      "icon": "12101_Skill_Support"
+    },
+    "ultimate": {
+      "id": 12140000,
+      "name": "Wheelspin Wildfire",
+      "nameCN": "轮转燎原",
+      "nameJP": "絨毯爆華",
+      "nameKR": "회전 들불",
+      "cooldown": "30s",
+      "energy": 285,
+      "desc": "Kaede unfolds her shield and hurls it forward, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Ultimate DMG to enemies along its path.\nThe shield rapidly grows and drifts slowly onward, dealing <color=#fb8037>&Param2&</color> of ATK as Ignis Ultimate DMG every 0.5s for 8s.\nKaede then detonates the shield, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Ultimate DMG, and fires 4 Wheelblades at random enemies, dealing <color=#fb8037>&Param4&</color> of ATK as Ignis Ultimate DMG.",
+      "descCN": "枫展开盾牌向前扔出，对途经的敌人造成攻击力<color=#fb8037>&Param1&</color>的火系绝招伤害。\u000b盾牌迅速变大并持续缓慢移动，每0.5秒造成攻击<color=#fb8037>&Param2&</color>的火系绝招伤害，持续8秒。\u000b随后枫引爆盾牌，造成攻击力<color=#fb8037>&Param3&</color>的火系绝招伤害，同时发射4枚「轮刃」攻击随机敌人，造成攻击力<color=#fb8037>&Param4&</color>的火系绝招伤害。",
+      "descJP": "カエデは盾を広げて前方に投げ、進路上の敵に攻撃力の<color=#fb8037>&Param1&</color>の火属性の必殺技ダメージを与える。\u000b盾は急速に大きくなり、ゆっくりと移動しながら、8秒間、0.5秒ごとに攻撃力の<color=#fb8037>&Param2&</color>の火属性の必殺技ダメージを与える。\u000bその後、カエデは盾を爆発させ、攻撃力の<color=#fb8037>&Param3&</color>の火属性の必殺技ダメージを与える。同時に華弁を4枚放ってランダムな敵を攻撃し、攻撃力の<color=#fb8037>&Param4&</color>の火属性の必殺技ダメージを与える。",
+      "descKR": "카에데가 방패를 펼친 후 전방으로 던져, 경로 위 적에게 공격력 <color=#fb8037>&Param1&</color>의 불 속성 필살기 피해를 입힌다. \u000b방패가 빠르게 커지며 지속적으로 느리게 이동하여 0.5초마다 공격력 <color=#fb8037>&Param2&</color>의 불 속성 필살기 피해를 입힌다. 8초간 지속된다. \u000b이후 카에데가 방패를 폭파시켜 공격력 <color=#fb8037>&Param3&</color>의 불 속성 필살기 피해를 입힌다. 동시에 「회전 칼날」을 4개 발사해 랜덤 적을 공격해 공격력 <color=#fb8037>&Param4&</color>의 불 속성 필살기 피해를 입힌다.",
+      "damageType": [
+        "Ultimate (from Ultimate, scale with Ultimate)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": [
+        "88%/101%/114%/153%/166%/178%/202%/213%/224%/245%/263%/279%/295%",
+        "51%/59%/66%/89%/96%/103%/118%/124%/130%/142%/153%/162%/171%",
+        "135%/155%/175%/236%/254%/273%/311%/327%/343%/377%/404%/428%/452%",
+        "43%/49%/56%/75%/81%/87%/99%/104%/109%/120%/129%/136%/144%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
+          "hitDamageId": "121400001",
+          "hitSources": [
+            "AdventureBullet(Snapshot): 15 speed, 8s lifetime, pierce, Circle (radius 4)"
+          ],
+          "damageTag": [
+            "Ultra",
+            "121_P42_Debuff_Trigger"
+          ]
+        },
+        {
+          "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
+          "hitDamageId": "121400002",
+          "hitSources": [
+            "AdventureBullet(Snapshot): 0.6 speed, 8s lifetime, pierce, splits into 4, Circle (radius 6)"
+          ],
+          "damageTag": [
+            "Ultra",
+            "121_P42_Debuff_Trigger"
+          ]
+        },
+        {
+          "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
+          "hitDamageId": "121400004",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 1s (1.0333s), hit delay 0s, hit interval 0s, 1 hits, Circle (radius 7)"
+          ],
+          "damageTag": [
+            "Ultra",
+            "121_P42_Debuff_Trigger"
+          ]
+        },
+        {
+          "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
+          "hitDamageId": "121400003",
+          "damageTag": [
+            "Ultra",
+            "121_P42_Debuff_Trigger"
+          ]
+        }
+      ],
+      "icon": "12101_Ultra"
+    }
+  },
   "123": {
     "id": 123,
     "name": "Ann",

@@ -13,6 +13,10 @@ export function cleanCharacterName(rawName: string, id: number): string {
   if (trimmed.includes('***') || /^\d+\s*$/.test(trimmed)) {
     return `Upcoming Trekker #${id}`;
   }
+  const codenameMatch = trimmed.match(/^\d+\s+(.+)$/);
+  if (codenameMatch) {
+    return `Upcoming Trekker #${id} (${codenameMatch[1].trim()})`;
+  }
   return trimmed;
 }
 
@@ -81,6 +85,8 @@ export const DISC_NAME_BY_ID: Record<number, string> = {
   214066: 'My Guiding Star',
   214068: 'Beneath Billowing Sails',
   214069: 'Emergency Evacuation',
+  214070: 'Labor of Love',
+  214071: 'Welcome Back',
 };
 
 export function formatDiscWikiName(name: string): string {

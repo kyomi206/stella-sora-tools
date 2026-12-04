@@ -1141,7 +1141,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "10701_Potential_23",
-      "descTemplate": "Aegis of Light shields the main Trekker and then ricochets.\u000bWhen it hits the main Trekker, deals <color=#0abec5>&Param2& of Tilia's ATK</color> as AoE Lux Skill DMG and increases the Skill DMG taken by nearby enemies by <color=#0abec5>&Param3&</color>, lasting for &Param4&s, up to &Param5& stacks.",
+      "descTemplate": "Aegis of Light shields the main Trekker and then ricochets.\nUpon hitting the main Trekker, it creates a Lightning Array: Deals <color=#0abec5>&Param2& of Tilia's ATK</color> as AoE Lux Skill DMG and increases the Skill DMG taken by nearby enemies by <color=#0abec5>&Param3&</color>, lasting for &Param4&s. Stacks up to &Param5& times.",
       "params": [
         "Aegis Intervention",
         "8.8%/9.6%/10.5%/13.1%/14%/14.9%/16.7%/17.5%/18.4%/20.2%/21%/21.9%/22.8%",
@@ -1307,7 +1307,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "10701_Potential_24",
-      "descTemplate": "Aegis of Light deals an additional &Param3& of ATK as AoE Lux Skill DMG to targets whose HP are below <color=#ec6d21>&Param2&</color>. Also increases the Skill DMG they take by &Param4& for &Param5&s, stacking up to &Param6& times.\u000bThis effect can only be triggered once every &Param8&s.",
+      "descTemplate": "When Aegis of Light hits a target with HP below <color=#ec6d21>&Param2&</color>, it creates a Lightning Array: Deals &Param3& of Tilia's ATK as AoE Lux Skill DMG and increases the Skill DMG they take by &Param4& for &Param5&s, stacking up to &Param6& times.\nThis effect can only be triggered once every &Param8&s.",
       "params": [
         "Aegis Intervention",
         "35%/45%/55%/65%/75%/85%/95%/95%/95%",
@@ -2289,7 +2289,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_03",
-      "descTemplate": "Firenze generates <color=#0abec5>1</color> Shadow Clone every <color=#0abec5>5</color>s.\u000bWhen casting Elegant Parade (Main Skill), increases the number of Shadow Clone summoned by <color=#0abec5>&Param1&</color>.",
+      "descTemplate": "Firenze generates <color=#0abec5>1</color> Shadow Clone every <color=#0abec5>5</color>s.\nWhen casting Elegant Parade (Main Skill), increases the number of Shadow Clones summoned by <color=#0abec5>&Param1&</color>.",
       "params": [
         1
       ],
@@ -2311,7 +2311,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_04",
-      "descTemplate": "Upon vanishing, Firenze's Shadow Clone will explode, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Umbra Minion DMG.\u000bThe max limit of Shadow Clone increases by <color=#0abec5>&Param2&</color> for every other Umbra Trekker in the squad.",
+      "descTemplate": "Upon vanishing, Firenze's Shadow Clones will explode, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Umbra Minion DMG.\nThe max limit of Shadow Clones increases by <color=#0abec5>&Param2&</color> for every other Umbra Trekker in the squad.",
       "params": [
         "117%/135%/152%/205%/221%/238%/271%/285%/299%/327%/350%/374%/397%",
         1
@@ -2336,7 +2336,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "11001_Potential_01",
-      "descTemplate": "When Firenze deals Skill DMG, there is a &Param2& chance to deal an additional <color=#ec6d21>&Param1&</color> of ATK as Umbra Skill DMG. The chance is increased to &Param3& if the target is inflicted with Dark Burn. This effect can only be triggered &Param4& times every second.",
+      "descTemplate": "When Firenze deals Skill DMG, there is a &Param2& chance to deal an additional <color=#ec6d21>&Param1&</color> of ATK as Umbra Skill DMG. The chance is increased to &Param3& if the target is inflicted with Umbra Burn. This effect can only be triggered &Param4& times every second.",
       "params": [
         "64%/103%/141%/180%/218%/256%/295%/333%/372%",
         "40%",
@@ -2617,7 +2617,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_23",
-      "descTemplate": "Reign of Night (Support Skill) summons <color=#0abec5>2</color> more Shadow Clone, with the max limit increased by <color=#0abec5>&Param1&</color>.",
+      "descTemplate": "Reign of Night (Support Skill) summons <color=#0abec5>2</color> more Shadow Clones, with the max limit increased by <color=#0abec5>&Param1&</color>.",
       "params": [
         2
       ],
@@ -2639,7 +2639,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_24",
-      "descTemplate": "The Shadow Clone summoned by Reign of Night (Support Skill) will last <color=#0abec5>5</color>s longer on the battlefield.",
+      "descTemplate": "The Shadow Clones summoned by Reign of Night (Support Skill) will last <color=#0abec5>5</color>s longer on the battlefield.",
       "params": [],
       "maxLevel": 1,
       "effectType": [],
@@ -2760,7 +2760,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11001_Potential_23",
-      "descTemplate": "When a Shadow Clone deals damage, increases all present Shadow Clone' &Param3& by <color=#ec6d21>&Param1&</color>, up to &Param4& stacks.",
+      "descTemplate": "When a Shadow Clone deals damage, increases all present Shadow Clones' &Param3& by <color=#ec6d21>&Param1&</color>, up to &Param4& stacks.",
       "params": [
         "2.9%/4.6%/6.3%/8%/9.7%/11.4%/13.1%/14.8%/16.5%",
         6,
@@ -2837,7 +2837,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11001_Potential_23",
-      "descTemplate": "Upon vanishing, Shadow Clone will explode, dealing <color=#ec6d21>&Param1&</color> of ATK as AoE Umbra Minion DMG.",
+      "descTemplate": "Upon vanishing, Shadow Clones will explode, dealing <color=#ec6d21>&Param1&</color> of ATK as AoE Umbra Minion DMG.",
       "params": [
         "35%/55%/76%/97%/118%/138%/159%/180%/201%"
       ],
@@ -2886,7 +2886,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11001_Potential_41",
-      "descTemplate": "Firenze absorbs all Shadow Clone when casting Personal Tuition (Ultimate). Each Shadow Clone absorbed increases Ultimate DMG by <color=#ec6d21>&Param1&</color>, up to &Param2& stacks.",
+      "descTemplate": "Firenze absorbs all Shadow Clones when casting Personal Tuition (Ultimate). Each Shadow Clone absorbed increases Ultimate DMG by <color=#ec6d21>&Param1&</color>, up to &Param2& stacks.",
       "params": [
         "35%/55%/76%/97%/117%/138%/159%/179%/200%",
         5,
@@ -3002,7 +3002,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11101_Potential_02",
-      "descTemplate": "When &Param10& (Main Skill) hits a target, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG. \u000bWhen &Param4& hits a target, deals an additional <color=#0abec5>&Param2& of ATK</color> as AoE Aqua Skill DMG and inflicts Freeze to the target for &Param3&s. \u000bThis effect can only be triggered once every 12s.",
+      "descTemplate": "When &Param10& (Main Skill) hits a target, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG. \nWhen &Param4& hits a target, deals an additional <color=#0abec5>&Param2& of ATK</color> as AoE Aqua Skill DMG and inflicts Frozen to the target for &Param3&s. \nThis effect can only be triggered once every 12s.",
       "params": [
         "122%/134%/147%/183%/195%/208%/232%/244%/256%/269%/281%/293%/305%",
         "173%/190%/208%/259%/277%/294%/329%/346%/363%/381%/398%/415%/432%",
@@ -3231,7 +3231,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11101_Potential_04",
-      "descTemplate": "When Iris changes a target's status from Chill to Freeze, reduces &Param4& (Main Skill)'s Cooldown by &Param1&s. Also increases &Param5& by <color=#ec6d21>&Param2&</color> for &Param3&s. This effect can only be triggered once every 12s.",
+      "descTemplate": "When Iris changes a target's status from Chill to Frozen, reduces &Param4& (Main Skill)'s Cooldown by &Param1&s. Also increases &Param5& by <color=#ec6d21>&Param2&</color> for &Param3&s. This effect can only be triggered once every 12s.",
       "params": [
         1,
         "11%/14%/18%/21%/25%/28%/32%/35%/39%",
@@ -3264,7 +3264,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "Common_Potential_9",
-      "descTemplate": "When Iris is hit by a melee strike, deals <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicts Freeze on nearby targets for &Param2&s. This effect can only be triggered once every &Param3&s.",
+      "descTemplate": "When Iris is hit by a melee strike, deals <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicts Frozen on nearby targets for &Param2&s. This effect can only be triggered once every &Param3&s.",
       "params": [
         "92%/123%/154%/184%/215%/246%/276%/307%/338%",
         3,
@@ -3757,7 +3757,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "11101_Potential_24",
-      "descTemplate": "While &Param10& (Support Skill) is active, each time a target within its Attack Range is killed, deals an additional <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicts Freeze on nearby targets for 3s.",
+      "descTemplate": "While &Param10& (Support Skill) is active, each time a target within its Attack Range is killed, deals an additional <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicts Frozen on nearby targets for 3s.",
       "params": [
         "63%/84%/105%/126%/147%/168%/189%/210%/231%",
         "Iceberg Surge",
@@ -4777,7 +4777,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_02",
-      "descTemplate": "In Phase 2, increases the &Param10& dealt to targets with Chill/Freeze by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.",
+      "descTemplate": "In Phase 2, increases the &Param10& dealt to targets with Chill/Frozen by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.",
       "params": [
         "19%/30%/41%/52%/63%/74%/85%/96%/107%",
         "38%/60%/82%/104%/126%/148%/181%/203%/145%",
@@ -4879,7 +4879,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_03",
-      "descTemplate": "When Shimiao deals DMG to targets inflicted with Chill/Freeze with an Auto Attack, increases her &Param5& by &Param1& and &Param6& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "descTemplate": "When Shimiao deals DMG to targets inflicted with Chill/Frozen with an Auto Attack, increases her &Param5& by &Param1& and &Param6& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
       "params": [
         "5%",
         "4%/6%/9%/11%/13%/15%/18%/20%/22%",
@@ -4909,7 +4909,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "11301_Potential_02",
-      "descTemplate": "When Shimiao casts Rising Tides Phase 2 and kills a target with Freeze, the Skill can be cast again immediately. Also increases &Param1& by &Param2& for &Param3&s, up to <color=#ec6d21>&Param4&</color> stacks. \u000bThis effect can only be triggered <color=#ec6d21>&Param5&</color> times per Skill cast.",
+      "descTemplate": "When Shimiao casts Rising Tides Phase 2 and kills a target with Frozen, the Skill can be cast again immediately. Also increases &Param1& by &Param2& for &Param3&s, up to <color=#ec6d21>&Param4&</color> stacks. \nThis effect can only be triggered <color=#ec6d21>&Param5&</color> times per Skill cast.",
       "params": [
         "Skill DMG",
         "116%",
@@ -4937,7 +4937,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_01",
-      "descTemplate": "Increases &Param1& of Rising Tides (Main Skill) by <color=#ec6d21>&Param2&</color> against targets with Chill.\u000bIf the target also has Resilience Break, increases &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases &Param1& of Rising Tides (Main Skill) by <color=#ec6d21>&Param2&</color> against targets with Chill.\nIf the target also has Broken Resilience, increases &Param3& by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Resilience Break Efficiency",
         "53%/70%/88%/105%/123%/140%/158%/175%/193%",
@@ -5094,7 +5094,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_23",
-      "descTemplate": "Aqua Aide (Support Skill) can slow targets. When there are 2 or more slowed targets around Shimiao, increases her &Param4& by <color=#ec6d21>&Param5&</color> for &Param6&s.",
+      "descTemplate": "Aqua Aide (Support Skill) can slow targets. When there are more than 2 slowed targets around Shimiao, increases her &Param4& by <color=#ec6d21>&Param5&</color> for &Param6&s.",
       "params": [
         "Movement Speed",
         "-30%",
@@ -5202,7 +5202,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_21",
-      "descTemplate": "Increases &Param1& of Aqua Aide (Support Skill) by <color=#ec6d21>&Param2&</color> against targets with Chill.\u000bIf the target also has Resilience Break, increases &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases &Param1& of Aqua Aide (Support Skill) by <color=#ec6d21>&Param2&</color> against targets with Chill.\nIf the target also has Broken Resilience, increases &Param3& by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Resilience Break Efficiency",
         "8%/10%/13%/16%/18%/21%/23%/26%/29%",
@@ -5227,7 +5227,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_22",
-      "descTemplate": "When Shimiao kills a target with Aqua Mark: Torrent/Chill/Freeze, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered 3 times every 5s.",
+      "descTemplate": "When Shimiao kills a target with Aqua Mark: Torrent/Chill/Frozen, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered 3 times every 5s.",
       "params": [
         "1/2/3/4/5/6/7/8/9"
       ],
@@ -5299,7 +5299,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11301_Potential_41",
-      "descTemplate": "When casting Flood Mantra (Ultimate), increases the sweeping strike's Attack Range. Also increases Shimiao's &Param2& by <color=#ec6d21>&Param1&</color> to targets with Aqua Mark: Torrent/Chill/Freeze.",
+      "descTemplate": "When casting Flood Mantra (Ultimate), increases the sweeping strike's Attack Range. Also increases Shimiao's &Param2& by <color=#ec6d21>&Param1&</color> to targets with Aqua Mark: Torrent/Chill/Frozen.",
       "params": [
         "30%/48%/66%/84%/102%/119%/137%/155%/173%",
         "Ultimate DMG"
@@ -5322,7 +5322,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_4",
-      "descTemplate": "When casting Flood Mantra (Ultimate), increases the &Param10& dealt to targets inflicted with Chill/Freeze by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.",
+      "descTemplate": "When casting Flood Mantra (Ultimate), increases the &Param10& dealt to targets inflicted with Chill/Frozen by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.",
       "params": [
         "9%/14%/20%/25%/30%/35%/41%/46%/51%",
         "18%/28%/40%/50%/60%/70%/82%/92%/102%",
@@ -6608,7 +6608,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11501_Potential_26",
-      "descTemplate": "When the Lux Main Trekker deals Skill DMG, generates 1 Avalanche: Flying Blade to strike the target, dealing <color=#ec6d21>&Param2&</color> of Firefly's ATK as Lux Skill DMG and inflicting Lux Mark: Radiance. When this Avalanche: Flying Blade deals DMG, it increases the target's &Param3& by <color=#ec6d21>&Param4&</color> for &Param5&s based on the number of Glimmer stacks on the target, stacking up to &Param6& times.\u000bThis effect can only be triggered once every &Param7&s, and Firefly does not need to be on the battlefield.",
+      "descTemplate": "When the Lux Main Trekker deals Skill DMG, generates 1 Avalanche: Flying Blade to strike the target, dealing <color=#ec6d21>&Param2&</color> of Firefly's ATK as Lux Skill DMG and inflicting Lux Mark: Radiance. When this Avalanche: Flying Blade deals DMG, it increases the target's &Param3& by <color=#ec6d21>&Param4&</color> for &Param5&s based on the number of Light Curtain stacks on the target, stacking up to &Param6& times.\nThis effect can only be triggered once every &Param7&s, and Firefly does not need to be on the battlefield.",
       "params": [
         "Starflare Pursuit",
         "19.8%/31.6%/43.5%/55.3%/67.2%/79.1%/90.9%/102.8%/114.6%",
@@ -6640,7 +6640,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "11501_Potential_27",
-      "descTemplate": "When Sword Form ends, Firefly commands all Avalanche to strike targets around her. Each Avalanche deals <color=#ec6d21>&Param1& x2</color> of ATK as AoE Lux Skill DMG and inflicts Lux Mark: Radiance.\u000bIncreases Firefly's &Param2& by <color=#ec6d21>&Param3&</color> for &Param4&s each time this effect deals DMG, stacking up to &Param5& times.",
+      "descTemplate": "When Sword Form ends, Firefly commands all Avalanches to strike targets around her. Each Avalanche deals <color=#ec6d21>&Param1& x2</color> of ATK as AoE Lux Skill DMG and inflicts Lux Mark: Radiance.\nIncreases Firefly's &Param2& by <color=#ec6d21>&Param3&</color> for &Param4&s each time this effect deals DMG, stacking up to &Param5& times.",
       "params": [
         "34%/55%/76%/96%/117%/138%/158%/179%/200%",
         "Skill Crit DMG",
@@ -8424,7 +8424,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11801_Potential_03",
-      "descTemplate": "When casting Sleight of Scythe (Main Skill), gains <color=#0abec5>2</color> stacks of Nether Energy.\u000bEach Auto Attack will automatically consume 2 stacks of Nether Energy to launch 3 Shadow Scythes, dealing <color=#0abec5>&Param1& of ATK</color> as Umbra Auto Attack DMG.",
+      "descTemplate": "When casting Sleight of Scythe (Main Skill), gains <color=#0abec5>2</color> stacks of Necro Energy.\nEach Auto Attack will automatically consume 2 stacks of Necro Energy to launch 3 Shadow Scythes, dealing <color=#0abec5>&Param1& of ATK</color> as Umbra Auto Attack DMG.",
       "params": [
         "77%/85%/92%/115%/123%/131%/146%/154%/162%/177%/185%/192%/200%",
         "OnceAdditionalAttributeValue,NoLevel,11803011,Value1,10KHdPct",
@@ -8450,7 +8450,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11801_Potential_04",
-      "descTemplate": "When launching the final strike of Midnight Cleave, gains <color=#0abec5>1</color> stack of Nether Energy.\u000bEach Auto Attack will automatically consume 2 stacks of Nether Energy to launch 3 Shadow Scythes, each dealing <color=#0abec5>&Param1& of ATK</color> as Umbra Auto Attack DMG.",
+      "descTemplate": "When launching the final strike of Midnight Cleave, gains <color=#0abec5>1</color> stack of Necro Energy.\nEach Auto Attack will automatically consume 2 stacks of Necro Energy to launch 3 Shadow Scythes, each dealing <color=#0abec5>&Param1& of ATK</color> as Umbra Auto Attack DMG.",
       "params": [
         "77%/85%/92%/115%/123%/131%/146%/154%/162%/177%/185%/192%/200%",
         "OnceAdditionalAttributeValue,NoLevel,11804011,Value1,10KHdPct",
@@ -10536,6 +10536,783 @@
       "briefDesc": "When casting the Ultimate, increases Canace's ATK."
     }
   ],
+  "121": [
+    {
+      "id": 512101,
+      "characterId": 121,
+      "name": "Crimson Cyclone",
+      "nameCN": "碎红回旋",
+      "nameJP": "舞い踊る火刃",
+      "nameKR": "흩어지는 붉은 회전",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_01",
+      "descTemplate": "When the shield bash of Crimson Slam (Main Skill) deals DMG, it produces 1 splitting bullet that deals <color=#0abec5>&Param1&</color> of ATK as Ignis Skill DMG.\nThe bullet quickly splits into 2 Whirling Hexblades that attack the current target, dealing <color=#0abec5>&Param2&</color> of ATK as Ignis Skill DMG.",
+      "params": [
+        "88%/101%/114%/153%/166%/178%/202%/213%/224%/245%/263%/279%/295%",
+        "43%/49%/56%/75%/81%/87%/99%/104%/109%/120%/129%/136%/144%"
+      ],
+      "maxLevel": 1,
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill, scale with Skill)"
+      ],
+      "briefDesc": "The shield bash of Crimson Slam (Main Skill) fires 1 bullet. Once it splits, it generates Whirling Hexblades that attack enemies."
+    },
+    {
+      "id": 512102,
+      "characterId": 121,
+      "name": "Crimson Cascade",
+      "nameCN": "红叶层叠",
+      "nameJP": "重なる落葉",
+      "nameKR": "겹겹이 쌓인 단풍",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_02",
+      "descTemplate": "The shield bash of Crimson Slam (Main Skill) deals an additional instance of <color=#0abec5>&Param1&</color> of ATK as Ignis Skill DMG.\nThe shield bash of Crimson Slam: Blazing (Enhanced Main Skill) deals an additional instance of <color=#0abec5>&Param2&</color> of ATK as Ignis Skill DMG.",
+      "params": [
+        "104%/120%/136%/183%/197%/212%/241%/254%/266%/293%/313%/332%/351%",
+        "209%/240%/272%/366%/395%/424%/483%/508%/533%/585%/627%/664%/702%"
+      ],
+      "maxLevel": 1,
+      "effectType": [],
+      "damageType": [
+        "Skill (6.2967e, from Skill, scale with Skill)",
+        "Skill (8.3116e, from Skill, scale with Skill)"
+      ],
+      "briefDesc": "The shield bash of Crimson Slam (Main Skill) deals an additional instance of DMG."
+    },
+    {
+      "id": 512103,
+      "characterId": 121,
+      "name": "Crimson Flurry",
+      "nameCN": "红叶纷飞",
+      "nameJP": "落火乱舞",
+      "nameKR": "흩날리는 단풍",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_03",
+      "descTemplate": "Increases Blazing Cleave's attack range, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Ignis Auto Attack DMG.\nWhen Blazing Cleave deals DMG, applies Blaze Brand for &Param4&s, up to &Param5& stacks. When Blazing Cleave deals DMG to an enemy with Blaze Brand, increases Blazing Cleave's &Param2& by <color=#0abec5>&Param3&</color> for each stack of Blaze Brand.",
+      "params": [
+        "225%/259%/293%/394%/425%/457%/520%/547%/574%/630%/675%/716%/756%",
+        "DMG multiplier",
+        "9%",
+        8,
+        4
+      ],
+      "maxLevel": 1,
+      "effectType": [
+        "Ignis DMG Taken (base)"
+      ],
+      "damageType": [
+        "Auto Attack (5.184e, from Skill, scale with Skill)"
+      ],
+      "briefDesc": "Increases Blazing Cleave's attack range and DMG dealt. When Blazing Cleave deals DMG, increases the DMG multiplier of subsequent Blazing Cleaves."
+    },
+    {
+      "id": 512104,
+      "characterId": 121,
+      "name": "Blazing Echo",
+      "nameCN": "炽红回响",
+      "nameJP": "錦火の反響",
+      "nameKR": "붉은 불꽃의 메아리",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_04",
+      "descTemplate": "When Kaede casts Blazing Cleave, she strikes 1 additional time.\nWhen gaining Searing Flame, increases Kaede's &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s.",
+      "params": [
+        "Auto Attack DMG",
+        "20%",
+        10
+      ],
+      "maxLevel": 1,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "Blazing Cleave strikes 1 additional time. When gaining , increases Kaede's Auto Attack DMG."
+    },
+    {
+      "id": 512105,
+      "characterId": 121,
+      "name": "Hexblade Tempering",
+      "nameCN": "魔刃淬火",
+      "nameJP": "精錬・一葉の刃",
+      "nameKR": "마검 담금질",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_05",
+      "descTemplate": "When Whirling Hexblade deals DMG, it deals an additional instance of <color=#ec6d21>&Param1&</color> of ATK as Ignis Skill DMG.",
+      "params": [
+        "45%/72%/99%/126%/153%/180%/198%/212%/225%"
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill)"
+      ],
+      "briefDesc": "When Whirling Hexblade deals DMG, it deals an additional instance of DMG."
+    },
+    {
+      "id": 512106,
+      "characterId": 121,
+      "name": "Hexblade Resonance",
+      "nameCN": "魔刃共鸣",
+      "nameJP": "共鳴・一葉の刃",
+      "nameKR": "마검 공명",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_01",
+      "descTemplate": "When Whirling Hexblade deals DMG, increases Ignis Trekkers' &Param1& in the squad by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "params": [
+        "Skill DMG",
+        "12%/19.2%/26.4%/33.6%/40.8%/48%/52.8%/56.4%/60%",
+        8,
+        1
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Skill DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "When Whirling Hexblade deals DMG, increases Ignis Trekkers' Skill DMG in the squad."
+    },
+    {
+      "id": 512107,
+      "characterId": 121,
+      "name": "Emberheat Pursuit",
+      "nameCN": "炽热追击",
+      "nameJP": "灼熱の追撃",
+      "nameKR": "작열 추격",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_05",
+      "descTemplate": "While Searing Flame is active, when a Support Trekker deals Skill DMG to an enemy, Kaede deals <color=#ec6d21>&Param1&</color> of ATK as Ignis Skill DMG to that enemy, up to once every 1s.\nThis DMG is considered DMG dealt by Whirling Hexblade.",
+      "params": [
+        "45%/72%/99%/126%/153%/180%/198%/212%/226%"
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill)"
+      ],
+      "briefDesc": "While is active, triggers additional DMG when a Support Trekker deals Skill DMG."
+    },
+    {
+      "id": 512108,
+      "characterId": 121,
+      "name": "Blazing Variant",
+      "nameCN": "炽红变式",
+      "nameJP": "錦火の変奏",
+      "nameKR": "붉은 불꽃 변형",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_03",
+      "descTemplate": "Increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color>.\nWhile Searing Flame is active, replaces the 3rd hit of Kaede's Auto Attack with Blazing Cleave, which is unleashed immediately after the 1st hit.\nBlazing Cleave can trigger Ignis Mark and generate Flamebloom: deals <color=#fb8037>&Param3&</color> of ATK as AoE Ignis Mark DMG and applies Ember Stamen.",
+      "params": [
+        "Auto Attack DMG",
+        "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",
+        "28%/36%/45%/53%/61%/70%/78%/86%/95%",
+        "ATK",
+        "-2%",
+        3
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG",
+        "ATK (%)"
+      ],
+      "damageType": [
+        "Mark (scale with Upgrade)"
+      ],
+      "briefDesc": "Increases Kaede's Auto Attack DMG.While is active, enhances Kaede's Auto Attacks. Blazing Cleave can trigger ."
+    },
+    {
+      "id": 512109,
+      "characterId": 121,
+      "name": "Blazing Momentum",
+      "nameCN": "炽红气势",
+      "nameJP": "猛る錦火",
+      "nameKR": "붉은 불꽃의 기세",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_03",
+      "descTemplate": "When Blazing Cleave deals DMG to enemies with Ignis Mark, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "params": [
+        "Auto Attack DMG",
+        "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",
+        8,
+        1
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "When Blazing Cleave deals DMG to enemies with , increases Kaede's Auto Attack DMG."
+    },
+    {
+      "id": 512110,
+      "characterId": 121,
+      "name": "Forests Aflame",
+      "nameCN": "层林尽染",
+      "nameJP": "焔の帷",
+      "nameKR": "붉게 물든 숲",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_03",
+      "descTemplate": "Increases Kaede's &Param1& dealt to elite or higher-tier targets by <color=#ec6d21>&Param2&</color>.\nIncreases Blazing Cleave's &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "params": [
+        "Auto Attack DMG",
+        "5%/8%/11%/14%/17%/20%/22%/23.5%/25%",
+        "DMG multiplier",
+        "7.5%/12%/16.5%/21%/25.5%/30%/34%/37.5%/40%"
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [],
+      "briefDesc": "Increases Kaede's Auto Attack DMG dealt to elite or higher-tier targets, and increases Blazing Cleave's DMG multiplier."
+    },
+    {
+      "id": 512111,
+      "characterId": 121,
+      "name": "Sisterly Wish",
+      "nameCN": "姐姐的心愿",
+      "nameJP": "お姉ちゃんの願い",
+      "nameKR": "언니의 소원",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_15",
+      "descTemplate": "When the squad consists entirely of Ignis Trekkers or Petal Bloom members, increases the squad's &Param1& by <color=#ec6d21>&Param2&</color> and further increases Versatile Trekkers' &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "params": [
+        "ATK",
+        "10%/16%/22%/28%/34%/40%/44%/47%/50%",
+        "ATK",
+        "10%/16%/22%/28%/34%/40%/44%/47%/50%"
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "briefDesc": "When the squad consists entirely of Ignis Trekkers or Petal Bloom members, increases the squad's ATK and further increases Versatile Trekkers' ATK."
+    },
+    {
+      "id": 512112,
+      "characterId": 121,
+      "name": "Sisterly Composure",
+      "nameCN": "姐姐的从容",
+      "nameJP": "お姉ちゃんの余裕",
+      "nameKR": "언니의 여유",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_14",
+      "descTemplate": "When dodging, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "params": [
+        "ATK",
+        "12%/19.2%/26.4%/33.6%/40.8%/48%/52.8%/56.4%/60%",
+        8
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "briefDesc": "When dodging, increases Kaede's ATK."
+    },
+    {
+      "id": 512113,
+      "characterId": 121,
+      "name": "Sisterly Guard",
+      "nameCN": "姐姐的守备",
+      "nameJP": "お姉ちゃんの守り",
+      "nameKR": "언니의 수비",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_25",
+      "descTemplate": "When Kaede triggers Ignis Mark, she gains a shield equal to <color=#fb8037>&Param1&</color> of Max Base HP for &Param2&s. This effect can be triggered once every 12s.",
+      "params": [
+        "3.7%/6%/8.2%/10.5%/12.7%/15%/16%/17%/18%",
+        6
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [],
+      "briefDesc": "When Kaede triggers , she gains a shield."
+    },
+    {
+      "id": 512141,
+      "characterId": 121,
+      "name": "Wheelspin: Unleashed",
+      "nameCN": "轮转·全开",
+      "nameJP": "爆華・上昇",
+      "nameKR": "회전·최대 출력",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "icon": "Common_Potential_11",
+      "descTemplate": "Casting Wheelspin Wildfire (Ultimate) increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "params": [
+        "Ultimate DMG",
+        "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",
+        10
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Ultimate DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "Casting Wheelspin Wildfire (Ultimate) increases Kaede's Ultimate DMG."
+    },
+    {
+      "id": 512142,
+      "characterId": 121,
+      "name": "Wheelspin: Stillness",
+      "nameCN": "轮转·平息",
+      "nameJP": "爆華・併呑",
+      "nameKR": "회전·잠잠",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "icon": "Common_Potential_8",
+      "descTemplate": "When Wheelspin Wildfire (Ultimate) deals DMG, reduces enemies' &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "params": [
+        "ATK",
+        "-6%/-9.6%/-13.2%/-16.8%/-20.4%/-24%/-26.4%/-28.2%/-30%",
+        5
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "briefDesc": "When Wheelspin Wildfire (Ultimate) deals DMG, reduces enemies' ATK."
+    },
+    {
+      "id": 512143,
+      "characterId": 121,
+      "name": "Wheelspin: Blade Renewal",
+      "nameCN": "轮转·续刃",
+      "nameJP": "爆華・継刃",
+      "nameKR": "회전·연속 칼날",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "icon": "12101_Potential_41",
+      "descTemplate": "While Wheelspin Wildfire (Ultimate) is active, fires 4 Wheelblades at random enemies every 2s, dealing <color=#ec6d21>&Param1&</color> of ATK as Ignis Ultimate DMG.",
+      "params": [
+        "30%/48%/66%/84%/102%/120%/132%/141%/150%"
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [
+        "Ultimate (from Ultimate)"
+      ],
+      "briefDesc": "While Wheelspin Wildfire (Ultimate) is active, periodically fires Wheelblades at random enemies."
+    },
+    {
+      "id": 512121,
+      "characterId": 121,
+      "name": "Wheelspin Unending",
+      "nameCN": "轮转不息",
+      "nameJP": "止まらぬ華弁",
+      "nameKR": "멈추지 않는 회전",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_21",
+      "descTemplate": "Enhances Spark Wheel, dealing <color=#0abec5>&Param1& x4</color> of ATK as Ignis Skill DMG.\nWhile Sanctuary is active, grants Kaede 1 stack of Whirlblade when Spark Wheel or Whirling Hexblade lands a crit hit.\nCan gain up to 1 stack of Whirlblade every 0.75s.",
+      "params": [
+        "105%/121%/137%/184%/199%/214%/243%/256%/268%/295%/316%/335%/353%"
+      ],
+      "maxLevel": 1,
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill, scale with Skill)"
+      ],
+      "briefDesc": "Increases DMG dealt by Spark Wheel. While is active, grants when Spark Wheel or Whirling Hexblade lands a crit hit."
+    },
+    {
+      "id": 512122,
+      "characterId": 121,
+      "name": "Whirling Surge",
+      "nameCN": "回旋激荡",
+      "nameJP": "激しき旋廻",
+      "nameKR": "거세지는 회전",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_22",
+      "descTemplate": "After casting Ember Sanctuary (Support Skill), periodically gains Whirlblade, up to 6 stacks.\nWhile Sanctuary is active, each time Kaede gains Whirlblade, she fires a Whirling Hexblade from the Main Trekker at their target, dealing <color=#0abec5>&Param1&</color> of ATK as Ignis Skill DMG and applying Ignis Mark: Sacred Flame.",
+      "params": [
+        "162%/187%/211%/284%/307%/330%/375%/395%/414%/455%/487%/516%/546%"
+      ],
+      "maxLevel": 1,
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill, scale with Skill)"
+      ],
+      "briefDesc": "After casting Ember Sanctuary (Support Skill), periodically gains . While is active, upon gaining , fires Whirling Hexblade at the Main Trekker's target and applies ."
+    },
+    {
+      "id": 512123,
+      "characterId": 121,
+      "name": "Ember Combo",
+      "nameCN": "飞火连携",
+      "nameJP": "錦穿火・交",
+      "nameKR": "불꽃 연계",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_23",
+      "descTemplate": "For a period of time after casting Ember Sanctuary (Support Skill), Kaede assists the Main Trekker's attacks.\nWhile assisting, Kaede alternates the 1st hit of her Auto Attack and Crimson Lunge against enemies.\nEach time Crimson Lunge is cast, increases Kaede's &Param2& by <color=#0abec5>&Param3&</color> for &Param4&s, up to &Param5& stacks.",
+      "params": [
+        "",
+        "Auto Attack DMG",
+        "10%",
+        6,
+        3
+      ],
+      "maxLevel": 1,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "For a period of time after casting Ember Sanctuary (Support Skill), Kaede alternates Auto Attacks with Crimson Lunge to assist the Main Trekker's attacks. Casting Crimson Lunge increases Kaede's Auto Attack DMG."
+    },
+    {
+      "id": 512124,
+      "characterId": 121,
+      "name": "Scarlet Weave",
+      "nameCN": "绯红交错",
+      "nameJP": "錦穿火・累",
+      "nameKR": "엇갈리는 진홍",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "icon": "12101_Potential_24",
+      "descTemplate": "When casting Crimson Lunge, Kaede unleashes an additional Crimson Lunge, dealing <color=#0abec5>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nIncreases Crimson Lunge's &Param2& by <color=#0abec5>&Param3&</color>.",
+      "params": [
+        "429%/493%/557%/750%/810%/870%/990%/1041%/1093%/1200%/1286%/1363%/1440%",
+        "Auto Attack Crit Rate",
+        "20%"
+      ],
+      "maxLevel": 1,
+      "effectType": [],
+      "damageType": [
+        "Auto Attack (from Skill, scale with Skill)"
+      ],
+      "briefDesc": "When casting Crimson Lunge, Kaede deals an additional instance of DMG. Increases Crimson Lunge's Auto Attack Crit Rate."
+    },
+    {
+      "id": 512125,
+      "characterId": 121,
+      "name": "Hexblade Overflow",
+      "nameCN": "魔刃溢出",
+      "nameJP": "一葉の刃・越",
+      "nameKR": "넘치는 마검",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_22",
+      "descTemplate": "Increases max Whirlblade stacks to <color=#ec6d21>&Param1&</color>.\nAfter Whirlblade reaches 10 stacks, each time Whirling Hexblade is fired, 1 additional blade is fired.\nWhen Whirling Hexblade deals DMG, increases enemies' &Param2& by <color=#ec6d21>&Param3&</color> for &Param4&s, up to &Param5& stacks.",
+      "params": [
+        "10/10/12/12/14/16/16/16/16",
+        "Ignis DMG Taken",
+        "0.5%/0.8%/1.1%/1.4%/1.7%/2%/2.2%/2.3%/2.5%",
+        3,
+        12
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "Ignis DMG Taken (base)",
+        "ELEMENTTYPE_:(Ignis) Skill DMG"
+      ],
+      "damageType": [],
+      "briefDesc": "Increases max stacks. When reaches 10 stacks, fires an additional Whirling Hexblade. Whirling Hexblade increases enemies' Ignis DMG Taken."
+    },
+    {
+      "id": 512126,
+      "characterId": 121,
+      "name": "Amplified Spin",
+      "nameCN": "转幅提升",
+      "nameJP": "加速する旋廻",
+      "nameKR": "회전 폭 증가",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_22",
+      "descTemplate": "After gaining Whirlblade, increases Spark Wheel and Whirling Hexblade's &Param1& by <color=#ec6d21>&Param2&</color>.\nWhen Whirlblade reaches 10 stacks, Whirling Hexblade increases enemies' &Param3& by <color=#ec6d21>&Param4&</color> for &Param5&s, up to &Param6& stacks.",
+      "params": [
+        "Skill Crit Rate",
+        "5%/8%/11%/14%/17%/20%/20%/20%/20%",
+        "Ignis DMG Taken",
+        "0.7%/1.2%/1.6%/2.1%/2.5%/3%/3.4%/3.7%/4%",
+        3,
+        12
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "Ignis DMG Taken (base)"
+      ],
+      "damageType": [],
+      "briefDesc": "Gaining increases Spark Wheel and Whirling Hexblade's Skill Crit Rate. When reaches 10 stacks, Whirling Hexblade increases enemies' Ignis DMG Taken."
+    },
+    {
+      "id": 512127,
+      "characterId": 121,
+      "name": "Whirl Resonance",
+      "nameCN": "回旋共振",
+      "nameJP": "旋廻共振",
+      "nameKR": "회전 공명",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_14",
+      "descTemplate": "When Whirlblade reaches 10 stacks, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.\nWhen Kaede is off the field, after the Main Trekker triggers Ignis Mark and generates Conflagration, increases the squad's &Param4& by <color=#ec6d21>&Param5&</color> for &Param6&s.",
+      "params": [
+        "ATK",
+        "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",
+        8,
+        "Skill Crit Rate",
+        "7.5%/12%/16.5%/21%/25.5%/30%/30%/30%/30%",
+        4,
+        1
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)",
+        "Skill Crit Rate (base)"
+      ],
+      "damageType": [],
+      "briefDesc": "When reaches 10 stacks, increases Kaede's ATK. When Kaede is off the field, after the Main Trekker triggers and generates , increases the squad's Skill Crit Rate."
+    },
+    {
+      "id": 512128,
+      "characterId": 121,
+      "name": "Crimson Riposte",
+      "nameCN": "飞红回刺",
+      "nameJP": "錦穿火・極",
+      "nameKR": "붉은 잎 되찌르기",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "12101_Potential_24",
+      "descTemplate": "Within 15s after the Main Trekker triggers Ignis Mark, Kaede's next Crimson Lunge is cast twice in a row.\nIncreases the &Param1& of Kaede's Crimson Lunge by <color=#ec6d21>&Param2&</color>. When Crimson Lunge deals DMG, increases enemies' &Param3& by <color=#ec6d21>&Param4&</color> for &Param5&s, up to &Param6& stacks.",
+      "params": [
+        "Crit DMG",
+        "7.5%/12%/16.5%/21%/25.5%/30%/30%/30%/30%",
+        "Ignis DMG Taken",
+        "1.5%/2.4%/3.3%/4.2%/5.1%/6%/6.6%/7%/7.5%",
+        4,
+        4
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "Ignis DMG Taken (base)"
+      ],
+      "damageType": [],
+      "briefDesc": "After the Main Trekker triggers , enhances Kaede's Crimson Lunge. Increases Crimson Lunge's Crit DMG and increases enemies' Ignis DMG Taken."
+    },
+    {
+      "id": 512129,
+      "characterId": 121,
+      "name": "Radiant Burst",
+      "nameCN": "光芒四射",
+      "nameJP": "まばゆい輝き",
+      "nameKR": "눈부신 광채",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_15",
+      "descTemplate": "If there is an Ignis Vanguard Trekker or another Petal Bloom member in the squad, casting Crimson Lunge increases the squad's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks.",
+      "params": [
+        "ATK",
+        "5%/8%/11%/14%/17%/20%/22%/23.5%/25%",
+        3,
+        4
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "briefDesc": "If there is an Ignis Vanguard Trekker or another Petal Bloom member in the squad, casting Crimson Lunge increases the squad's ATK."
+    },
+    {
+      "id": 512130,
+      "characterId": 121,
+      "name": "Frontline Rally",
+      "nameCN": "先头鼓舞",
+      "nameJP": "傍らのお姉ちゃん",
+      "nameKR": "선두의 격려",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_8",
+      "descTemplate": "When Kaede is on the battlefield, after the Main Trekker's Auto Attack DMG lands a crit hit, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks.\nFor the next &Param3&s, Kaede's Auto Attack DMG increases enemies' &Param5& by <color=#ec6d21>&Param6&</color> for &Param7&s, up to &Param8& stacks.",
+      "params": [
+        "Auto Attack DMG",
+        "3.1%/5%/6.8%/8.7%/10.6%/12.5%/13.7%/14.6%/15.6%",
+        8,
+        4,
+        "Ignis DMG Taken",
+        "0.7%/1.2%/1.6%/2.1%/2.5%/3%/3.4%/3.8%/4%",
+        2,
+        12
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ELEMENTTYPE_:(Ignis) Auto Attack DMG",
+        "Ignis DMG Taken (base)"
+      ],
+      "damageType": [],
+      "briefDesc": "When Kaede is on the battlefield, after the Main Trekker's Auto Attack lands a crit hit, increases Kaede's Auto Attack DMG. For a period of time afterward, Kaede's Auto Attack DMG increases enemies' Ignis DMG Taken."
+    },
+    {
+      "id": 512131,
+      "characterId": 121,
+      "name": "Sisterly Encouragement",
+      "nameCN": "姐姐的鼓励",
+      "nameJP": "お姉ちゃんの鼓舞",
+      "nameKR": "언니의 응원",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_15",
+      "descTemplate": "When the squad consists only of Ignis Trekkers or Petal Bloom members, increases the squad's &Param1& by <color=#ec6d21>&Param2&</color> and further increases Versatile and Support Trekkers' &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "params": [
+        "Crit DMG",
+        "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",
+        "Crit Rate",
+        "7.5%/12%/16.5%/21%/25.5%/30%/30%/30%/30%"
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "Crit DMG (base)",
+        "Crit Rate (base)"
+      ],
+      "damageType": [],
+      "briefDesc": "When the squad consists only of Ignis Trekkers or Petal Bloom members, increases the squad's Crit DMG and further increases Versatile and Support Trekkers' Crit Rate."
+    },
+    {
+      "id": 512132,
+      "characterId": 121,
+      "name": "Sisterly Sanctuary",
+      "nameCN": "姐姐的庇护",
+      "nameJP": "お姉ちゃんの加護",
+      "nameKR": "언니의 비호",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_25",
+      "descTemplate": "When the Main Trekker takes DMG, immediately grants them a shield equal to <color=#ec6d21>&Param1&</color> of Kaede's Max Base HP for &Param2&s. This effect can be triggered once every 12s.",
+      "params": [
+        "3.7%/6%/8.2%/10.5%/12.7%/15%/16%/17%/18%",
+        6
+      ],
+      "maxLevel": 6,
+      "effectType": [],
+      "damageType": [],
+      "briefDesc": "When the Main Trekker takes DMG, grants them a Shield."
+    },
+    {
+      "id": 512133,
+      "characterId": 121,
+      "name": "Maplewoods Aflame",
+      "nameCN": "枫林如火",
+      "nameJP": "燃えるお姉ちゃん",
+      "nameKR": "불타는 단풍 숲",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "icon": "Common_Potential_11",
+      "descTemplate": "After any Ignis Trekker in the squad triggers Ignis Mark, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "params": [
+        "ATK",
+        "2.5%/4%/5.5%/7%/8.5%/10%/11%/11.7%/12.5%",
+        10,
+        6
+      ],
+      "maxLevel": 6,
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "briefDesc": "After any Ignis Trekker in the squad triggers , increases Kaede's ATK."
+    }
+  ],
   "123": [
     {
       "id": 512301,
@@ -11516,7 +12293,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "12501_Potential_03",
-      "descTemplate": "When &Param10& (Main Skill) deals DMG to a normal target with Freeze, there is a &Param1& chance to trigger Shatter.\u000bWhen dealing DMG to an elite or boss target with Chill/Freeze, there is a &Param1& chance to increase the DMG dealt by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "When &Param10& (Main Skill) deals DMG to a normal target with Frozen, there is a &Param1& chance to trigger Shattered Ice.\nWhen &Param10& (Main Skill) deals DMG to an elite or boss target with Chill/Frozen, there is a &Param1& chance to increase the DMG dealt by <color=#ec6d21>&Param2&</color>.",
       "params": [
         "50%",
         "19%/31%/42%/54%/65%/77%/88%/100%/111%",
@@ -11580,7 +12357,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "Common_Potential_9",
-      "descTemplate": "When Freesia triggers Aqua Mark, if she is in Berserk, extends the duration of her Berserk by <color=#ec6d21>&Param1&</color>s. This effect can only be triggered <color=#ec6d21>&Param2&</color> times.",
+      "descTemplate": "When Freesia triggers Aqua Mark: Torrent, if she is in Berserk, extends the duration of her Berserk by <color=#ec6d21>&Param1&</color>s. This effect can only be triggered <color=#ec6d21>&Param2&</color> times.",
       "params": [
         "1/2/2/3/3/4/4/5/5",
         "1/1/2/2/3/3/4/4/5",
@@ -11611,7 +12388,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_11",
-      "descTemplate": "Freesia can dodge one more time.\u000bWhen Freesia triggers Aqua Mark, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered once every &Param2&s.",
+      "descTemplate": "Freesia can dodge one more time.\nWhen Freesia triggers Aqua Mark: Torrent, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered once every &Param2&s.",
       "params": [
         "5/6/7/8/9/11/12/13/14",
         5,
@@ -11673,7 +12450,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_Water_1",
-      "descTemplate": "&Param10& (Ultimate) can trigger Aqua Mark, dealing &Param1& of ATK as AoE Aqua Mark DMG and inflicting Chill. Also increases Freesia's ATK by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks.",
+      "descTemplate": "&Param10& (Ultimate) can trigger Aqua Mark: Torrent, dealing &Param1& of ATK as AoE Aqua Mark DMG and inflicting Chill. Also increases Freesia's ATK by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks.",
       "params": [
         "52%/67%/82%/98%/113%/129%/144%/159%/175%",
         "2%/3.2%/4.4%/5.6%/6.8%/8%/9.2%/10.4%/11.6%",
@@ -11803,7 +12580,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "12501_Potential_24",
-      "descTemplate": "When Freesia hits targets inflicted with Chill/Freeze, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG.",
+      "descTemplate": "When Freesia hits targets inflicted with Chill/Frozen, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG.",
       "params": [
         "80%/92%/105%/141%/152%/163%/186%/195%/205%/224%/240%/256%/273%",
         "",
@@ -11933,7 +12710,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "12501_Potential_23",
-      "descTemplate": "While Freesia is in Berserk, after her Auto Attacks hit targets inflicted with Chill/Freeze, increases her ATK by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times.",
+      "descTemplate": "While Freesia is in Berserk, after her Auto Attacks hit targets inflicted with Chill/Frozen, increases her ATK by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times.",
       "params": [
         "3.4%/5.4%/7.4%/9.4%/11.4%/13.4%/15.4%/17.4%/19.4%",
         3,
@@ -12193,7 +12970,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "12501_Potential_41",
-      "descTemplate": "When Freesia enters the Berserk status, she inflicts Freeze on nearby targets for &Param1&s.\u000bWithin &Param2&s after casting the Ultimate, Auto Attack DMG dealt on an elite or boss target with Chill/Freeze have a &Param3& chance to increase by <color=#ec6d21>&Param4&</color>.\u000bAuto Attack DMG dealt on a normal target with Freeze have a &Param3& chance to trigger Shatter.",
+      "descTemplate": "When Freesia enters the Berserk status, she inflicts Frozen on nearby targets for &Param1&s.\nWithin &Param2&s after casting the Ultimate, Auto Attack DMG dealt on an elite or boss target with Chill/Frozen have a &Param3& chance to increase by <color=#ec6d21>&Param4&</color>.\nAuto Attack DMG dealt on a normal target with Frozen have a &Param3& chance to trigger Shattered Ice.",
       "params": [
         3,
         10,
@@ -12756,7 +13533,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "12601_Potential_23",
-      "descTemplate": "When Mindflare Butterflies die, they will transform into Scorched Butterfly, each dealing <color=#ec6d21>&Param1& of ATK</color> as Ignis Skill DMG.",
+      "descTemplate": "When Mindflare Butterflies die, they will transform into Scorched Butterflies, each dealing <color=#ec6d21>&Param1& of ATK</color> as Ignis Skill DMG.",
       "params": [
         "14.5%/19.4%/24.2%/29%/33.9%/38.7%/43.6%/48.4%/53.2%"
       ],
@@ -13672,7 +14449,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "12701_Potential_41",
-      "descTemplate": "Increases the Ultimate DMG dealt of Slicing Riptide (Ultimate) to targets with Aqua Mark: Torrent/Chill/Freeze by <color=#ec6d21>&Param1&</color>.",
+      "descTemplate": "Increases the Ultimate DMG dealt of Slicing Riptide (Ultimate) to targets with Aqua Mark: Torrent/Chill/Frozen by <color=#ec6d21>&Param1&</color>.",
       "params": [
         "37%/60%/82%/105%/127%/149%/172%/194%/217%"
       ],
@@ -14027,7 +14804,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_Water_1",
-      "descTemplate": "&Param10& (Ultimate) can trigger Aqua Mark. Triggering this Mark increases own and the Advertising Doll's &Param2& by <color=#ec6d21>&Param1&</color> for &Param3&s.",
+      "descTemplate": "&Param10& (Ultimate) can trigger Aqua Mark: Torrent. Triggering this Mark increases own and the Advertising Doll's &Param2& by <color=#ec6d21>&Param1&</color> for &Param3&s.",
       "params": [
         "20%/33%/45%/57%/69%/81%/94%/106%/118%",
         "Aqua DMG",
@@ -14616,7 +15393,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13001_Potential_41",
-      "descTemplate": "Each time &Param10& (Ultimate) hits a target inflicted with Freeze/Chill, increases rain of arrows' duration by &Param1&s and its &Param3& dealt by <color=#ec6d21>&Param2&</color>. This effect can only be triggered &Param4& times.",
+      "descTemplate": "Each time &Param10& (Ultimate) hits a target inflicted with Frozen/Chill, increases rain of arrows' duration by &Param1&s and its &Param3& dealt by <color=#ec6d21>&Param2&</color>. This effect can only be triggered &Param4& times.",
       "params": [
         1,
         "20%/32%/44%/56%/68%/79%/91%/103%/115%",
@@ -15641,7 +16418,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "Common_Potential_Wind_1",
-      "descTemplate": "Increases Nazuka's &Param1& by <color=#ec6d21>&Param2&</color>. \u000bAromatic Tempest (Ultimate) can trigger Ventus Mark.",
+      "descTemplate": "Increases Nazuka's &Param1& by <color=#ec6d21>&Param2&</color>. \nAromatic Tempest (Ultimate) can trigger Ventus Mark: Breeze.",
       "params": [
         "Ventus DMG",
         "15%/24%/33%/42%/51%/60%/69%/78%/87%",
@@ -15924,7 +16701,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13301_Potential_23",
-      "descTemplate": "Increases Flower Formation's &Param1& by <color=#ec6d21>&Param2&</color>. When there are 2 or more targets caught in Flower Formation, additionally increases its DMG by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases Flower Formation's &Param1& by <color=#ec6d21>&Param2&</color>. When there are more than 2 targets caught in Flower Formation, additionally increases its DMG by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Skill DMG",
         "15%/24%/33%/42%/51%/59%/68%/77%/86%",
@@ -16932,7 +17709,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13501_Potential_02",
-      "descTemplate": "Pumpka Pummel (Main Skill) deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Umbra Skill DMG.\u000bWhen cast, removes all Pumpka Phantom from the battlefield and summons them again.",
+      "descTemplate": "Pumpka Pummel (Main Skill) deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Umbra Skill DMG.\nWhen cast, removes all Pumpka Phantoms from the battlefield and summons them again.",
       "params": [
         "79%/89%/99%/109%/119%/130%/144%/158%/171%/185%/199%/213%/227%"
       ],
@@ -16956,7 +17733,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13501_Potential_03",
-      "descTemplate": "While in Exposure status, if the maximum number of Pumpka Phantom are on the battlefield, increases their duration. Also increases Pumpka Phantom' &Param1& by <color=#0abec5>&Param2&</color> every 3s, up to &Param3& stacks.",
+      "descTemplate": "While in Exposure status, if the maximum number of Pumpka Phantoms are on the battlefield, increases their duration. Also increases Pumpka Phantoms' &Param1& by <color=#0abec5>&Param2&</color> every 3s, up to &Param3& stacks.",
       "params": [
         "Minion DMG",
         "13%",
@@ -17110,7 +17887,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13501_Potential_03",
-      "descTemplate": "Increases the &Param2& of the Pumpka Phantom near Mistique by <color=#ec6d21>&Param1&</color>.",
+      "descTemplate": "Increases the &Param2& of the Pumpka Phantoms near Mistique by <color=#ec6d21>&Param1&</color>.",
       "params": [
         "16%/25%/35%/44%/54%/63%/73%/82%/92%",
         "ATK"
@@ -17133,7 +17910,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_7",
-      "descTemplate": "When Mistique deals DMG with an Auto Attack, restores <color=#ec6d21>&Param1&</color> HP to nearby Pumpka Phantom. This effect can only be triggered once per sec.\u000bIncreases her &Param2& by <color=#ec6d21>&Param3&</color>.",
+      "descTemplate": "When Mistique deals DMG with an Auto Attack, restores <color=#ec6d21>&Param1&</color> HP to nearby Pumpka Phantoms. This effect can only be triggered once per sec.\nIncreases her &Param2& by <color=#ec6d21>&Param3&</color>.",
       "params": [
         "10%/10%/15%/15%/20%/22%/24%/26%/28%",
         "Minion DMG",
@@ -17186,7 +17963,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13501_Potential_03",
-      "descTemplate": "Increases Pumpka Phantom' &Param1& by <color=#ec6d21>&Param2&</color> and &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases Pumpka Phantoms' &Param1& by <color=#ec6d21>&Param2&</color> and &Param3& by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Attack Speed",
         "16%/22%/27%/33%/38%/44%/49%/55%/60%",
@@ -17214,7 +17991,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "Common_Potential_13",
-      "descTemplate": "Mistique can dodge one more time.\u000bWhen dodging, increases the &Param3& of Mistique and the Pumpka Phantom on the battlefield by <color=#ec6d21>&Param1&</color> for &Param2&s.",
+      "descTemplate": "Mistique can dodge one more time.\nWhen dodging, increases the &Param3& of Mistique and the Pumpka Phantoms on the battlefield by <color=#ec6d21>&Param1&</color> for &Param2&s.",
       "params": [
         "10%/16%/22%/28%/34%/40%/46%/52%/58%",
         5,
@@ -17240,7 +18017,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13501_Potential_21",
-      "descTemplate": "Increases the duration of the magic circle by <color=#0abec5>3</color>s.\u000bAlso increases the &Param2& of Lanterna Phantom by <color=#0abec5>&Param1&</color>.",
+      "descTemplate": "Increases the duration of the magic circle by <color=#0abec5>3</color>s.\nAlso increases the &Param2& of Lanterna Phantoms by <color=#0abec5>&Param1&</color>.",
       "params": [
         "24%",
         "Minion DMG"
@@ -17263,7 +18040,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13501_Potential_22",
-      "descTemplate": "Increases the &Param3& of the Lanterna Phantom summoned by the same magic circle by <color=#0abec5>&Param1&</color> each time, up to &Param2& times. The summoned Lanterna Phantom also grow larger over time.",
+      "descTemplate": "Increases the &Param3& of the Lanterna Phantoms summoned by the same magic circle by <color=#0abec5>&Param1&</color> each time, up to &Param2& times. The summoned Lanterna Phantoms also grow larger over time.",
       "params": [
         "17.1%",
         10,
@@ -17357,7 +18134,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13501_Potential_22",
-      "descTemplate": "Increases Lanterna Phantom' &Param2& by <color=#ec6d21>&Param1&</color>.",
+      "descTemplate": "Increases Lanterna Phantoms' &Param2& by <color=#ec6d21>&Param1&</color>.",
       "params": [
         "20%/32%/44%/56%/68%/80%/92%/104%/116%",
         "Minion DMG"
@@ -17966,7 +18743,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13701_Potential_21",
-      "descTemplate": "Increases the &Param1& of jump slam explosions from Armed Assault (Support Skill) by <color=#0abec5>&Param2&</color>. Increases the number of explosions of each jump slam by 1. Resets when the Support Skill ends.",
+      "descTemplate": "Increases the &Param1& of jump slam explosions from Armed Assault (Support Skill) by <color=#0abec5>&Param2&</color>. Each jump slam triggers 1 more explosion than the last. Resets when the Support Skill ends.",
       "params": [
         "Skill Crit Rate",
         "20%"
@@ -18014,7 +18791,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13701_Potential_23",
-      "descTemplate": "Increases Sentry &Param5& by <color=#0abec5>&Param6&</color>. Each time a Sentry is generated, extends the duration of all existing Sentry on the field. Each jump slam from Armed Assault (Support Skill) increases Sentry &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "descTemplate": "Increases Sentries' &Param5& by <color=#0abec5>&Param6&</color>. Each time a Sentry is generated, extends the duration of all existing Sentries on the field. Each jump slam from Armed Assault (Support Skill) increases Sentries' &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
       "params": [
         "DMG multiplier",
         "13.8%",
@@ -18041,7 +18818,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13701_Potential_24",
-      "descTemplate": "When Sentry bullets deal DMG to the Main Trekker's target 3 times, deals an additional <color=#0abec5>&Param1&</color> of ATK as AoE Ventus Auto Attack DMG. This effect can be triggered once every 0.5s. Each Sentry on the field increases &Param2& of all Sentry on the field by <color=#0abec5>&Param3&</color>.",
+      "descTemplate": "When Sentries' bullets deal DMG to the Main Trekker's target 3 times, deals an additional <color=#0abec5>&Param1&</color> of ATK as AoE Ventus Auto Attack DMG. This effect can be triggered once every 0.5s. Each Sentry on the field increases &Param2& of all Sentries on the field by <color=#0abec5>&Param3&</color>.",
       "params": [
         "117%/134%/152%/204%/220%/236%/269%/282%/296%/324%/347%/370%/394%",
         "Attack Speed",
@@ -18151,7 +18928,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "13701_Potential_28",
-      "descTemplate": "Increases the size of bullets fired by Sentry, which can penetrate targets. Increases the &Param1& of Sentry against elite or higher-tier targets by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "Increases the size of bullets fired by Sentries, which can penetrate targets. Increases the &Param1& of Sentries against elite or higher-tier targets by <color=#ec6d21>&Param2&</color>.",
       "params": [
         "Auto Attack DMG",
         "32%/50%/69%/88%/107%/126%/145%/164%/183%"
@@ -18174,7 +18951,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13701_Potential_23",
-      "descTemplate": "Increases Sentry &Param1& by <color=#ec6d21>&Param2&</color>. When there are 3 Sentry on the field, increases the Ventus Vanguard Main Trekker's &Param3& by <color=#ec6d21>&Param4&</color> for 10s.",
+      "descTemplate": "Increases Sentries' &Param1& by <color=#ec6d21>&Param2&</color>. When there are 3 Sentries on the field, increases the Ventus Vanguard Main Trekker's &Param3& by <color=#ec6d21>&Param4&</color> for 10s.",
       "params": [
         "ATK",
         "10.5%/16.8%/23.1%/29.4%/35.7%/42%/44.1%/46.2%/48.3%",
@@ -18252,7 +19029,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13701_Potential_23",
-      "descTemplate": "Increases the &Param1& Sentry deal to the Main Trekker's target by <color=#ec6d21>&Param2&</color> and Eleanor's &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases the &Param1& Sentries deal to the Main Trekker's target by <color=#ec6d21>&Param2&</color> and Eleanor's &Param3& by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Auto Attack DMG",
         "9%/14.4%/19.8%/25.2%/30.6%/36%/37.8%/39.6%/41.4%",
@@ -18467,7 +19244,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "13901_Potential_04",
-      "descTemplate": "While Sweeping Stance of Deep Sweep: Dust Off (Ultimate Phase 1) is active, additionally increases Allie's &Param1& by <color=#0abec5>&Param2&</color>. Meanwhile, when Allie triggers Aqua Mark to generate Tide, if the target's Tide stacks reach <color=#0abec5>3</color> and <color=#0abec5>6</color>, additionally generates a Wave. Wave is enhanced to Abyssal Wave: deals <color=#0abec5>&Param3&</color> of ATK as AoE Mark DMG.",
+      "descTemplate": "While Sweeping Stance of Deep Sweep: Dust Off (Ultimate Phase 1) is active, additionally increases Allie's &Param1& by <color=#0abec5>&Param2&</color>. Meanwhile, when Allie triggers Aqua Mark to generate Tidal Wave, if the target's Tide stacks reach <color=#0abec5>3</color> and <color=#0abec5>6</color>, additionally generates a Wave. Wave is enhanced to Abyssal Wave: deals <color=#0abec5>&Param3&</color> of ATK as AoE Mark DMG.",
       "params": [
         "Mark DMG",
         "10%",
@@ -18618,7 +19395,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "13901_Potential_03",
-      "descTemplate": "While Sweeping Stance is active, every <color=#ec6d21>&Param5&</color> times Wave is generated via Tide, grants 1 stack of Pending Chore, up to 4 stacks. Meanwhile, increases Allie's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks. Upon exiting Sweeping Stance, each stack of Pending Chore is converted into 1 Sweep Mark.",
+      "descTemplate": "While Sweeping Stance is active, every <color=#ec6d21>&Param5&</color> times Wave is generated via Tidal Wave, grants 1 stack of Pending Chore, up to 4 stacks. Meanwhile, increases Allie's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks. Upon exiting Sweeping Stance, each stack of Pending Chore is converted into 1 Sweep Mark.",
       "params": [
         "Auto Attack DMG",
         "10%/16%/22%/28%/34%/40%/41%/42%/44%",
@@ -18698,7 +19475,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "13901_Potential_04",
-      "descTemplate": "Increases Allie's &Param3& by <color=#ec6d21>&Param4&</color>. In an all-Aqua squad and while Sweeping Stance is active, Housework Slash (Auto Attack) is enhanced, increasing its &Param1& by <color=#ec6d21>&Param2&</color>. It can also trigger Aqua Mark to generate Tide.",
+      "descTemplate": "Increases Allie's &Param3& by <color=#ec6d21>&Param4&</color>. In an all-Aqua squad and while Sweeping Stance is active, Housework Slash (Auto Attack) is enhanced, increasing its &Param1& by <color=#ec6d21>&Param2&</color>. It can also trigger Aqua Mark to generate Tidal Wave.",
       "params": [
         "DMG multiplier",
         "17.5%/28%/38.5%/49%/59.5%/70%/79.3%/92.2%/108.5%",
@@ -19971,7 +20748,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "14101_Potential_03",
-      "descTemplate": "Ink can stack up to <color=#0abec5>4</color> times on targets. When a target with 4 stacks of Ink triggers Ignite, deals <color=#0abec5>&Param1& of ATK</color> as AoE Ignis Skill DMG.",
+      "descTemplate": "Ink can stack up to <color=#0abec5>4</color> times on targets. When a target with 4 stacks of Ink triggers Burn, deals <color=#0abec5>&Param1& of ATK</color> as AoE Ignis Skill DMG.",
       "params": [
         "125%/144%/163%/219%/237%/254%/289%/304%/319%/349%/374%/399%/424%"
       ],
@@ -20017,7 +20794,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "14101_Potential_01",
-      "descTemplate": "Reduces the ATK of targets inflicted with Ignite by <color=#ec6d21>&Param1&</color>.",
+      "descTemplate": "Reduces the ATK of targets inflicted with Burn by <color=#ec6d21>&Param1&</color>.",
       "params": [
         "-7%/-9%/-12%/-14%/-16%/-18%/-21%/-23%/-25%"
       ],
@@ -20041,7 +20818,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "14101_Potential_02",
-      "descTemplate": "When a target inflicted with Ignite is killed, leaves behind lingering flames, dealing <color=#ec6d21>&Param1& of ATK</color> as AoE Ignis Skill DMG per second for a total of 8s.",
+      "descTemplate": "When a target inflicted with Burn is killed, leaves behind lingering flames, dealing <color=#ec6d21>&Param1& of ATK</color> as AoE Ignis Skill DMG per second for a total of 8s.",
       "params": [
         "31%/50%/68%/87%/106%/124%/143%/162%/180%"
       ],
@@ -20113,7 +20890,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "14101_Potential_03",
-      "descTemplate": "When casting Purifying Flames (Main Skill), deals an additional <color=#ec6d21>&Param1& of ATK</color> as AoE Ignis Skill DMG and inflicts Ink.\u000bWhen the Main Skill inflicts Ignite on targets inflicted with Ink, increases the Ignis DMG they take by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "When casting Purifying Flames (Main Skill), deals an additional <color=#ec6d21>&Param1& of ATK</color> as AoE Ignis Skill DMG and inflicts Ink.\nWhen the Main Skill inflicts Burn on targets inflicted with Ink, increases the Ignis DMG they take by <color=#ec6d21>&Param2&</color>.",
       "params": [
         "91%/146%/200%/255%/310%/365%/419%/474%/529%",
         "7%/11%/15%/19%/23%/27%/32%/36%/40%"
@@ -22831,7 +23608,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "14401_Potential_41",
-      "descTemplate": "Increases Chitose's Ultimate DMG to targets inflicted with Chill/Freeze by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "Increases Chitose's Ultimate DMG to targets inflicted with Chill/Frozen by <color=#ec6d21>&Param2&</color>.",
       "params": [
         "Ultimate DMG",
         "73%/117%/160%/204%/248%/291%/335%/379%/422%"
@@ -23705,7 +24482,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "14701_Potential_04",
-      "descTemplate": "Increases Demonic Boombox Attack Range when pulsating.\u000bIncreases Caramel's &Param1& by <color=#0abec5>&Param2&</color>.",
+      "descTemplate": "Increases Demonic Boombox's Attack Range when pulsating.\nIncreases Caramel's &Param1& by <color=#0abec5>&Param2&</color>.",
       "params": [
         "Minion DMG",
         "21%"
@@ -23811,7 +24588,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "14701_Potential_04",
-      "descTemplate": "When casting Melodic Seraphim (Ultimate), Demonic Boombox plays at the same time, dealing <color=#ec6d21>&Param1& x13</color> of ATK as Umbra Minion DMG in a large area.",
+      "descTemplate": "When casting Melodic Seraphim (Ultimate), Demonic Boomboxes plays at the same time, dealing <color=#ec6d21>&Param1& x13</color> of ATK as Umbra Minion DMG in a large area.",
       "params": [
         "28%/38%/47%/57%/66%/75%/85%/94%/104%"
       ],
@@ -24478,7 +25255,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "14901_Potential_02",
-      "descTemplate": "Increases Gerie's &Param1& by <color=#ec6d21>&Param2&</color>.\u000bIncreases her Auto Attack DMG to targets with Resilience Break by <color=#ec6d21>&Param4&</color>.",
+      "descTemplate": "Increases Gerie's &Param1& by <color=#ec6d21>&Param2&</color>.\nIncreases her Auto Attack DMG to targets with Broken Resilience by <color=#ec6d21>&Param4&</color>.",
       "params": [
         "Auto Attack DMG",
         "18%/29%/40%/50%/61%/72%/83%/94%/104%",
@@ -25571,7 +26348,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "15001_Potential_21",
-      "descTemplate": "Thunder Domain can knock targets into the air. Also increases its Skill DMG to airborne targets by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "Thunder Domain can knock targets into the air. Also increases its Skill DMG to targets lost control by <color=#ec6d21>&Param2&</color>.",
       "params": [
         "Divine Thunderquake",
         "13%/21%/29%/36%/44%/52%/60%/68%/75%"
@@ -28667,7 +29444,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "15801_Potential_23",
-      "descTemplate": "When 4 Colonel Walnut are on the battlefield, combines them into 1 General Curly.\u000bGeneral Curly swings dual blades, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Minion DMG.\u000bIf the squad is Ignis-Trekker only, increases General Curly's &Param3& by <color=#0abec5>&Param4&</color> every second, stacking up to <color=#0abec5>&Param5&</color> times.",
+      "descTemplate": "When 4 Colonel Walnuts are on the battlefield, combines them into 1 General Curly.\nGeneral Curly swings dual blades, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Minion DMG.\nIf the squad is Ignis-Trekker only, increases General Curly's &Param3& by <color=#0abec5>&Param4&</color> every second, stacking up to <color=#0abec5>&Param5&</color> times.",
       "params": [
         "53%/61%/69%/92%/100%/107%/122%/128%/135%/147%/153%/158%/163%",
         11.5,
@@ -28943,7 +29720,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "Common_Potential_15",
-      "descTemplate": "When the squad contains only Ignis characters, Gift Box Shell increases the target's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s upon dealing DMG to the target.",
+      "descTemplate": "When the squad contains only Ignis Trekkers, Gift Box Shell increases the target's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s upon dealing DMG to the target.",
       "params": [
         "Ignis DMG Taken",
         "15%/24%/33%/42%/51%/60%/63%/66%/69%",
@@ -29696,7 +30473,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "15901_Potential_41",
-      "descTemplate": "Increases the &Param1& of Springseek: Burst of Blaze (Ultimate) against elite or higher-tier targets by <color=#ec6d21>&Param2&</color>. Additionally inflicts Allure on normal targets: Lasts 2s, and deals <color=#ec6d21>&Param3&</color> of Springseek Coronis's ATK as Terra Ultimate DMG when the effect ends.",
+      "descTemplate": "Increases the &Param1& of Springseek: Burst of Blaze (Ultimate) against elite or higher-tier targets by <color=#ec6d21>&Param2&</color>. Additionally inflicts Charm on normal targets: Lasts 2s, and deals <color=#ec6d21>&Param3&</color> of Springseek Coronis's ATK as Terra Ultimate DMG when the effect ends.",
       "params": [
         "Ultimate DMG",
         "29%/46%/63%/81%/98%/115%/133%/150%/167%",
@@ -30974,7 +31751,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "16101_Potential_21",
-      "descTemplate": "Extends Observation Point duration by 10s. Up to 2 Observation Points can be present at the same time. Reduces Tactical Mapping's DMG dealing Interval and it can deal damage to the same target at most once per second. In an all-Terra squad, when Tactical Mapping deals DMG, increases the target's &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "descTemplate": "Extends Observation Point duration by 10s, letting you have up to 2 active points at once. Reduces Tactical Mapping's attack interval, dealing DMG to the same target at most once every 1s. In an all-Terra squad, Tactical Mapping DMG increases the target's &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s, up to &Param4& stacks.",
       "params": [
         "Terra DMG Taken",
         "6.7%",
@@ -31124,7 +31901,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "16101_Potential_27",
-      "descTemplate": "Each time Leafia casts Area Plotting (Support Skill), Observation Points tier up 2 times. When Tactical Mapping deals DMG, increases its &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "descTemplate": "Each time Leafia casts Area Plotting (Support Skill), Observation Points tier up 2 times at once. Tactical Mapping DMG increases its &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks.",
       "params": [
         "Terra DMG",
         "3%/4.8%/6.6%/8.4%/10.2%/12%/13.8%/15.6%/17.4%",
@@ -31174,7 +31951,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "16101_Potential_30",
-      "descTemplate": "Increases the &Param1& of Vanguard Strike and Calibration Mark by <color=#ec6d21>&Param2&</color>, and their &Param3& by <color=#ec6d21>&Param4&</color>. When enhanced Vanguard Strike deals DMD, inflicts 2 stacks of Calibration Mark on the target.",
+      "descTemplate": "Increases the &Param1& of Vanguard Strike and Calibration Mark by <color=#ec6d21>&Param2&</color>, and their &Param3& by <color=#ec6d21>&Param4&</color>. When enhanced Vanguard Strike deals DMG, inflicts 2 stacks of Calibration Mark on the target.",
       "params": [
         "Terra DMG",
         "15%/24%/33%/42%/51%/60%/69%/78%/87%",
@@ -32031,7 +32808,7 @@
       "rarity": "common",
       "rarityNum": 2,
       "icon": "16201_Potential_43",
-      "descTemplate": "While in the Starender state, Noya gains <color=#fb8037>&Param2&</color> additional &Param1& and restores <color=#fb8037>&Param4&</color> Energy every &Param3&s.",
+      "descTemplate": "While in the Starender state, Firstlight Noya gains <color=#fb8037>&Param2&</color> additional &Param1& and restores <color=#fb8037>&Param4&</color> Energy every &Param3&s.",
       "params": [
         "Crit DMG",
         "15%/24%/33%/42%/51%/60%/66%/70.5%/75%",

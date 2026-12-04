@@ -29,6 +29,7 @@ test('getDiscIconUrl computes WikiTide disc icon URL', () => {
 test('cleanCharacterName sanitizes placeholder datamined names', () => {
   assert.strictEqual(cleanCharacterName('161 ***', 161), 'Upcoming Trekker #161');
   assert.strictEqual(cleanCharacterName('121 ', 121), 'Upcoming Trekker #121');
+  assert.strictEqual(cleanCharacterName('138 Nyx', 138), 'Upcoming Trekker #138 (Nyx)');
   assert.strictEqual(cleanCharacterName('Firefly', 115), 'Firefly');
 });
 
