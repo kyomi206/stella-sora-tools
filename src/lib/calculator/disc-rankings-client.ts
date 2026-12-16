@@ -201,6 +201,7 @@ export interface DiscRankingContext {
   candidateDiscs: Record<string, SSDisc>;
   profile: BuildCombatProfile;
   profileSummary?: SynthesizedProfileSummary;
+  uniformAutoProfile?: { profile: BuildCombatProfile; summary: SynthesizedProfileSummary };
   combatRotation?: BuildRotation;
   parsedSkillsBySlot?: Partial<Record<SlotKey, ParsedRotationSkillOption[]>>;
 }
@@ -294,6 +295,15 @@ export function resolveBaselineCrescendo(
   return disc.char ? 1 : 6;
 }
 
+/** Unset targets inherit the trial loadout's starting notes; zero is an explicit override. */
+export function resolveTargetNotes(
+  supportDiscs: SelectedSupportDisc[],
+  discs: Record<string, SSDisc>,
+  overrides: Partial<Record<NoteName, number>>
+): Partial<Record<NoteName, number>> {
+  return { ...calculateSupportStartingNotes(supportDiscs, discs), ...overrides };
+}
+
 export function getEffectiveNotes(
   notesMode: NotesMode,
   supportDiscs: SelectedSupportDisc[],
@@ -304,7 +314,29 @@ export function getEffectiveNotes(
       Record<NoteName, number>
     >;
   }
-  return ctx.targetNotes;
+  return resolveTargetNotes(supportDiscs, ctx.candidateDiscs, ctx.targetNotes);
+}
+
+/** Uniform levels update the Auto estimator's damage mix, not an explicit rotation. */
+export function resolvePotentialProfile(ctx: DiscRankingContext, mode: PotentialLevelMode): DiscRankingContext {
+  const uniform = ctx.uniformAutoProfile;
+  if (mode !== 'lv6' || !uniform || ctx.profile === uniform.profile ||
+      hasActiveRotationEntries(ctx.combatRotation)) return ctx;
+  return { ...ctx, profile: uniform.profile, profileSummary: uniform.summary };
+}
+
+export function resolvePotentialLevel(p: SlicedPotentialEntry, mode: PotentialLevelMode) {
+  return mode === 'lv6'
+    ? { level: Math.min(p.maxLevel, 6), buffs: p.buffsAtLv6, extraHits: p.extraHitsAtLv6 }
+    : { level: p.presetLevel, buffs: p.buffsAtPreset, extraHits: p.extraHitsAtPreset };
+}
+
+function resolvePotentialBuffs(ctx: DiscRankingContext, mode: PotentialLevelMode) {
+  if (mode === 'preset') return ctx.basePotentialBuffs;
+  return [
+    ...(ctx.corePotentialBuffs ?? []),
+    ...(ctx.potentials ?? []).flatMap(p => resolvePotentialLevel(p, mode).buffs),
+  ];
 }
 
 export function buildFighters(ctx: DiscRankingContext): FighterInput[] {
@@ -492,7 +524,7 @@ export function evaluateTeamLoadout(
   const replacedSkillBuffs = (overrideSkill?.buffs ?? []).map(scalePotentialBuff);
 
   const buffs: TeamBuffInput[] = [
-    ...(options?.potentialBuffs ?? ctx.basePotentialBuffs).map(scalePotentialBuff),
+    ...(options?.potentialBuffs ?? resolvePotentialBuffs(ctx, assumptions.potentialLevelMode)).map(scalePotentialBuff),
     ...activeBaseSkillBuffs,
     ...replacedSkillBuffs,
     ...discBuffs.map((b) => ({ target: b.target, stat: b.stat, value: b.value })),
@@ -583,6 +615,7 @@ export function computeEstimatedDiscRankings(
     ...partialAssumptions,
   };
 
+  ctx = resolvePotentialProfile(ctx, assumptions.potentialLevelMode);
   const fighters = buildFighters(ctx);
   const presetRoster: PresetBuffRosterSlot[] = ctx.roster.map((r) => ({
     slot: r.slot,
@@ -720,7 +753,9 @@ export function computeEstimatedDiscRankings(
   // ---- MAIN DISC RANKINGS ----
   const mainRows: DiscRankRow[] = [];
   const mainCandidates = allCandidates.filter(
-    (d) => (d.element === ctx.element && d.star >= 4) || equippedMainIdxById.has(d.id)
+    (d) =>
+      !equippedSupportIdxById.has(d.id) &&
+      ((d.element === ctx.element && d.star >= 4) || equippedMainIdxById.has(d.id))
   );
 
   for (const disc of mainCandidates) {

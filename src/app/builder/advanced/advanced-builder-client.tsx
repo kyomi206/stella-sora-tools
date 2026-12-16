@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useBuilderDraft } from '@/components/builder/use-builder-draft';
 import Link from 'next/link';
 import {
@@ -37,12 +37,32 @@ import {
 import { MAX_ENCODED_LENGTH } from '@/lib/share-link';
 import { unpackAdvancedPresetCode, unpackPresetCode } from '@/lib/preset-code';
 import { MAX_PRESET_NAME_LENGTH, hasAnyBuildContent } from '@/lib/saved-presets';
-import { RotateCcw, ArrowLeft, Globe } from 'lucide-react';
+import { RotateCcw, ArrowLeft, Calculator, Globe } from 'lucide-react';
+
+const AdvancedInvestmentMath = lazy(() => import('./advanced-investment-math'));
+const MATH_HASH = '#investment-math';
+const readMathView = () => window.location.hash === MATH_HASH;
+const readServerMathView = () => false;
+
+function subscribeToHashChange(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
 
 const INITIAL_BUILD = createEmptyAdvancedBuild();
 
 export function AdvancedBuilderClient() {
-  const { build, setBuild, requestImport, notices, revision } = useBuilderDraft('advanced', INITIAL_BUILD);
+  const { build, setBuild, requestImport, notices, revision, ready } = useBuilderDraft('advanced', INITIAL_BUILD);
+  const showMath = useSyncExternalStore(subscribeToHashChange, readMathView, readServerMathView);
+  const builderTitle = useRef<HTMLHeadingElement>(null);
+  const mathTitle = useRef<HTMLHeadingElement>(null);
+  const previousMathView = useRef(false);
+
+  useEffect(() => {
+    if (previousMathView.current === showMath) return;
+    previousMathView.current = showMath;
+    (showMath ? mathTitle : builderTitle).current?.focus();
+  }, [showMath]);
   const hasContent = hasAnyBuildContent(build);
   const firstAssigned = (['vanguard', 'versatile', 'support'] as const).find((key) => build.slots[key].characterId);
   const characters = charactersData as Record<string, SSCharacter>;
@@ -205,12 +225,12 @@ export function AdvancedBuilderClient() {
 
   return (
     <div className="flex flex-col gap-6 max-w-6xl mx-auto px-4 py-6">
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <h1 id="build" ref={builderTitle} tabIndex={-1} className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
         Advanced Preset Visualizer
       </h1>
       {notices}
       {/* Top Navigation & Mode Switch Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Visualizer tools" className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={standardHref}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback"
@@ -219,20 +239,60 @@ export function AdvancedBuilderClient() {
           <span>Standard Visualizer</span>
         </Link>
 
-        {encodedDamage.length > MAX_ENCODED_LENGTH ? (
-          <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">
-            This rotation is too long for a link. Save the squad, then select it in <Link href="/damage" className="underline">Damage</Link>.
-          </p>
-        ) : (
-          <Link
-            href={damageHref}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback"
+        <section aria-label="Theorycraft tools" className="flex flex-wrap items-center gap-2">
+          {encodedDamage.length > MAX_ENCODED_LENGTH ? (
+            <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">
+              This rotation is too long for a link. Save the squad, then select it in <Link href="/damage" className="underline">Damage</Link>.
+            </p>
+          ) : (
+            <Link
+              href={damageHref}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback"
+            >
+              <span>Theoretical Damage Calculator</span>
+            </Link>
+          )}
+          <a
+            href={showMath ? '#build' : MATH_HASH}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-3 text-xs font-bold text-teal-700 transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-300 press-feedback"
           >
-            <span>Theoretical Damage Calculator</span>
-          </Link>
-        )}
-      </div>
+            {showMath ? <ArrowLeft className="size-3.5" aria-hidden="true" /> : <Calculator className="size-3.5" aria-hidden="true" />}
+            {showMath ? 'Back to Build' : 'Investment Math'}
+          </a>
+        </section>
+      </nav>
 
+      {showMath ? (
+        <section aria-labelledby="investment-math" className="space-y-4">
+          <header className="space-y-1">
+            <h2 id="investment-math" ref={mathTitle} tabIndex={-1} className="text-lg font-bold text-slate-900 dark:text-white">
+              Investment Math
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-white/75">
+              Uses your current squad. Rotation edits stay in this draft, not your saved squads.
+            </p>
+          </header>
+          {!ready ? (
+            <p role="status" className="text-sm text-slate-600 dark:text-white/75">Loading your draft…</p>
+          ) : hasAnyTrekker ? (
+            <Suspense fallback={<p role="status" className="text-sm text-slate-600 dark:text-white/75">Loading investment math…</p>}>
+              <AdvancedInvestmentMath
+                build={build}
+                characters={characters}
+                discs={discs}
+                onRotationChange={(rotation) => {
+                  setBuild((prev) => ({ ...prev, rotation: rotation ?? undefined }));
+                  return true;
+                }}
+              />
+            </Suspense>
+          ) : (
+            <p className="rounded-xl border border-border bg-surface-card p-4 text-sm text-slate-600 dark:text-white/75">
+              Add a Trekker to your squad to calculate investment math.
+            </p>
+          )}
+        </section>
+      ) : (<>
       {/* Header with Squad Name Input */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div className="w-full sm:flex-1 sm:basis-56 min-w-0 flex items-center max-w-xl text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
@@ -456,6 +516,7 @@ export function AdvancedBuilderClient() {
           onSwitchSlot={(slotRef) => setActiveDiscSlot(slotRef)}
         />
       )}
+      </>)}
     </div>
   );
 }

@@ -128,7 +128,10 @@ describe('estimated disc rankings engine & calibration', () => {
     assert.deepEqual(new Set(iso.main.slice(0, 3).map((r) => `${r.discId}:${r.dupe}`)), sheetTop3);
 
     const isoMainByKey = new Map(iso.main.map((r) => [`${r.discId}:${r.dupe}`, r.value]));
-    for (const key of ['214015:C6', '214015:C1', '214059:C6', '214059:C1', '214002:C6', '214024:C6']) {
+    // The sheet also benchmarks One, Two, Three, Jump! as Main; this loadout
+    // already uses that same disc in Support, so it cannot be a valid Main swap.
+    assert.ok(!iso.main.some((r) => r.discId === 214024));
+    for (const key of ['214015:C6', '214015:C1', '214059:C6', '214059:C1', '214002:C6']) {
       const sheetRow = sheet.main.find((r) => `${r.discId}:${r.dupe}` === key)!;
       const estVal = isoMainByKey.get(key)!;
       // Isolated (empty_0) + Lv 1 Harmony + 0 Emblems tracks ZiLenTz's empty_0 sheet within 3% across top discs
@@ -159,8 +162,14 @@ describe('estimated disc rankings engine & calibration', () => {
       `Mobbing mode should increase Lemon & Black Tea kill-stack value (${lemonMulti} > ${lemonSingle})`
     );
 
-    const realistic = computeEstimatedDiscRankings(ctx, { uptimeMode: 'realistic' });
-    const ideal = computeEstimatedDiscRankings(ctx, { uptimeMode: 'ideal' });
+    // Free the copy in Support in both runs before testing it as a Main disc.
+    const uptimeCtx = {
+      ...ctx,
+      supportDiscs: ctx.supportDiscs.map((disc) => disc.discId === 214024
+        ? { ...disc, discId: null } : disc),
+    };
+    const realistic = computeEstimatedDiscRankings(uptimeCtx, { uptimeMode: 'realistic' });
+    const ideal = computeEstimatedDiscRankings(uptimeCtx, { uptimeMode: 'ideal' });
     const jumpReal = realistic.main.find((r) => r.discId === 214024 && r.dupe === 'C6')!.value;
     const jumpIdeal = ideal.main.find((r) => r.discId === 214024 && r.dupe === 'C6')!.value;
     assert.ok(

@@ -12,7 +12,7 @@ import {
   Info,
 } from 'lucide-react';
 import { DiscSkillText } from '@/components/builder/disc-detail-card';
-import { PotentialDesc } from '@/components/builder/potential-desc';
+import { PotentialDescriptionPopover } from '@/components/builds/potential-description-popover';
 import { BuildAnalyticsSection } from '@/components/builds/build-analytics-section';
 import { useCopyFeedback } from '@/components/builder/use-copy-feedback';
 import { BuildMetricsBar, type BuildMetricValues } from '@/components/builds/build-metrics-bar';
@@ -499,7 +499,8 @@ export function BuildDetailClient({
   const activeTab = isLocal ? initialTab : publicTab;
   const [potPopover, setPotPopover] = useState<PotentialPopoverState | null>(null);
   const handleInspectPotential = useCallback(
-    (potentialId: number, level: number, targetRect: DOMRect) => {
+    (potentialId: number, level: number, trigger: HTMLButtonElement) => {
+      const targetRect = trigger.getBoundingClientRect();
       const pot = potentialMeta[String(potentialId)];
       if (!pot) return;
       let priorityLabel = pot.isCore ? 'Core' : 'Med';
@@ -1566,68 +1567,7 @@ export function BuildDetailClient({
         </div>
       )}
 
-      {/* Floating Potential Inspection Popover (Hover or Click-pinned) */}
-      {potPopover &&
-        (() => {
-          const rect = potPopover.targetRect;
-          const cardCenter = rect.left + rect.width / 2;
-          const vw = typeof window !== 'undefined' ? window.innerWidth : 1200;
-          const halfTooltip = Math.min(160, (vw - 24) / 2);
-          const popupLeft = Math.max(halfTooltip + 12, Math.min(vw - halfTooltip - 12, cardCenter));
-          const arrowOffset = Math.max(
-            -halfTooltip + 20,
-            Math.min(halfTooltip - 20, cardCenter - popupLeft)
-          );
-          const showBelow = rect.top < 150;
-
-          return (
-            <div
-              data-pot-popover="true"
-              role="dialog"
-              aria-label={`${potPopover.pot.name} description`}
-              className={cn(
-                'fixed z-50 transition-opacity duration-100',
-                potPopover.pinned ? 'pointer-events-auto' : 'pointer-events-none'
-              )}
-              style={{
-                left: `${popupLeft}px`,
-                top: showBelow ? `${rect.bottom + 8}px` : `${rect.top - 8}px`,
-                transform: showBelow ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
-              }}
-            >
-              <div className="relative bg-surface-card text-slate-800 dark:text-white/90 text-xs leading-snug rounded-xl px-4 py-2.5 shadow-2xl border border-border max-w-[280px] sm:max-w-[320px] text-left">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-bold text-amber-600 dark:text-amber-400">
-                    {potPopover.pot.name}
-                  </span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-surface-subtle text-slate-600 dark:text-white/75 border border-border-subtle shrink-0">
-                    {potPopover.priority} • Lv.{potPopover.level}
-                  </span>
-                </div>
-                <p className="font-normal">
-                  <PotentialDesc
-                    descTemplate={potPopover.pot.descTemplate}
-                    params={potPopover.pot.params}
-                    level={potPopover.level}
-                    characterId={potPopover.pot.characterId}
-                  />
-                </p>
-
-                {showBelow ? (
-                  <div
-                    className="absolute bottom-full -mb-[1px] -translate-x-1/2 w-0 h-0 border-x-[6px] border-x-transparent border-b-[6px] border-b-surface-card pointer-events-none"
-                    style={{ left: `calc(50% + ${arrowOffset}px)` }}
-                  />
-                ) : (
-                  <div
-                    className="absolute top-full -mt-[1px] -translate-x-1/2 w-0 h-0 border-x-[6px] border-x-transparent border-t-[6px] border-t-surface-card pointer-events-none"
-                    style={{ left: `calc(50% + ${arrowOffset}px)` }}
-                  />
-                )}
-              </div>
-            </div>
-          );
-        })()}
+      {potPopover && <PotentialDescriptionPopover {...potPopover} />}
     </div>
   );
 }

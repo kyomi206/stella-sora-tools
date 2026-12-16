@@ -234,5 +234,5 @@ export function useBuilderDraft<T extends Draft>(mode: SavedPresetMode, initial:
     </>
   );
 
-  return { build, setBuild, requestImport, notices, revision };
+  return { build, setBuild, requestImport, notices, revision, ready };
 }

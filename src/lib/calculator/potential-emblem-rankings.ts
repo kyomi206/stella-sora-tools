@@ -22,6 +22,8 @@ import {
   buildFighters,
   evaluateTeamLoadout,
   resolveBaselineCrescendo,
+  resolvePotentialLevel,
+  resolvePotentialProfile,
   type DiscRankingAssumptions,
   type DiscRankingContext,
   type SkillLevelSource,
@@ -198,11 +200,10 @@ function collectActivePotentialState(
     ownerWeightBySlot.vanguard + ownerWeightBySlot.versatile + ownerWeightBySlot.support;
 
   const entries = potentials.map((p) => {
-    const baseLevel = isLv6 ? Math.min(p.maxLevel, 6) : p.presetLevel;
+    const { level: baseLevel, buffs: baseBuffs, extraHits: baseHitSpecs } =
+      resolvePotentialLevel(p, assumptions.potentialLevelMode);
     const upgradedLevel = Math.min(p.maxLevel, baseLevel + 3);
-    const baseBuffs = isLv6 ? p.buffsAtLv6 : p.buffsAtPreset;
     const plus3Buffs = isLv6 ? p.buffsAtLv9 : p.buffsAtPresetPlus3;
-    const baseHitSpecs = isLv6 ? p.extraHitsAtLv6 : p.extraHitsAtPreset;
     const plus3HitSpecs = isLv6 ? p.extraHitsAtLv9 : p.extraHitsAtPresetPlus3;
     const weight = ownerWeightBySlot[p.slot] || 0;
 
@@ -236,6 +237,7 @@ export function computeEstimatedPotentialRankings(
   ctx: DiscRankingContext,
   assumptions: DiscRankingAssumptions
 ): EstimatedPotentialRankingsResult {
+  ctx = resolvePotentialProfile(ctx, assumptions.potentialLevelMode);
   const { fighters, presetRoster, baseMain, baseSupport, discsLookup } = prepareLoadoutInputs(
     ctx,
     assumptions
@@ -534,6 +536,7 @@ export function computeEstimatedEmblemRankings(
   ctx: DiscRankingContext,
   assumptions: DiscRankingAssumptions
 ): EstimatedEmblemColumn[] {
+  ctx = resolvePotentialProfile(ctx, assumptions.potentialLevelMode);
   const { fighters, presetRoster, baseMain, baseSupport, discsLookup } = prepareLoadoutInputs(
     ctx,
     assumptions
@@ -800,6 +803,7 @@ export function computeEstimatedSkillPlus3Matrix(
   ctx: DiscRankingContext,
   assumptions: DiscRankingAssumptions
 ): SkillPlus3Variant {
+  ctx = resolvePotentialProfile(ctx, assumptions.potentialLevelMode);
   const { fighters, presetRoster, baseMain, baseSupport, discsLookup } = prepareLoadoutInputs(
     ctx,
     assumptions
@@ -912,6 +916,7 @@ export function computeEstimatedTalentRankings(
   ctx: DiscRankingContext,
   assumptions: DiscRankingAssumptions
 ): TalentTrekkerTable[] {
+  ctx = resolvePotentialProfile(ctx, assumptions.potentialLevelMode);
   const { fighters, presetRoster, baseMain, baseSupport, discsLookup } = prepareLoadoutInputs(
     ctx,
     assumptions

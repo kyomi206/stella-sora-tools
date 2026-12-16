@@ -27,6 +27,7 @@ import {
 import {
   detectScalingStat,
   hasGenericSecondaryStat,
+  resolveTargetNotes,
   type BaseSkillBuffInput,
   type DiscRankingContext,
   type DiscRankingRosterEntry,
@@ -138,7 +139,7 @@ function extractSkillLv3BuffPair(
 }
 
 export function buildDiscRankingContext(
-  preset: ResolvedCommunityPreset,
+  preset: Pick<ResolvedCommunityPreset, 'id' | 'title' | 'advData' | 'allDiscIds' | 'element' | 'archetype' | 'combatRotation'>,
   allCharacters: Record<string, SSCharacter>,
   allCombat: Record<string, CharacterCombatEntry>,
   allDiscs: Record<string, SSDisc>,
@@ -468,13 +469,25 @@ export function buildDiscRankingContext(
     }
   }
 
-  const { profile: autoProfile, summary: profileSummary } = synthesizeCombatProfile({
+  const synthInput = {
     roster: synthRoster,
     mainDiscs: preset.advData.mainDiscs,
-    targetNotes: preset.advData.targetNotes,
+    targetNotes: resolveTargetNotes(preset.advData.supportDiscs, allDiscs, preset.advData.targetNotes),
     discsLookup: allDiscs,
     archetype: preset.archetype,
-  });
+  };
+  const { profile: autoProfile, summary: profileSummary } = synthesizeCombatProfile(synthInput);
+  const uniformAutoProfile = potentials.some(p => p.presetLevel !== Math.min(p.maxLevel, 6))
+    ? synthesizeCombatProfile({
+        ...synthInput,
+        roster: synthRoster.map(slot => ({
+          ...slot,
+          potentials: slot.potentials.map(({ pot, level }) => ({
+            pot, level: pot.isCore ? level : Math.min(getPotentialTierCap(pot), 6),
+          })),
+        })),
+      })
+    : undefined;
 
   const hasCustomRotation = hasActiveRotationEntries(preset.combatRotation);
   const profile = hasCustomRotation
@@ -498,6 +511,7 @@ export function buildDiscRankingContext(
     candidateDiscs,
     profile,
     profileSummary,
+    ...(uniformAutoProfile ? { uniformAutoProfile } : {}),
     ...(Object.keys(parsedSkillsBySlot).length > 0 ? { parsedSkillsBySlot } : {}),
     ...(hasCustomRotation ? { combatRotation: preset.combatRotation! } : {}),
   };

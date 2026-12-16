@@ -13,6 +13,7 @@ import { getDiscOutfitIconUrl } from '@/data/notes';
 import {
   computeEstimatedDiscRankings,
   DEFAULT_DISC_RANKING_ASSUMPTIONS,
+  resolvePotentialProfile,
   type BaselineContextMode,
   type BaselineDupePreset,
   type CompareBaseline,
@@ -381,7 +382,10 @@ export interface BuildAnalyticsSectionProps {
   analytics?: CommunityBuildAnalytics | null;
   discRankingContext?: DiscRankingContext | null;
   activeInspectedPotentialId?: number | null;
-  onInspectPotential?: (potentialId: number, level: number, anchorRect: DOMRect) => void;
+  activeInspectedPotentialRow?: 'rank' | 'upgrade';
+  onInspectPotential?: (
+    potentialId: number, level: number, trigger: HTMLButtonElement, row: 'rank' | 'upgrade'
+  ) => void;
   activeRotation?: BuildRotation | null;
   rotationOrigin?: 'auto' | 'preset' | 'local';
   canEditRotation?: boolean;
@@ -393,6 +397,7 @@ export function BuildAnalyticsSection({
   analytics,
   discRankingContext,
   activeInspectedPotentialId,
+  activeInspectedPotentialRow,
   onInspectPotential,
   activeRotation = null,
   rotationOrigin = 'auto',
@@ -400,9 +405,12 @@ export function BuildAnalyticsSection({
   onRotationChange,
   onSaveAndCustomize,
 }: BuildAnalyticsSectionProps) {
+  const [assumptions, setAssumptions] = useState<DiscRankingAssumptions>(DEFAULT_DISC_RANKING_ASSUMPTIONS);
   const effectiveContext = useMemo<DiscRankingContext | null>(() => {
     if (!discRankingContext) return null;
-    if (!hasActiveRotationEntries(activeRotation)) return discRankingContext;
+    if (!hasActiveRotationEntries(activeRotation)) {
+      return resolvePotentialProfile(discRankingContext, assumptions.potentialLevelMode);
+    }
     const derivedProfile = deriveProfileFromRotation(activeRotation!, discRankingContext.roster);
     const totalWeight = (['vanguard', 'versatile', 'support'] as const).reduce(
       (sum, s) =>
@@ -442,7 +450,7 @@ export function BuildAnalyticsSection({
         slots: summarySlots,
       },
     };
-  }, [discRankingContext, activeRotation]);
+  }, [discRankingContext, activeRotation, assumptions.potentialLevelMode]);
 
   const hasSheetDiscs = Boolean(analytics?.discRankings);
   const hasEstimatedDiscs = Boolean(effectiveContext);
@@ -480,9 +488,6 @@ export function BuildAnalyticsSection({
     hasSheetTalents ? 'sheet' : 'estimated'
   );
   const [selectedTrekkerSlot, setSelectedTrekkerSlot] = useState<SlotKey | 'all'>('all');
-  const [assumptions, setAssumptions] = useState<DiscRankingAssumptions>(
-    DEFAULT_DISC_RANKING_ASSUMPTIONS
-  );
   const [assumptionsOpen, setAssumptionsOpen] = useState(false);
 
   const effectiveDiscSource: SourceChoice =
@@ -1433,6 +1438,7 @@ export function BuildAnalyticsSection({
                           ) : (
                             filteredPotRankRows.map((row, idx) => {
                               const isInspected =
+                                activeInspectedPotentialRow !== 'upgrade' &&
                                 Boolean(activeInspectedPotentialId) &&
                                 row.potentialId === activeInspectedPotentialId;
                               return (
@@ -1468,8 +1474,7 @@ export function BuildAnalyticsSection({
                                           onClick={(e) =>
                                             onInspectPotential(
                                               row.potentialId!,
-                                              row.baseLevel ?? 6,
-                                              e.currentTarget.getBoundingClientRect()
+                                              row.baseLevel ?? 6, e.currentTarget, 'rank'
                                             )
                                           }
                                           className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -1555,6 +1560,7 @@ export function BuildAnalyticsSection({
                           ) : (
                             filteredPotPlus3Rows.map((row, idx) => {
                               const isInspected =
+                                activeInspectedPotentialRow !== 'rank' &&
                                 Boolean(activeInspectedPotentialId) &&
                                 row.potentialId === activeInspectedPotentialId;
                               return (
@@ -1595,7 +1601,7 @@ export function BuildAnalyticsSection({
                                             onInspectPotential(
                                               row.potentialId!,
                                               row.upgradedLevel ?? Math.min(9, (row.baseLevel ?? 6) + 3),
-                                              e.currentTarget.getBoundingClientRect()
+                                              e.currentTarget, 'upgrade'
                                             )
                                           }
                                           className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
