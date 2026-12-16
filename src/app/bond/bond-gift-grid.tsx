@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { RarityStars } from '@/components/ui/rarity-stars';
 import { getGiftAffinityMood, getGiftEffectiveExp, type GiftItem } from '@/data/gifts';
+import { BondGiftDetails } from './bond-gift-details';
 import './bond-gift-grid.css';
 
 type GiftPopup = {
   id: string;
   anchor: HTMLButtonElement;
-  mode: 'hover' | 'focus' | 'pinned';
+  mode: 'hover' | 'focus';
 };
 
 type Props = {
@@ -24,6 +25,9 @@ const moodLabel = { loved: 'Loved', neutral: 'Neutral', disliked: 'Disliked' };
 export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Props) {
   const prefix = useId();
   const popupId = prefix + '-gift-popup';
+  const detailsId = prefix + '-gift-details';
+  const [details, setDetails] = useState<{ gift: GiftItem; opener: HTMLButtonElement } | null>(null);
+  const skipRestoredFocus = useRef<HTMLButtonElement | null>(null);
   const [popup, setPopup] = useState<GiftPopup | null>(null);
   const [position, setPosition] = useState<{ left: number; top: number; arrow: number; below: boolean } | null>(null);
   const popupRef = useRef<HTMLDivElement>(null);
@@ -57,7 +61,7 @@ export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Prop
         return;
       }
       const middle = (Math.max(rect.left, viewLeft) + Math.min(rect.right, viewRight)) / 2;
-      const { width, height } = node.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = node;
       const gutter = 8;
       const left = Math.max(viewLeft + gutter, Math.min(middle - width / 2, viewRight - width - gutter));
       const below = rect.top - height - gutter * 2 < viewTop;
@@ -115,16 +119,23 @@ export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Prop
                   className="bond-gift-image"
                   data-rarity={gift.rarity}
                   aria-label={'Details for ' + gift.name}
+                  aria-haspopup="dialog"
+                  aria-expanded={details?.gift.id === gift.id}
+                  aria-controls={details?.gift.id === gift.id ? detailsId : undefined}
                   aria-describedby={isOpen ? popupId : descriptionId}
                   onPointerEnter={(event) => {
-                    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+                    if (details || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
                     cancelClose();
                     const anchor = event.currentTarget;
-                    setPopup((current) => current?.mode === 'pinned' || current?.anchor === anchor ? current : { id: gift.id, anchor, mode: 'hover' });
+                    setPopup((current) => current?.anchor === anchor ? current : { id: gift.id, anchor, mode: 'hover' });
                   }}
                   onPointerLeave={(event) => queueClose(event.currentTarget)}
                   onFocus={(event) => {
-                    if (!event.currentTarget.matches(':focus-visible')) return;
+                    if (skipRestoredFocus.current === event.currentTarget) {
+                      skipRestoredFocus.current = null;
+                      return;
+                    }
+                    if (details || !event.currentTarget.matches(':focus-visible')) return;
                     cancelClose();
                     setPopup({ id: gift.id, anchor: event.currentTarget, mode: 'focus' });
                   }}
@@ -135,7 +146,8 @@ export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Prop
                   onClick={(event) => {
                     cancelClose();
                     const anchor = event.currentTarget;
-                    setPopup((current) => current?.anchor === anchor && current.mode === 'pinned' ? null : { id: gift.id, anchor, mode: 'pinned' });
+                    setPopup(null);
+                    setDetails(details?.opener === anchor ? null : { gift, opener: anchor });
                   }}
                 >
                   <img className="bond-gift-art" src={gift.imageUrl} alt="" width={64} height={64} loading="lazy" draggable={false} />
@@ -155,6 +167,15 @@ export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Prop
           })}
         </div>
       </div>
+      {details && (
+        <BondGiftDetails key={details.gift.id} gift={details.gift} characterId={characterId} opener={details.opener} panelId={detailsId} onClose={(restoreFocus) => {
+          if (restoreFocus && details.opener.isConnected) {
+            skipRestoredFocus.current = details.opener;
+            details.opener.focus({ preventScroll: true });
+          }
+          setDetails((current) => current?.opener === details.opener ? null : current);
+        }} />
+      )}
       {popup && activeGift && createPortal(
         <div
           className="bond-gift-popup"
@@ -162,7 +183,7 @@ export function BondGiftGrid({ gifts, characterId, counts, onCountChange }: Prop
           id={popupId}
           role="tooltip"
           data-below={position?.below || undefined}
-          style={position ? { left: position.left, top: position.top } : { visibility: 'hidden' }}
+          style={position ? ({ left: position.left, top: position.top, '--bond-arrow': position.arrow + 'px' } as CSSProperties) : { visibility: 'hidden' }}
           onPointerEnter={cancelClose}
           onPointerLeave={() => queueClose(popup.anchor)}
         >

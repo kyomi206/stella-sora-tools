@@ -6,12 +6,13 @@ import charactersData from '@/data/characters.json';
 import type { SSCharacter } from '@/types';
 import { calculateAffinityReq, getAffinityProgress, getCumulativeExp } from '@/data/affinity';
 import { STELLA_SORA_GIFTS, GIFT_FAMILIES, getCharacterFavoriteFamilies, isGiftLovedBy, getGiftEffectiveExp, getFavoriteGiftTopUp } from '@/data/gifts';
+import { TrekkerPortraitButton } from '@/components/calculator/trekker-selector';
 import { TrekkerPickerModal } from '@/components/builder/trekker-picker-modal';
 import { RarityStars } from '@/components/ui/rarity-stars';
 import { cn } from '@/lib/utils';
-import { getTrekkerImageUrl } from '@/lib/wikitide';
 import { BondGiftGrid } from './bond-gift-grid';
 import './bond.css';
+import './bond-popup-motion.css';
 
 const LEVELS = Array.from({ length: 99 }, (_, index) => index + 1);
 const MILESTONES = [5, 10, 20, 30, 50, 70, 99];
@@ -141,7 +142,7 @@ export function BondClient() {
   const targetMet = remainingExp === 0;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-3.5 py-4 text-foreground sm:px-6 sm:py-6">
+    <div data-bond-page className="mx-auto w-full max-w-7xl px-3.5 py-4 text-foreground sm:px-6 sm:py-6">
       <Suspense fallback={null}>
         <BondQuerySync characters={characters} setSelectedCharId={setSelectedCharId} />
       </Suspense>
@@ -153,12 +154,10 @@ export function BondClient() {
       <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(15.5rem,1fr)_minmax(0,2fr)] lg:gap-4">
         <div className="grid min-w-0 gap-3">
           <section aria-label="Selected Trekker" className={cn(panelClass, 'flex min-w-0 items-center gap-2.5 p-2.5 lg:grid lg:grid-cols-[minmax(4rem,.8fr)_minmax(0,1fr)] lg:gap-3')}>
-            <img
-              src={getTrekkerImageUrl(selectedChar.id)}
-              alt=""
-              width={96}
-              height={118}
-              className="size-12 shrink-0 rounded-full border border-amber-400 bg-surface-subtle object-cover object-[center_22%] lg:row-span-2 lg:h-auto lg:w-full lg:aspect-[4/5] lg:rounded-xl lg:object-top"
+            <TrekkerPortraitButton
+              selectedId={String(selectedCharId)}
+              onClick={() => setPickerOpen(true)}
+              className="w-28 sm:w-32 lg:row-span-2 lg:w-full"
             />
             <div className="min-w-0 flex-1 lg:self-end">
               <h2 className="text-base font-bold leading-tight lg:text-xl">{selectedChar.name.EN}</h2>

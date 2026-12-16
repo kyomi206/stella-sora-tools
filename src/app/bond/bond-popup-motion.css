@@ -1,0 +1,47 @@
+/* Scale independently of positioning transforms. Portaled gifts use their own
+   selectors; the shared Trekker picker only gets this motion on Affinity. */
+@keyframes bond-pop-in {
+  from { opacity: 0; scale: var(--bond-pop-start, .975); }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes bond-pop-out {
+  to { opacity: 0; scale: .985; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bond-gift-popup,
+  .bond-gift-details[data-side],
+  [data-bond-page] .modal-entrance {
+    animation: bond-pop-in var(--bond-pop-duration, 180ms) cubic-bezier(0, 0, .2, 1);
+  }
+
+  .bond-gift-popup {
+    --bond-pop-duration: 130ms;
+    --bond-pop-start: .96;
+    transform-origin: var(--bond-arrow, 50%) bottom;
+  }
+
+  .bond-gift-popup[data-below] {
+    transform-origin: var(--bond-arrow, 50%) top;
+  }
+
+  .bond-gift-details[data-side="right"] { transform-origin: left center; }
+  .bond-gift-details[data-side="left"] { transform-origin: right center; }
+  .bond-gift-details[data-side="above"] { transform-origin: center bottom; }
+  .bond-gift-details[data-side="below"] { transform-origin: center top; }
+
+  [data-bond-page] .overlay-backdrop {
+    animation: overlayIn 140ms ease-out;
+  }
+
+  /* Match useOverlayExit's unmount delay. */
+  .bond-gift-details[data-side].modal-exit,
+  [data-bond-page] .modal-exit {
+    animation: bond-pop-out 140ms cubic-bezier(.4, 0, 1, 1) forwards;
+  }
+
+  [data-bond-page] .overlay-backdrop:has(> .modal-exit) {
+    animation: backdropOut 140ms ease-in forwards;
+  }
+}

@@ -96,15 +96,77 @@ test('desktop hover and keyboard reveal gift EXP without changing the count', ()
   assert.equal(await quantity.inputValue(), '0');
 }));
 
-test('touch opens the whole gift image and dismisses outside without adding a gift', () => withAffinity({ width: 320, height: 780 }, async (page) => {
+test('touch opens the gift dialog and dismisses outside without adding a gift', () => withAffinity({ width: 320, height: 780 }, async (page) => {
   const button = page.getByRole('button', { name: 'Details for Ultra-Precision Photo Capturer' });
-  const tip = page.getByRole('tooltip').filter({ hasText: 'Ultra-Precision Photo Capturer' });
+  const panel = page.getByRole('dialog', { name: 'Ultra-Precision Photo Capturer' });
   await button.tap();
-  await tip.waitFor();
+  await panel.waitFor();
   assert.equal(await count(page, 'Ultra-Precision Photo Capturer').inputValue(), '0');
-  const box = await tip.boundingBox();
+  const box = await panel.boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= 320 && box.y >= 0 && box.y + box.height <= 780);
   await page.getByRole('button', { name: 'Increase Ultra-Precision Photo Capturer' }).tap();
+  await panel.waitFor({ state: 'hidden' });
   assert.equal(await count(page, 'Ultra-Precision Photo Capturer').inputValue(), '1');
-  await tip.waitFor({ state: 'hidden' });
 }, true));
+
+test('the original Trekker portrait opens the picker and Escape restores focus', () => withAffinity({ width: 1440, height: 900 }, async (page) => {
+  const portrait = page.getByRole('button', { name: 'Change Trekker: currently Amber' });
+  await portrait.click();
+  const picker = page.getByRole('dialog', { name: /Select Trekker/ });
+  await picker.waitFor();
+  await page.keyboard.press('Escape');
+  await picker.waitFor({ state: 'hidden' });
+  assert.equal(await portrait.evaluate(el => document.activeElement === el), true);
+}));
+
+test('gift detail matches preference groups and leaves the quantity alone', () => withAffinity({ width: 390, height: 844 }, async (page) => {
+  const button = page.getByRole('button', { name: 'Details for Sweet Ice Furry' });
+  await button.tap();
+  const panel = page.getByRole('dialog', { name: 'Sweet Ice Furry' });
+  await panel.waitFor();
+  const panelText = await panel.innerText();
+  assert.match(panelText, /Loved by.*3,000 EXP/s);
+  assert.match(panelText, /Liked by everyone else \(2,000 EXP\)/);
+  assert.match(panelText, /Disliked by.*1,600 EXP/s);
+  assert.match(panelText, /half.price|half off|half-off/i);
+  const wiki = panel.getByRole('link', { name: /wiki/i });
+  assert.match(await wiki.getAttribute('href'), /Sweet_Ice_Furry$/);
+  const heads = panel.getByRole('list').locator('img');
+  assert.ok(await heads.count() > 0 && await heads.count() < 43);
+  assert.equal(await panel.getByRole('img', { name: 'Amber', exact: true }).count(), 0);
+  const gold = panel.locator('li[data-rarity="4"]').first();
+  const purple = panel.locator('li[data-rarity="5"]').first();
+  assert.equal(await gold.evaluate(el => getComputedStyle(el).borderColor), 'rgb(224, 177, 76)');
+  assert.match(await purple.evaluate(el => getComputedStyle(el).backgroundImage), /linear-gradient/);
+  assert.ok(await heads.first().evaluate(el => el.offsetWidth >= 46));
+  assert.ok(await heads.evaluateAll(images => images.every(img => /^\/trekker-heads\/\d+\.webp$/.test(img.getAttribute('src')))));
+  await heads.evaluateAll(images => images.forEach(img => { img.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.querySelectorAll('.bond-gift-details li img')].every(img => img.naturalWidth === 112 && img.naturalHeight === 112 && !img.dataset.fallback));
+  assert.equal(await heads.first().evaluate(img => getComputedStyle(img.parentElement).borderRadius), '6.4px');
+  const box = await panel.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 390 && box.y >= 0 && box.y + box.height <= 844);
+  await panel.getByRole('button', { name: 'Close gift details' }).tap();
+  await panel.waitFor({ state: 'hidden' });
+  assert.equal(await count(page, 'Sweet Ice Furry').inputValue(), '0');
+}, true));
+
+test('desktop gift details float beside the tile without blocking nearby controls', () => withAffinity({ width: 1440, height: 900 }, async (page) => {
+  const gift = page.getByRole('button', { name: 'Details for Sweet Ice Furry' });
+  await gift.click();
+  const panel = page.getByRole('dialog', { name: 'Sweet Ice Furry' });
+  await panel.waitFor();
+  assert.notEqual(await panel.getAttribute('aria-modal'), 'true');
+  const a = await gift.boundingBox();
+  const b = await panel.boundingBox();
+  const gap = Math.min(Math.abs(b.x - a.x - a.width), Math.abs(a.x - b.x - b.width));
+  assert.ok(gap <= 16, 'panel should touch the gift side, not center on the page');
+  assert.equal(await panel.locator('.bond-gift-details-body').evaluate(e => getComputedStyle(e).overflowY), 'auto');
+  await page.getByRole('button', { name: 'Increase Sweet Ice Furry' }).click({ timeout: 1500 });
+  await panel.waitFor({ state: 'hidden' });
+  assert.equal(await count(page, 'Sweet Ice Furry').inputValue(), '1');
+  await gift.click();
+  await panel.waitFor();
+  await page.keyboard.press('Escape');
+  await panel.waitFor({ state: 'hidden' });
+  assert.equal(await gift.evaluate(el => document.activeElement === el), true);
+}));

@@ -118,6 +118,7 @@ function makeGift(
   };
 }
 
+// Gift descriptions are based on English game item data (EN/language/en_US/Item.json in Hiro420/StellaSoraData).
 export const STELLA_SORA_GIFTS: GiftItem[] = [
   // ==========================================
   // 5★ DELUXE GIFTS (EXQUISITE - BASE 2,000 EXP)
@@ -137,7 +138,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33083,
     5,
     'Ceramic',
-    'This kettle pulses with enigmatic energy, robust enough to withstand harsh environments. Whether antidote or poison is up to the maker.'
+    "It looks like glass, but an unusual material lets this energy-filled kettle survive harsh conditions. Its maker decides whether to brew a remedy or a poison."
   ),
   makeGift(
     'fiery-honeypot',
@@ -145,7 +146,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33013,
     5,
     'Flame',
-    'Warm blazing honey sealed in an enchanted pot. Emits soothing warmth and the gentle aroma of roasted amber nectar.'
+    "This high-powered Artifact can ward off Wilds beasts. Nova bans it on public transportation, but Trekkers, chefs and acrobats still prize it."
   ),
   makeGift(
     'cosmic-form',
@@ -153,7 +154,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33063,
     5,
     'Astral',
-    'A miniature celestial sphere capturing the orbit of ancient constellations. Gazing inside feels like floating across the stars.'
+    "A piece of cosmic wisdom from the Starry Tyrant, shaped into something scholars can finally hold."
   ),
   makeGift(
     'ultra-precision-photo-capturer',
@@ -161,7 +162,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33023,
     5,
     'Photo',
-    'Top-tier optical lens Artifact engineered to freeze transient moments into eternal memory discs with lifelike fidelity.'
+    "A Photographist’s dream: freeze faraway moments on film. Then again, maybe the fact that they pass is what makes them worth remembering."
   ),
   makeGift(
     'deluxe-blower',
@@ -169,7 +170,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33033,
     5,
     'Wind',
-    'Advanced aerofoil turbine spinning at blinding speeds. Blows away heavy dust and creates breezy refreshing drafts.'
+    "A lavish Artifact found in the dressing rooms of nobles and celebrities, often displayed as a status symbol rather than used."
   ),
   makeGift(
     'blazing-wind-spinner',
@@ -177,7 +178,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33043,
     5,
     'Spinner',
-    'An Artifact hailed as the ultimate savior against scorching heat, boasting a pivoting function that spreads coolness far and wide.'
+    "A heat-beating Artifact that pivots to send cool air in every direction, a welcome relief during Nova’s scorching summers."
   ),
   makeGift(
     'shining-star',
@@ -185,7 +186,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33053,
     5,
     'Star',
-    'A brilliant stage trophy awarded to top performers. Gleams with the dazzling aspirations of dreams fulfilled.'
+    "Even after you become a star, someone in the crowd will still be cheering for you, hoping you’ll catch their eye."
   ),
 
   // ==========================================
@@ -198,7 +199,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33082,
     4,
     'Ceramic',
-    'A treasured heirloom passed down through generations, delicately crafted with azure blossoms on pristine white glaze.'
+    "A cherished white porcelain heirloom decorated with blue blossoms. The Loong brings it out to serve tea to honored guests."
   ),
   makeGift(
     'moonlit-companion',
@@ -206,7 +207,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33062,
     4,
     'Astral',
-    'Display a moon at home to keep you company. The mysterious ruler of the night, mirroring both the day and our souls.'
+    "A little moon to keep you company at home. The mysterious light of the night reflects both the day and the people watching it."
   ),
   makeGift(
     'blazing-wings',
@@ -214,7 +215,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33012,
     4,
     'Flame',
-    'Mechanical avian wings crafted from heat-tempered alloy. Radiant plumes flicker with fiery illumination.'
+    "Directional nozzles make this Artifact ideal for cooking. Even out in the Wilds, you can grill a meat patty that tastes like home."
   ),
   makeGift(
     'fragrant-ice-delight',
@@ -222,7 +223,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33072,
     4,
     'Dessert',
-    'A chilled dessert bowl topped with sweet cream and seasonal berries. Melts delicately on the tongue.'
+    "Passing an ice cream shop on a lazy afternoon makes the narrator imagine coming back to share something sweet with you."
   ),
   makeGift(
     'reflective-photo-capturer',
@@ -230,7 +231,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33022,
     4,
     'Photo',
-    'A precision handheld camera Artifact with twin reflex mirrors, favored by documentarians and guild scouts.'
+    "Painters first worried this Artifact would replace them. Some eventually embraced it and founded the profession of Photographist."
   ),
   makeGift(
     'exquisite-blower',
@@ -238,7 +239,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33032,
     4,
     'Wind',
-    'Compact mechanical turbine that generates gentle cooling breezes at the touch of a bronze toggle.'
+    "Precise heat and speed settings help protect hair. The upgraded dryer turns the end of a bath into a small luxury."
   ),
   makeGift(
     'chilling-wind-spinner',
@@ -246,7 +247,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33042,
     4,
     'Spinner',
-    'A cooling artifact that really makes a splash—less portable, yet a potent weapon against summer heat and irritability.'
+    "A powerful cooling Artifact that makes hot days more bearable, though its size and weight make it awkward to carry."
   ),
   makeGift(
     'emerging-talent',
@@ -254,7 +255,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33052,
     4,
     'Star',
-    "A stylish emblem recognizing rising stage icons across Nova's broadcast arenas."
+    "An up-and-coming performer already has the spark of a star, and makes sure everyone in the audience feels seen."
   ),
 
   // ==========================================
@@ -267,7 +268,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33011,
     3,
     'Flame',
-    'A sweet scented candle handcrafted with aromatic herbs. Fills the room with calming warmth and tranquil light.'
+    "A quick-lighting Artifact handy for Trekkers in the Wilds. Keep it out of dense forests."
   ),
   makeGift(
     'gilded-ceramic-bowl',
@@ -275,7 +276,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33081,
     3,
     'Ceramic',
-    'A sturdy ceramic bowl bordered with fine gold foil. Practical yet elegant for everyday soups and tea.'
+    "Leave food in this bowl at your doorstep and it may attract purring mystical beasts. The tastier the food, the more likely they are to knock it over."
   ),
   makeGift(
     'star-eclipse',
@@ -283,7 +284,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33061,
     3,
     'Astral',
-    'Placing it beside your bed is said to summon stars into your dreams. A gentle nightlight for deep sleep.'
+    "Set it beside your bed and, according to legend, the stars will follow you into your dreams."
   ),
   makeGift(
     'chill-crushed-ice',
@@ -291,7 +292,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33071,
     3,
     'Dessert',
-    'Finely shaved glacial ice drizzled with sugary fruit syrup. The ultimate cooling treat after a long expedition.'
+    "A bowl of crushed ice to cool down on a sweltering summer day."
   ),
   makeGift(
     'card-capturer',
@@ -299,7 +300,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33021,
     3,
     'Photo',
-    'An early-model snapshot Artifact. Produces miniature photographic cards of cherished memories in seconds.'
+    "The camera Artifact opened new possibilities for artists. Some still worry a photograph captures a piece of the subject’s soul."
   ),
   makeGift(
     'portable-blower',
@@ -307,7 +308,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33031,
     3,
     'Wind',
-    'One of the most popular daily Artifacts in the shop, and a handy essential for drying hair or freshening up on expeditions.'
+    "A staple in the Shop and popular with Trekkers. Before it, people dried their hair with magic or by sitting somewhere warm."
   ),
   makeGift(
     'whisper-wind-spinner',
@@ -315,7 +316,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33041,
     3,
     'Spinner',
-    'A whimsical hand-cranked pinwheel. Catches even the faintest draft to spin with a cheerful hum.'
+    "Small and easy to carry, this basic fan offers only a modest bit of cooling."
   ),
   makeGift(
     'rising-star',
@@ -323,7 +324,7 @@ export const STELLA_SORA_GIFTS: GiftItem[] = [
     33051,
     3,
     'Star',
-    'A glittering brass badge pinned by aspiring apprentices taking their first steps onto the stage.'
+    "Press the button for a burst of warm, colorful light. Made to cheer on your favorite at a live performance."
   ),
 ];
 
