@@ -1,0 +1,26 @@
+/* Unmodified StellaDB frames; provenance is in public/resource-material-frames/NOTICE.txt. */
+.resource-material-icon[data-item-frame] {
+  background: var(--resource-material-frame) center / contain no-repeat;
+}
+
+.resource-material-icon[data-item-frame] > img {
+  /* StellaDB sets its artwork 4px inside a 52px frame. */
+  width: 84.615%;
+  height: 84.615%;
+}
+
+.resource-material-icon[data-item-frame='M'] {
+  --resource-material-frame: url('/resource-material-frames/M.avif');
+}
+
+.resource-material-icon[data-item-frame='R'] {
+  --resource-material-frame: url('/resource-material-frames/R.avif');
+}
+
+.resource-material-icon[data-item-frame='SR'] {
+  --resource-material-frame: url('/resource-material-frames/SR.avif');
+}
+
+.resource-material-icon[data-item-frame='SSR'] {
+  --resource-material-frame: url('/resource-material-frames/SSR.avif');
+}

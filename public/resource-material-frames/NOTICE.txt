@@ -1,0 +1,6 @@
+M.avif, R.avif, SR.avif and SSR.avif are used unchanged from AutumnVN's StellaDB.
+Reference: https://stelladb.pages.dev/trekker/160
+Source: https://github.com/AutumnVN/stelladb/tree/9e98f9164375bfb699a18d91ed041ba0ca5e248d/public
+Upstream repository license: https://github.com/AutumnVN/stelladb/blob/9e98f9164375bfb699a18d91ed041ba0ca5e248d/LICENSE
+
+Stella Sora and original game assets belong to their respective rights holders.

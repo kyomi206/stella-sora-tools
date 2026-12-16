@@ -1,18 +1,20 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useLayoutEffect, useRef } from 'react';
 import {
   calculateTrekkerCosts,
   getCharacterData,
   SkillRankRange,
 } from '@/lib/calculator/resource-engine';
-import { TrekkerSelector } from '@/components/calculator/trekker-selector';
+import { TrekkerPortraitButton } from '@/components/calculator/trekker-selector';
+import { TrekkerPickerModal } from '@/components/builder/trekker-picker-modal';
 import { LevelStepper } from '@/components/calculator/level-stepper';
 import { SkillsMatrix } from '@/components/calculator/skills-matrix';
 import { MaterialsBill } from '@/components/calculator/materials-bill';
-import { Coins, FileText, ChevronUp, X } from 'lucide-react';
+import { FileText, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useOverlayExit } from '@/lib/use-overlay-exit';
+import './resource-calculator.css';
 
 export function CalculatorClient() {
   const [selectedCharId, setSelectedCharId] = useState<string>('103'); // Amber by default
@@ -32,21 +34,34 @@ export function CalculatorClient() {
     normal: { current: 1, target: 1 },
   });
 
-  // Handle Escape key dismissal for mobile drawer
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const { requestClose: closeDrawer, isClosing: isDrawerClosing } = useOverlayExit(
     () => setIsMobileDrawerOpen(false),
     isMobileDrawerOpen,
     180
   );
 
-  useEffect(() => {
-    if (!isMobileDrawerOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeDrawer();
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!isMobileDrawerOpen || !drawer) return;
+    const trigger = drawerTriggerRef.current;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const onResize = () => { if (desktop.matches) setIsMobileDrawerOpen(false); };
+
+    drawer.showModal();
+    drawerCloseRef.current?.focus({ preventScroll: true });
+    desktop.addEventListener('change', onResize);
+
+    return () => {
+      desktop.removeEventListener('change', onResize);
+      if (drawer.open) drawer.close();
+      (trigger?.getClientRects().length ? trigger : headingRef.current)?.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileDrawerOpen, closeDrawer]);
+  }, [isMobileDrawerOpen]);
 
   const activeChar = useMemo(() => getCharacterData(selectedCharId), [selectedCharId]);
 
@@ -85,140 +100,130 @@ export function CalculatorClient() {
   };
 
   const handleResetSkills = () => {
-    setSkills({
-      combat: { current: 1, target: 1 },
-      support: { current: 1, target: 1 },
-      ultimate: { current: 1, target: 1 },
-      normal: { current: 1, target: 1 },
-    });
+    setSkills((prev) => ({
+      combat: { current: prev.combat.current, target: prev.combat.current },
+      support: { current: prev.support.current, target: prev.support.current },
+      ultimate: { current: prev.ultimate.current, target: prev.ultimate.current },
+      normal: { current: prev.normal.current, target: prev.normal.current },
+    }));
   };
 
+  const trekkerName = activeChar?.name || 'Trekker';
+  const billProps = { tally, trekkerName, startLevel, targetLevel, skills };
+  const skillTargets = [
+    ['Combat', skills.combat],
+    ['Support', skills.support],
+    ['Ultimate', skills.ultimate],
+    ['Normal', skills.normal],
+  ] as const;
+  const activeSkillTargets = skillTargets
+    .filter(([, range]) => range.target > range.current)
+    .map(([label, range]) => `${label} ${range.target}`);
+  const format = (value: number) => value.toLocaleString();
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-6">
-      {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border-subtle">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Resource Calculator</h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl text-pretty">
-            Plan Dorra and materials for breakthroughs and skill upgrades. The bill excludes leveling EXP and other ordinary level-up costs.
-          </p>
-        </div>
-      </div>
-
-      {/* Two-Column Workbench Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Configurator Panel */}
-        <div className="lg:col-span-7 space-y-5">
-          <TrekkerSelector
-            selectedId={selectedCharId}
-            onSelect={(id) => setSelectedCharId(id)}
-          />
-
-          <LevelStepper
-            startLevel={startLevel}
-            targetLevel={targetLevel}
-            onChange={handleLevelChange}
-          />
-
-          <SkillsMatrix
-            skills={skills}
-            character={activeChar}
-            onChange={handleSkillChange}
-            onBulkSet={handleBulkSkillSet}
-            onReset={handleResetSkills}
-          />
-        </div>
-
-        {/* Right Column: Sticky Material Bill (Desktop Viewport, padded below 48px TopBar) */}
-        <div className="lg:col-span-5 lg:sticky lg:top-14">
-          <MaterialsBill
-            tally={tally}
-            trekkerName={activeChar?.name || 'Trekker'}
-            startLevel={startLevel}
-            targetLevel={targetLevel}
-            skills={skills}
-          />
-        </div>
-      </div>
-
-      {/* Mobile Sticky Summary Dock (Visible only on < lg screens) */}
-      <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-surface-card border-t border-border px-4 py-2.5 shadow-md">
-        <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="size-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
-              <Coins className="size-4 text-amber-600" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-600">Total Dorra</div>
-              <div className="text-sm font-extrabold text-amber-600 tabular-nums truncate">
-                {tally.dorra.toLocaleString()}
+    <div className="resource-calculator mx-auto flex w-full max-w-7xl flex-col gap-3.5 px-3.5 pt-4 sm:px-6 sm:pt-6 lg:gap-5">
+      <header>
+        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Resource Calculator
+        </h1>
+        <p className="mt-1 max-w-2xl text-xs text-slate-600 sm:text-sm">
+          Plan Dorra and materials for breakthroughs and skill upgrades.<span className="lg:hidden"> Excludes leveling EXP and ordinary level-up costs.</span>
+        </p>
+      </header>
+      <div className="resource-workspace grid min-w-0 items-start gap-3 lg:gap-4">
+        <section data-resource-plan aria-label="Upgrade plan" className="resource-config grid min-w-0 gap-3">
+          <div className="resource-setup">
+            <section aria-label="Selected Trekker" className="resource-trekker min-w-0 rounded-xl border border-border bg-surface-card p-2.5">
+              <div className="resource-portrait-frame">
+                <TrekkerPortraitButton selectedId={selectedCharId} onClick={() => setPickerOpen(true)} className="resource-trekker-portrait" />
               </div>
+              <div className="resource-trekker-info min-w-0">
+                <h2 className="resource-trekker-name min-w-0 break-words text-base font-bold text-slate-900">{trekkerName}</h2>
+                <button
+                  type="button"
+                  onClick={() => setPickerOpen(true)}
+                  className="resource-switch-trekker mt-1.5 min-h-9 rounded-lg border border-border bg-surface-subtle px-2.5 text-xs font-semibold text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400"
+                >Switch Trekker</button>
+              </div>
+            </section>
+            <div className="resource-level-zone min-w-0">
+              <h2 className="resource-plan-title hidden">Upgrade plan</h2>
+              <LevelStepper startLevel={startLevel} targetLevel={targetLevel} onChange={handleLevelChange} />
             </div>
           </div>
+          <SkillsMatrix skills={skills} character={activeChar} onChange={handleSkillChange} onBulkSet={handleBulkSkillSet} onReset={handleResetSkills} />
+        </section>
 
+        <aside aria-label="Materials bill" className="hidden min-w-0 lg:sticky lg:top-14 lg:block">
+          <MaterialsBill {...billProps} variant="desktop" />
+        </aside>
+      </div>
+
+      <section aria-label="Plan cost summary" className="resource-dorra-dock fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-card px-3.5 pt-2 shadow-md lg:hidden">
+        <div className="mx-auto grid max-w-lg grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5">
+          <p className="text-xs text-slate-600">
+            Total Dorra <strong className="ml-1 text-sm font-bold text-foreground tabular-nums">{format(tally.dorra)}</strong>
+          </p>
           <button
+            ref={drawerTriggerRef}
             type="button"
+            aria-haspopup="dialog"
+            aria-expanded={isMobileDrawerOpen}
+            aria-controls={isMobileDrawerOpen ? 'resource-bill-drawer' : undefined}
             onClick={() => setIsMobileDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs press-feedback cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="row-span-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-amber-500 px-2.5 text-xs font-bold !text-[#1c1508] hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <FileText className="size-3.5" aria-hidden="true" />
-            <span>View Bill ({tally.allMaterials.length})</span>
-            <ChevronUp className="size-3.5" aria-hidden="true" />
+            View Bill ({tally.allMaterials.length})
           </button>
+          <p className="flex flex-wrap gap-x-2 text-[11px] text-slate-600 tabular-nums">
+            <span>Breakthroughs {format(tally.breakthroughDorra)}</span><span>Skills {format(tally.skillDorra)}</span>
+          </p>
+          <p className="col-span-2 text-[11px] text-slate-600">
+            {activeSkillTargets.length ? `Skill targets: ${activeSkillTargets.join(' · ')}` : 'No skill upgrades planned'}
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Mobile Bottom Sheet Drawer (< lg screens) */}
       {isMobileDrawerOpen && (
-        <div
-          role="dialog"
+        <dialog
+          id="resource-bill-drawer"
+          ref={drawerRef}
+          aria-labelledby="resource-bill-drawer-title"
           aria-modal="true"
-          aria-labelledby="mobile-bill-drawer-title"
-          className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end bg-black/40 backdrop-blur-sm overlay-backdrop"
+          className={cn('resource-bill-sheet', isDrawerClosing ? 'drawer-exit' : 'drawer-entrance')}
+          onCancel={(event) => { event.preventDefault(); closeDrawer(); }}
+          onClick={(event) => {
+            if (event.target !== event.currentTarget) return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientY < bounds.top || event.clientY > bounds.bottom || event.clientX < bounds.left || event.clientX > bounds.right) closeDrawer();
+          }}
         >
-          {/* Backdrop button */}
-          <button
-            type="button"
-            aria-label="Dismiss bill drawer"
-            className="absolute inset-0 w-full h-full cursor-default border-0"
-            onClick={closeDrawer}
-          />
-          <div
-            className={cn(
-              'relative w-full max-h-[85vh] rounded-t-2xl border-t border-x border-border-subtle bg-surface-subtle flex flex-col shadow-2xl overflow-hidden drawer-entrance overscroll-contain',
-              isDrawerClosing && 'drawer-exit'
-            )}
-          >
-            {/* Drawer Drag Bar & Close Header */}
-            <div className="flex items-center justify-between p-3.5 border-b border-border-subtle bg-surface-card shrink-0">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-1 rounded-full bg-slate-500" />
-                <h3 id="mobile-bill-drawer-title" className="text-sm font-bold text-slate-900">
-                  Materials Bill: {activeChar?.name || 'Trekker'}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={closeDrawer}
-                aria-label="Close bill drawer"
-                className="size-8 rounded-lg border border-border-subtle flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-surface-hover transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Drawer Scrollable Content */}
-            <div className="overflow-y-auto p-4 flex-1 overscroll-contain">
-              <MaterialsBill
-                tally={tally}
-                trekkerName={activeChar?.name || 'Trekker'}
-                startLevel={startLevel}
-                targetLevel={targetLevel}
-                skills={skills}
-              />
-            </div>
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-surface-card px-4 py-2">
+            <h2 id="resource-bill-drawer-title" className="text-sm font-bold">Materials Bill</h2>
+            <button
+              ref={drawerCloseRef}
+              type="button"
+              aria-label="Close bill drawer"
+              onClick={closeDrawer}
+              className="grid size-9 place-items-center rounded-lg border border-border text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400"
+            ><X className="size-4" aria-hidden="true" /></button>
+          </header>
+          <div className="resource-bill-scroll min-h-0 overflow-y-auto overscroll-contain px-3 pt-3">
+            <MaterialsBill {...billProps} />
           </div>
-        </div>
+        </dialog>
+      )}
+
+      {pickerOpen && (
+        <TrekkerPickerModal
+          isOpen={pickerOpen}
+          selectedId={Number(selectedCharId)}
+          subtitle="Choose a Trekker to plan breakthroughs and skill upgrades."
+          onClose={() => setPickerOpen(false)}
+          onSelect={(id) => { setSelectedCharId(String(id)); setPickerOpen(false); }}
+        />
       )}
     </div>
   );
