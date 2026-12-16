@@ -19,96 +19,81 @@ interface BreadcrumbConfig {
   categoryHref?: string;
   items?: BreadcrumbItem[];
   name: string;
-  href: string;
 }
 
 const ROUTE_BREADCRUMBS: Record<string, BreadcrumbConfig> = {
   '/': {
     name: 'Home',
-    href: '/',
   },
   '/builder': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Preset Visualizer',
-    href: '/builder',
   },
   '/builds': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Community Builds',
-    href: '/builds',
+  },
+  '/builds/local': {
+    category: 'Gameplay Tools',
+    categoryHref: '/',
+    items: [{ name: 'My Saved Builds', href: '/builds?tab=saved' }],
+    name: 'Saved Build',
   },
   '/builder/advanced': {
     category: 'Gameplay Tools',
     categoryHref: '/',
-    items: [
-      { name: 'Preset Visualizer', href: '/builder' },
-    ],
     name: 'Advanced Visualizer',
-    href: '/builder/advanced',
   },
   '/damage': {
     category: 'Gameplay Tools',
     categoryHref: '/',
-    items: [
-      { name: 'Preset Visualizer', href: '/builder' },
-      { name: 'Advanced Visualizer', href: '/builder/advanced' },
-    ],
     name: 'Damage Calculator',
-    href: '/damage',
   },
   '/bond': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Affinity Calculator',
-    href: '/bond',
   },
   '/calculator': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Resource Calculator',
-    href: '/calculator',
   },
   '/roadmap': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Events Roadmap',
-    href: '/roadmap',
   },
   '/trekkers': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Trekker Encyclopedia',
-    href: '/trekkers',
   },
   '/discs': {
     category: 'Gameplay Tools',
     categoryHref: '/',
     name: 'Runic Disc Encyclopedia',
-    href: '/discs',
   },
   '/credits': {
     name: 'Credits & Attributions',
-    href: '/credits',
   },
   '/feedback': {
     name: 'Send Feedback',
-    href: '/feedback',
   },
   '/admin/builds': {
     name: 'Admin · Build Moderation',
-    href: '/admin/builds',
   },
   '/admin/feedback': {
     name: 'Admin · Feedback Inbox',
-    href: '/admin/feedback',
   },
 };
 
 function TopBarContent() {
   const pathname = usePathname();
-  const { isCollapsed, toggleCollapsed, toggleMobileOpen } = useSidebar();
+  const { isCollapsed, isMobileOpen, setIsMobileOpen, toggleCollapsed, toggleMobileOpen } = useSidebar();
+  const [isMobile, setIsMobile] = useState(false);
   const { toggleTheme } = useTheme();
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
@@ -142,7 +127,6 @@ function TopBarContent() {
           { name: 'Trekker Encyclopedia', href: '/trekkers' },
         ],
         name: decodeURIComponent(rawName),
-        href: pathname,
       };
     }
   }
@@ -162,7 +146,6 @@ function TopBarContent() {
         categoryHref: '/',
         items: [{ name: 'Community Builds', href: '/builds' }],
         name: matched?.title || formattedId,
-        href: pathname,
       };
     }
   }
@@ -180,7 +163,6 @@ function TopBarContent() {
           { name: 'Runic Disc Encyclopedia', href: '/discs' },
         ],
         name: formattedSlug,
-        href: pathname,
       };
     }
   }
@@ -188,24 +170,29 @@ function TopBarContent() {
   if (!currentBreadcrumb) {
     currentBreadcrumb = {
       name: 'Stella Sora Tools',
-      href: '/',
     };
   }
 
-  const handleToggle = () => {
-    // If mobile screen, toggle mobile drawer; if desktop, toggle collapse
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      toggleMobileOpen();
-    } else {
-      toggleCollapsed();
-    }
-  };
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const syncViewport = () => {
+      setIsMobile(!desktop.matches);
+      if (desktop.matches) setIsMobileOpen(false);
+    };
+    syncViewport();
+    desktop.addEventListener('change', syncViewport);
+    return () => desktop.removeEventListener('change', syncViewport);
+  }, [setIsMobileOpen]);
+
+  const toggleLabel = isMobile
+    ? isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+    : isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
 
   return (
     <header
       className={cn(
         'sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-border-subtle bg-surface-subtle px-3 sm:px-4 select-none transition-transform duration-200',
-        isHidden && '-translate-y-full pointer-events-none'
+        isMobileOpen ? 'z-50' : isHidden && '-translate-y-full pointer-events-none'
       )}
     >
       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -224,17 +211,19 @@ function TopBarContent() {
         <div className="relative group shrink-0">
           <button
             type="button"
-            onClick={handleToggle}
+            id="tools-navigation-toggle"
+            aria-controls="tools-navigation"
+            onClick={isMobile ? toggleMobileOpen : toggleCollapsed}
             className="flex size-7 items-center justify-center rounded-md border border-border-hover bg-surface-hover text-slate-700 hover:text-slate-900 hover:border-amber-500/40 hover:bg-surface-elevated transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-expanded={!isCollapsed}
+            aria-label={toggleLabel}
+            aria-expanded={isMobile ? isMobileOpen : !isCollapsed}
           >
             <PanelLeft className="size-4" aria-hidden="true" />
           </button>
 
           {/* Text bubble (custom tooltip) */}
-          <div className="pointer-events-none absolute left-0 sm:left-full top-full sm:top-1/2 sm:-translate-y-1/2 mt-2 sm:mt-0 sm:ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-            {isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-0 sm:left-full top-full sm:top-1/2 sm:-translate-y-1/2 mt-2 sm:mt-0 sm:ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+            {toggleLabel}
             {/* Left triangle pointer for desktop */}
             <div className="hidden sm:block absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
           </div>
@@ -259,10 +248,10 @@ function TopBarContent() {
           )}
 
           {currentBreadcrumb.items?.map((item) => (
-            <div key={item.href} className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div key={item.href} className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-1/2 sm:max-w-none">
               <Link
                 href={item.href}
-                className="font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded shrink-0"
+                className="font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded truncate"
               >
                 {item.name}
               </Link>
@@ -271,12 +260,9 @@ function TopBarContent() {
             </div>
           ))}
 
-          <Link
-            href={currentBreadcrumb.href}
-            className="font-semibold text-slate-900 hover:text-amber-700 transition-colors tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded truncate"
-          >
+          <span aria-current="page" className="font-semibold text-slate-900 tracking-tight truncate">
             {currentBreadcrumb.name}
-          </Link>
+          </span>
         </nav>
       </div>
 

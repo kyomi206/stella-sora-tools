@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useMemo, useEffect, useCallback, memo } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef, memo } from 'react';
 import charactersData from '@/data/characters.json';
 import { SSCharacter, ElementType, ClassType, SlotType, TeamBuild } from '@/types';
 import { X, Search } from 'lucide-react';
+import { matchesTrekkerName } from '@/lib/trekker-search';
 import { cn } from '@/lib/utils';
 import { useOverlayExit } from '@/lib/use-overlay-exit';
 import { getTrekkerImageUrl } from '@/lib/wikitide';
@@ -58,6 +59,8 @@ const TrekkerTile = memo(function TrekkerTile({
     <div
       role="button"
       tabIndex={isAssignedElsewhere ? -1 : 0}
+      aria-disabled={isAssignedElsewhere}
+      aria-pressed={isSelected}
       onClick={() => {
         if (isAssignedElsewhere) return;
         onPick(char.id);
@@ -177,16 +180,42 @@ export function TrekkerPickerModal({
   const characters = (externalCharacters || charactersData) as Record<string, SSCharacter>;
   const charList = useMemo(() => Object.values(characters), [characters]);
 
-  // Handle Escape key dismissal
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const seat = opener?.dataset.trekkerSeat;
+    const dialog = dialogRef.current!;
+    searchRef.current?.focus({ preventScroll: true });
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const targets = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'button:enabled, input:enabled, [tabindex="0"]'
+      )).filter((el) => el.getClientRects().length);
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      if (!first) return;
+      if (!dialog.contains(document.activeElement) ||
+        document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      // Selecting an empty seat swaps its node for a filled card.
+      const target = opener?.isConnected ? opener :
+        seat ? document.querySelector<HTMLElement>(`[data-trekker-seat="${seat}"]`) : null;
+      target?.focus({ preventScroll: true });
+    };
   }, [isOpen, onClose]);
 
   // Compute character IDs assigned to other slots so users cannot pick the same trekker twice
@@ -210,14 +239,8 @@ export function TrekkerPickerModal({
   );
 
   const filteredCharacters = useMemo(() => {
-    const q = search.trim().toLowerCase();
     return charList.filter((char) => {
-      const matchSearch =
-        !q ||
-        char.name.EN.toLowerCase().includes(q) ||
-        (char.name.JP && char.name.JP.toLowerCase().includes(q)) ||
-        (char.name.CN && char.name.CN.includes(search)) ||
-        (char.name.TW && char.name.TW.includes(search));
+      const matchSearch = matchesTrekkerName(char.name, search);
       const matchElement = selectedElement === 'All' || char.element === selectedElement;
       const matchClass = selectedClass === 'All' || char.class === selectedClass;
       return matchSearch && matchElement && matchClass;
@@ -228,6 +251,7 @@ export function TrekkerPickerModal({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="trekker-picker-modal-title"
@@ -285,6 +309,7 @@ export function TrekkerPickerModal({
                     key={s.slot}
                     type="button"
                     onClick={() => onSwitchSlot(s.slot)}
+                    aria-pressed={slot === s.slot}
                     className={cn(
                       'px-3 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer',
                       slot === s.slot
@@ -307,6 +332,7 @@ export function TrekkerPickerModal({
             <input
               type="text"
               placeholder="Search by Trekker name…"
+              ref={searchRef}
               aria-label="Search by Trekker name"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -321,6 +347,7 @@ export function TrekkerPickerModal({
               <button
                 type="button"
                 onClick={() => setSelectedElement('All')}
+                aria-pressed={selectedElement === 'All'}
                 className={cn(
                   'px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer',
                   selectedElement === 'All'
@@ -335,6 +362,7 @@ export function TrekkerPickerModal({
                   key={el}
                   type="button"
                   onClick={() => setSelectedElement(el)}
+                  aria-pressed={selectedElement === el}
                   className={cn(
                     'px-2 py-1 rounded-md border flex items-center gap-1.5 text-xs transition-colors cursor-pointer',
                     selectedElement === el
@@ -359,6 +387,7 @@ export function TrekkerPickerModal({
                   key={cls}
                   type="button"
                   onClick={() => setSelectedClass(selectedClass === cls ? 'All' : cls)}
+                  aria-pressed={selectedClass === cls}
                   className={cn(
                     'px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer',
                     selectedClass === cls

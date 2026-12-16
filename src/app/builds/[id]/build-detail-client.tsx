@@ -14,6 +14,7 @@ import {
 import { DiscSkillText } from '@/components/builder/disc-detail-card';
 import { PotentialDesc } from '@/components/builder/potential-desc';
 import { BuildAnalyticsSection } from '@/components/builds/build-analytics-section';
+import { useCopyFeedback } from '@/components/builder/use-copy-feedback';
 import { BuildMetricsBar, type BuildMetricValues } from '@/components/builds/build-metrics-bar';
 import {
   calculateSupportStartingNotes,
@@ -34,7 +35,8 @@ import {
 import { getDiscSlug } from '@/lib/disc-utils';
 import { getPotentialImageUrl } from '@/lib/potential-utils';
 import {
-  loadSavedPresetsFromStorage,
+  MAX_SAVED_PRESETS,
+  readSavedPresetsForUpdate,
   savePresetsToStorage,
   upsertSavedPreset,
 } from '@/lib/saved-presets';
@@ -442,7 +444,7 @@ export interface BuildDetailClientProps {
   initialTab?: BuildDetailTabId;
   activeRotation?: BuildRotation | null;
   rotationOrigin?: 'auto' | 'preset' | 'local';
-  onRotationChange?: (next: BuildRotation | null) => void;
+  onRotationChange?: (next: BuildRotation | null) => boolean;
 }
 
 export function BuildDetailClient({
@@ -460,7 +462,7 @@ export function BuildDetailClient({
   onRotationChange,
 }: BuildDetailClientProps) {
   const router = useRouter();
-  const [copiedKind, setCopiedKind] = useState<'ingame' | 'sst1' | null>(null);
+  const [copiedKind, setCopiedKind] = useState<'ingame' | 'advanced' | null>(null);
   const [liveMetric, setLiveMetric] = useState<BuildMetricValues>({
     views: preset.viewsCount ?? 0,
     upvotes: preset.upvotesCount ?? 0,
@@ -489,7 +491,12 @@ export function BuildDetailClient({
     };
   }, [isLocal, preset.id]);
   const [savedLocal, setSavedLocal] = useState(false);
-  const [activeTab, setActiveTab] = useState<BuildDetailTabId>(initialTab);
+  const [saveError, setSaveError] = useState('');
+  const { copy, copied, fallback } = useCopyFeedback('build code');
+  const [publicTab, setPublicTab] = useState<BuildDetailTabId>(initialTab);
+  // Next can reuse the same local detail when a player returns via Investment Math.
+  // Its current query, rather than a previous mount's state, owns the selected tab.
+  const activeTab = isLocal ? initialTab : publicTab;
   const [potPopover, setPotPopover] = useState<PotentialPopoverState | null>(null);
   const handleInspectPotential = useCallback(
     (potentialId: number, level: number, targetRect: DOMRect) => {
@@ -523,7 +530,6 @@ export function BuildDetailClient({
     [potentialMeta, preset.advData.slots]
   );
 
-  const copyTimerRef = useRef<number | null>(null);
   const savedTimerRef = useRef<number | null>(null);
 
   const externalSources = useMemo(
@@ -550,6 +556,16 @@ export function BuildDetailClient({
     return items;
   }, [hasNotes, analytics, discRankingContext]);
 
+  const selectTab = (id: BuildDetailTabId) => {
+    if (isLocal) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', id);
+      window.history.replaceState(null, '', url);
+    } else {
+      setPublicTab(id);
+    }
+  };
+
   const handleDetailTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const idx = detailTabs.findIndex((t) => t.id === activeTab);
     if (idx < 0) return;
@@ -561,14 +577,13 @@ export function BuildDetailClient({
     if (nextIdx >= 0) {
       e.preventDefault();
       const nextTab = detailTabs[nextIdx];
-      setActiveTab(nextTab.id);
+      selectTab(nextTab.id);
       document.getElementById(`build-tab-${nextTab.id}`)?.focus();
     }
   };
 
   useEffect(() => {
     return () => {
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
       if (savedTimerRef.current !== null) window.clearTimeout(savedTimerRef.current);
     };
   }, []);
@@ -594,19 +609,20 @@ export function BuildDetailClient({
     };
   }, [potPopover?.pinned]);
 
-  const handleCopy = async (text: string, kind: 'ingame' | 'sst1') => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedKind(kind);
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = window.setTimeout(() => setCopiedKind(null), 1600);
-    } catch {
-      // Ignore clipboard failures
-    }
+  const handleCopy = (text: string, kind: 'ingame' | 'advanced') => {
+    setCopiedKind(kind);
+    void copy(text);
   };
 
   const handleSaveCopy = () => {
-    const result = upsertSavedPreset(loadSavedPresetsFromStorage(), {
+    setSavedLocal(false);
+    setSaveError('');
+    const list = readSavedPresetsForUpdate();
+    if (list && list.length >= MAX_SAVED_PRESETS) {
+      setSaveError('Saved builds are full. Free a slot before saving a copy.');
+      return null;
+    }
+    const result = list && upsertSavedPreset(list, {
       name: preset.title,
       mode: 'advanced',
       slots: preset.advData.slots,
@@ -623,15 +639,31 @@ export function BuildDetailClient({
       savedTimerRef.current = window.setTimeout(() => setSavedLocal(false), 1800);
       return result.record;
     }
+    setSaveError('Could not save this build. Check browser storage and try again.');
     return null;
   };
 
   const handleSaveAndCustomize = () => {
     const record = handleSaveCopy();
-    if (record) {
-      router.push(`/builds/local?id=${encodeURIComponent(record.id)}&tab=math`);
-    }
+    if (!record) return false;
+    router.push(`/builds/local?id=${encodeURIComponent(record.id)}&tab=math`);
+    return true;
   };
+
+  // Local edits keep their bookmark; public submissions need a complete snapshot,
+  // since a compact advanced code does not include the title or combat rotation.
+  const buildQuery = useMemo(() => {
+    if (isLocal && localRecordId) return `saved=${encodeURIComponent(localRecordId)}`;
+    if (!isLocal && preset.origin !== 'community') return null;
+    const encoded = compressAdvancedBuild({
+      ...preset.advData,
+      id: preset.id,
+      name: preset.title,
+      createdAt: 0,
+      ...(preset.combatRotation ? { rotation: preset.combatRotation } : {}),
+    });
+    return `b=${encodeURIComponent(encoded)}`;
+  }, [isLocal, localRecordId, preset]);
 
   const tierLabel = TIER_LABELS[preset.tier] || 'Standard';
   const primarySource = preset.sources[0];
@@ -776,17 +808,9 @@ export function BuildDetailClient({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <Link
-              href={
-                isLocal
-                  ? localRecordId
-                    ? `/builder/advanced?saved=${encodeURIComponent(localRecordId)}`
-                    : `/builder/advanced?adv=${encodeURIComponent(preset.advCode)}`
-                  : preset.origin === 'community'
-                    ? `/builder/advanced?adv=${encodeURIComponent(preset.advCode)}`
-                    : `/builder/advanced?community=${encodeURIComponent(preset.id)}`
-              }
+              href={`/builder/advanced?${buildQuery ?? 'community=' + encodeURIComponent(preset.id)}`}
               className="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               Open in Builder
@@ -803,27 +827,12 @@ export function BuildDetailClient({
                   <span className="text-emerald-700">Saved</span>
                 </>
               ) : (
-                <span>Save</span>
+                <span>{isLocal ? 'Save as copy' : 'Save'}</span>
               )}
             </button>
 
             <Link
-              href={
-                isLocal || preset.origin === 'community'
-                  ? `/damage?b=${encodeURIComponent(
-                      compressAdvancedBuild({
-                        id: preset.id,
-                        name: preset.title,
-                        createdAt: 0,
-                        slots: preset.advData.slots,
-                        mainDiscs: preset.advData.mainDiscs,
-                        supportDiscs: preset.advData.supportDiscs,
-                        targetNotes: preset.advData.targetNotes,
-                        ...(preset.combatRotation ? { rotation: preset.combatRotation } : {}),
-                      })
-                    )}`
-                  : `/damage?preset=${encodeURIComponent(preset.id)}`
-              }
+              href={`/damage?${buildQuery ?? 'preset=' + encodeURIComponent(preset.id)}`}
               className="inline-flex items-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               Open in Damage Calc
@@ -835,13 +844,13 @@ export function BuildDetailClient({
                 onClick={() => handleCopy(preset.inGameCode!, 'ingame')}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                {copiedKind === 'ingame' ? (
+                {copied && copiedKind === 'ingame' ? (
                   <>
                     <Check className="size-3.5 text-emerald-700" aria-hidden="true" />
                     <span className="text-emerald-700">Copied</span>
                   </>
                 ) : (
-                  <span>Copy Code</span>
+                  <span>Copy in-game code</span>
                 )}
               </button>
             )}
@@ -849,22 +858,25 @@ export function BuildDetailClient({
             {preset.advCode && (
               <button
                 type="button"
-                onClick={() => handleCopy(preset.advCode, 'sst1')}
-                title="Copy Advanced Builder SST1 code"
+                onClick={() => handleCopy(preset.advCode, 'advanced')}
+                title="Copy Advanced Builder code"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                {copiedKind === 'sst1' ? (
+                {copied && copiedKind === 'advanced' ? (
                   <>
                     <Check className="size-3.5 text-emerald-700" aria-hidden="true" />
                     <span className="text-emerald-700">Copied</span>
                   </>
                 ) : (
-                  <span>SST1</span>
+                  <span>Copy advanced code</span>
                 )}
               </button>
             )}
           </div>
         </div>
+
+        {saveError && <p role="alert" className="text-xs text-rose-700 dark:text-rose-300">{saveError}</p>}
+        {fallback}
 
         {/* Bottom Metadata & Telemetry Bar (Views + Date + Author on left, Upvote on right) */}
         {(!isLocal || preset.authorName || primarySource) && (
@@ -962,7 +974,7 @@ export function BuildDetailClient({
                 aria-selected={isSelected}
                 aria-controls={`build-panel-${id}`}
                 tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveTab(id)}
+                onClick={() => selectTab(id)}
                 className={cn(
                   'px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
                   isSelected

@@ -147,10 +147,15 @@ export function calculateDefAmend(
   defPen = 0,
   ignoreDefPct = 0,
   defPenPct = 0
-): { effectiveDef: number; defAmend: number } {
+): { effectiveDef: number; defAmend: number; unsupported?: boolean } {
   const ignore = Math.max(0, Math.min(100, ignoreDefPct)) / 100;
   const effectiveDef =
     enemyDef * (1 - ignore) - defReduction - defPen * (1 + Math.max(0, defPenPct) / 100);
+  // Outside its mathematical domain this expression has a pole or produces
+  // negative damage. Flag it rather than inventing an in-game penetration cap.
+  if (!Number.isFinite(effectiveDef) || effectiveDef <= -750 || effectiveDef > 3000) {
+    return { effectiveDef: Number.isFinite(effectiveDef) ? effectiveDef : 0, defAmend: 0, unsupported: true };
+  }
   const defAmend = 1 - (effectiveDef * 40) / (effectiveDef * 32 + 24000);
   return { effectiveDef, defAmend };
 }
@@ -862,6 +867,7 @@ export interface AbilityDamageResult {
   typeTakenMult: number;
   skillIntensityMult: number;
   customMultiplier: number;
+  critRatePct: number;
   critMult: number;
   expectedCritMult: number;
   breakMult: number;
@@ -899,11 +905,11 @@ export function calculateAbilityDamage(
     1 + (stats.skillIntensityPct + (stats.typeSkillIntensityPct[ability.damageType] || 0)) / 100;
   const customMultiplier = 1 + stats.customMultiplierPct / 100;
 
-  const critRate =
-    Math.max(
-      0,
-      Math.min(100, stats.critRatePct + (stats.typeCritRatePct[ability.damageType] || 0))
-    ) / 100;
+  const critRatePct = Math.max(
+    0,
+    Math.min(100, stats.critRatePct + (stats.typeCritRatePct[ability.damageType] || 0))
+  );
+  const critRate = critRatePct / 100;
   const critMult = Math.max(
     1,
     (stats.critDmgPct + (stats.typeCritDmgPct[ability.damageType] || 0)) / 100
@@ -972,6 +978,7 @@ export function calculateAbilityDamage(
     typeTakenMult,
     skillIntensityMult,
     customMultiplier,
+    critRatePct,
     critMult,
     expectedCritMult,
     breakMult,

@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { BadgeCheck, Check, Code2, ExternalLink } from 'lucide-react';
+import { useCopyFeedback } from '@/components/builder/use-copy-feedback';
 import {
   BuildMetricsBar,
   type BuildMetricValues,
@@ -33,25 +33,7 @@ export function CommunityPresetCard({
   metrics,
   onMetricChange,
 }: CommunityPresetCardProps) {
-  const [copiedCode, setCopiedCode] = useState(false);
-  const copyTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const handleCopyCode = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedCode(true);
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = window.setTimeout(() => setCopiedCode(false), 1600);
-    } catch {
-      // Ignore clipboard permission errors
-    }
-  };
+  const { copy: handleCopyCode, copied: copiedCode, fallback } = useCopyFeedback('in-game code');
 
   const mainChar = preset.advData.slots.vanguard.characterId
     ? characters[String(preset.advData.slots.vanguard.characterId)] || null
@@ -228,12 +210,13 @@ export function CommunityPresetCard({
               ) : (
                 <>
                   <Code2 className="size-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  <span>Code</span>
+                  <span>Copy code</span>
                 </>
               )}
             </button>
           )}
         </div>
+        {fallback}
       </div>
     </article>
   );

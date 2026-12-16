@@ -100,7 +100,7 @@ export function CalculatorClient() {
         <div className="flex flex-col gap-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Resource Calculator</h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl text-pretty">
-            Interactive investment planner for Stella Sora Trekkers. Calculate exact Dorra, class breakthrough drops, and skill cartridges.
+            Plan Dorra and materials for breakthroughs and skill upgrades. The bill excludes leveling EXP and other ordinary level-up costs.
           </p>
         </div>
       </div>

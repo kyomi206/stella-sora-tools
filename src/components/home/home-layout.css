@@ -1,0 +1,37 @@
+@media (min-width: 64rem) {
+  .sstt-home-content {
+    container-type: inline-size;
+  }
+
+  .sstt-home {
+    --mascot-width: min(clamp(15rem, calc(50vw - 18.75rem), 26.25rem), max(9rem, calc((100svh - 12rem) * 7 / 12)));
+    --mascot-outer-offset: 1.5rem;
+    /* The transparent canvas is wider than the costume. Only clear the visible figure. */
+    --mascot-clearance: calc(var(--mascot-width) * 0.76 - var(--mascot-outer-offset) + 0.5rem);
+  }
+
+  .sstt-home:has([data-home-mascot="open"]) .sstt-home-tools {
+    /* Subtract the room already supplied by the centered max-w-5xl article and its padding. */
+    margin-inline-end: max(0px, calc(var(--mascot-clearance) - max(0px, (100cqw - 64rem) / 2) - 1.5rem));
+  }
+
+  .sstt-home:has([data-home-mascot="minimized"]) .sstt-home-tools {
+    margin-inline-end: max(0px, calc(10rem - max(0px, (100cqw - 64rem) / 2) - 1.5rem));
+  }
+
+  /* Keep footer links readable and interactive when they pass under the floating artwork. */
+  body:has(.sstt-home [data-home-mascot]) footer a {
+    position: relative;
+    z-index: 11;
+    background-color: var(--color-surface-subtle);
+  }
+}
+
+@media (min-width: 96rem) {
+  .sstt-home { --mascot-outer-offset: 0.5rem; }
+}
+
+.sstt-home-mascot {
+  width: var(--mascot-width);
+  right: calc(-1 * var(--mascot-outer-offset));
+}

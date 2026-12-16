@@ -1,6 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useCopyFeedback } from './use-copy-feedback';
+import { MAX_ENCODED_LENGTH } from '@/lib/share-link';
+import { hasAnyBuildContent } from '@/lib/saved-presets';
 import html2canvas from 'html2canvas-pro';
 import { TeamBuild, SSCharacter, SSPotentialFull } from '@/types';
 import charactersData from '@/data/characters.json';
@@ -18,7 +21,8 @@ interface BuildCardExportProps {
 export function BuildCardExport({ build, characters: externalCharacters }: BuildCardExportProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
+  const { copy, copied: isCopied, fallback } = useCopyFeedback('share link', build);
+  const [linkError, setLinkError] = useState(false);
   const [hoveredPot, setHoveredPot] = useState<{
     pot: SSPotentialFull;
     level: number;
@@ -66,11 +70,12 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
 
   const handleCopyShareLink = () => {
     const encoded = compressBuild(build);
-    if (!encoded) return;
-    const url = `${window.location.origin}/builder?b=${encoded}`;
-    navigator.clipboard.writeText(url);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2500);
+    if (!encoded || encoded.length > MAX_ENCODED_LENGTH) {
+      setLinkError(true);
+      return;
+    }
+    setLinkError(false);
+    void copy(`${window.location.origin}/builder?b=${encodeURIComponent(encoded)}`);
   };
 
   const squadRows = [
@@ -257,6 +262,9 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
                         const levelVal = Number(sel.level) || (pot.isCore ? 1 : 6);
                         const isFirst = idx === 0;
                         const isLast = idx === groupPotentials.length - 1;
+                        const showPotential = (e: React.SyntheticEvent<HTMLButtonElement>) => {
+                          setHoveredPot({ pot, level: levelVal, priority: prio.label, targetRect: e.currentTarget.getBoundingClientRect() });
+                        };
 
                         return (
                           <div
@@ -284,22 +292,15 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
                                 isLast ? 'rounded-r-md' : 'border-r-[2px]'
                               )}
                             >
-                              <div
-                                onMouseEnter={(e) => {
-                                  const rect = e.currentTarget.getBoundingClientRect();
-                                  setHoveredPot({
-                                    pot,
-                                    level: levelVal,
-                                    priority: prio.label,
-                                    targetRect: rect,
-                                  });
-                                }}
-                                onMouseMove={(e) => {
-                                  const rect = e.currentTarget.getBoundingClientRect();
-                                  setHoveredPot((prev) => (prev ? { ...prev, targetRect: rect } : null));
-                                }}
+                              <button
+                                type="button"
+                                onMouseEnter={showPotential}
+                                onFocus={showPotential}
+                                onClick={showPotential}
+                                onBlur={() => setHoveredPot(null)}
                                 onMouseLeave={() => setHoveredPot(null)}
-                                className="relative w-[88px] sm:w-[98px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white"
+                                onKeyDown={(e) => { if (e.key === 'Escape') setHoveredPot(null); }}
+                                className="relative block w-[88px] sm:w-[98px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white"
                               >
                                   {/* Official Potential Graphic */}
                                   <img
@@ -329,7 +330,7 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
                                       </span>
                                     </div>
                                   )}
-                                </div>
+                                </button>
                               </div>
                             </div>
                           );
@@ -352,11 +353,13 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
           Build Export & Live Preview
         </h3>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleCopyShareLink}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-hover bg-surface-elevated/80 hover:bg-surface-elevated text-xs font-semibold text-slate-800 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap focus-visible:ring-2 focus-visible:ring-amber-400"
+            disabled={!hasAnyBuildContent(build)}
+            aria-live="polite"
+            className="disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-hover bg-surface-elevated/80 hover:bg-surface-elevated text-xs font-semibold text-slate-800 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             {isCopied ? (
               <>
@@ -382,6 +385,8 @@ export function BuildCardExport({ build, characters: externalCharacters }: Build
           </button>
         </div>
       </div>
+      {fallback}
+      {linkError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">This build is too long for a share link. Save and export a JSON backup instead.</p>}
 
       {/* Floating Hover Popover in Preview */}
       {hoveredPot && hoveredPot.targetRect && (() => {

@@ -57,7 +57,7 @@ export async function GET() {
     `- [Advanced Preset Visualizer](${siteUrl}/builder/advanced): Configure full squad presets including 3 Main Runic Discs, 3 Support Runic Discs, Musical Notes harmony requirements, and SST1 advanced preset codes.`,
     buildsDescriptionLine,
     `- [Affinity Calculator](${siteUrl}/bond): Plan Heartlink/Affinity leveling using loved (+50% EXP) vs. neutral gifts, auto-fill optimal gift allocations, and calculate the days needed under the 10 gifts/day mail limit.`,
-    `- [Resource Calculator](${siteUrl}/calculator): Calculate exact Dorra, level-up EXP, class breakthrough materials, and skill cartridge costs for any Trekker from level 1–90 and skill ranks 1–10.`,
+    `- [Resource Calculator](${siteUrl}/calculator): Calculate Dorra and materials for Trekker breakthroughs and skill upgrades from rank 1 to 10.`,
     `- [Events Roadmap & Banner Schedule](${siteUrl}/roadmap): Track active and upcoming character recruitment banners, Runic Disc banners, Boss Blitz seasons, story events, and Cataclysm Survivor schedules.`,
     `- [Trekker Encyclopedia](${siteUrl}/trekkers): Browse and filter all ${characters.length} playable Trekkers by Element, Style, Class, Rarity, Combat Type, and Faction.`,
     `- [Runic Disc Encyclopedia](${siteUrl}/discs): Browse and filter all ${allDiscs.length} Runic Discs by Element, Rarity, Tags, Support Notes, and Harmony Notes.`,

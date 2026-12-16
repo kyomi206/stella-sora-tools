@@ -1,3 +1,4 @@
+import { ACTIVE_DRAFT_STORAGE_KEY } from './active-draft-key.ts';
 import {
   packAdvancedPresetCode,
   packPresetCode,
@@ -14,7 +15,7 @@ import type {
 import { sanitizeBuildRotation, type BuildRotation } from './calculator/build-rotation.ts';
 
 export const SAVED_PRESETS_STORAGE_KEY = 'sstt:saved-presets:v1';
-export const ACTIVE_DRAFT_STORAGE_KEY = 'sstt:active-draft:v1';
+export { ACTIVE_DRAFT_STORAGE_KEY } from './active-draft-key.ts';
 export const MAX_PRESET_NAME_LENGTH = 80;
 export const MAX_SAVED_PRESETS = 250;
 export const MAX_BACKUP_JSON_LENGTH = 2 * 1024 * 1024;
@@ -59,6 +60,7 @@ interface StoredDraftEntry {
   name: string;
   advCode: string;
   updatedAt: number;
+  rotation?: BuildRotation | null;
 }
 
 type StoredDraftMap = Partial<Record<SavedPresetMode, StoredDraftEntry>>;
@@ -178,6 +180,13 @@ export function hasAnyBuildContent(data: BuildContentInput): boolean {
   return hasDiscsOrNotesContent(data);
 }
 
+function matchingRosterRotation(record: SavedPresetRecord | undefined, slots: TeamBuild['slots']) {
+  if (!record?.combatRotation) return undefined;
+  const previous = unpackAdvancedPresetCode(record.advCode);
+  return previous && SLOT_ORDER.every((key) => slots[key].characterId === previous.slots[key].characterId)
+    ? record.combatRotation : undefined;
+}
+
 export function upsertSavedPreset(
   list: SavedPresetRecord[],
   input: UpsertSavedPresetInput
@@ -243,7 +252,7 @@ export function upsertSavedPreset(
   const sanitizedRotation =
     input.combatRotation !== undefined
       ? sanitizeBuildRotation(input.combatRotation)
-      : existing?.combatRotation;
+      : matchingRosterRotation(existing, input.slots);
   const sourcePresetId =
     input.sourcePresetId !== undefined
       ? typeof input.sourcePresetId === 'string' && input.sourcePresetId.trim()
@@ -437,7 +446,8 @@ function validateAndSanitizeRecord(raw: unknown): SavedPresetRecord | null {
 
 export function parsePresetsBackup(
   rawJson: string,
-  existingList: SavedPresetRecord[] = []
+  existingList: SavedPresetRecord[] = [],
+  requireAll = false
 ): { list: SavedPresetRecord[]; importedCount: number } | null {
   if (!rawJson || typeof rawJson !== 'string' || rawJson.length > MAX_BACKUP_JSON_LENGTH) {
     return null;
@@ -489,6 +499,9 @@ export function parsePresetsBackup(
     importedCount += 1;
   }
 
+  if (requireAll && (importedCount !== rawArray.length ||
+    mergedById.size !== rawArray.length || mergedById.size > MAX_SAVED_PRESETS)) return null;
+
   return {
     list: sortByUpdatedDesc(Array.from(mergedById.values())).slice(0, MAX_SAVED_PRESETS),
     importedCount,
@@ -504,18 +517,25 @@ function getLocalStorageSafe(): Storage | null {
   }
 }
 
-export function loadSavedPresetsFromStorage(): SavedPresetRecord[] {
+function readLocalPresets(requireAll: boolean): SavedPresetRecord[] | null {
   const storage = getLocalStorageSafe();
-  if (!storage) return [];
-
+  if (!storage) return null;
   try {
     const raw = storage.getItem(SAVED_PRESETS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = parsePresetsBackup(raw, []);
-    return parsed ? parsed.list : [];
+    if (raw === null) return [];
+    return parsePresetsBackup(raw, [], requireAll)?.list ?? null;
   } catch {
-    return [];
+    return null;
   }
+}
+
+// Show recoverable records, but never overwrite a collection we couldn't fully read.
+export function loadSavedPresetsFromStorage(): SavedPresetRecord[] {
+  return readLocalPresets(false) ?? [];
+}
+
+export function readSavedPresetsForUpdate(): SavedPresetRecord[] | null {
+  return readLocalPresets(true);
 }
 
 export function savePresetsToStorage(list: SavedPresetRecord[]): boolean {
@@ -523,40 +543,49 @@ export function savePresetsToStorage(list: SavedPresetRecord[]): boolean {
   if (!storage) return false;
 
   try {
-    storage.setItem(SAVED_PRESETS_STORAGE_KEY, JSON.stringify(list));
+    const raw = JSON.stringify(list);
+    if (raw.length > MAX_BACKUP_JSON_LENGTH || list.length > MAX_SAVED_PRESETS) return false;
+    storage.setItem(SAVED_PRESETS_STORAGE_KEY, raw);
     return true;
   } catch {
     return false;
   }
 }
 
-function readDraftMap(storage: Storage): StoredDraftMap {
+function readDraftMap(storage: Storage): StoredDraftMap | null {
   try {
     const raw = storage.getItem(ACTIVE_DRAFT_STORAGE_KEY);
-    if (!raw) return {};
+    if (raw === null) return {};
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return {};
+      return null;
     }
     return parsed as StoredDraftMap;
   } catch {
-    return {};
+    return null;
   }
 }
 
 export function loadDraftBuildFromStorage(
   mode: SavedPresetMode
-): { id: string; name: string; data: AdvancedPresetData } | null {
+): { id: string; name: string; data: AdvancedPresetData & { rotation?: BuildRotation } } | null {
   const storage = getLocalStorageSafe();
   if (!storage) return null;
 
   const map = readDraftMap(storage);
-  const entry = map[mode];
+  const entry = map?.[mode];
   if (!entry || typeof entry.advCode !== 'string') return null;
 
   const unpacked = unpackAdvancedPresetCode(entry.advCode);
   if (!unpacked) return null;
 
+  let rotation = mode === 'advanced' ? sanitizeBuildRotation(entry.rotation) : undefined;
+  // Previous drafts stored only the SST code. Recover the local rotation only
+  // for the same roster; a new draft's explicit null means it was cleared.
+  if (mode === 'advanced' && entry.rotation === undefined && !DEFAULT_BUILD_IDS.has(entry.id)) {
+    const record = loadSavedPresetsFromStorage().find((item) => item.id === entry.id);
+    rotation = matchingRosterRotation(record, unpacked.slots);
+  }
   const fallbackId = mode === 'advanced' ? 'advanced-default' : 'default';
   return {
     id: typeof entry.id === 'string' && entry.id.trim() ? entry.id : fallbackId,
@@ -564,21 +593,17 @@ export function loadDraftBuildFromStorage(
       typeof entry.name === 'string' ? entry.name : '',
       mode
     ),
-    data: unpacked,
+    data: rotation ? { ...unpacked, rotation } : unpacked,
   };
 }
 
 export function saveDraftBuildToStorage(
   mode: SavedPresetMode,
-  build: BuildContentInput & { id: string; name: string }
-): void {
+  build: BuildContentInput & { id: string; name: string; rotation?: BuildRotation }
+): boolean {
   const storage = getLocalStorageSafe();
-  if (!storage) return;
-
-  if (!hasAnyBuildContent(build)) {
-    clearDraftBuildFromStorage(mode);
-    return;
-  }
+  if (!storage) return false;
+  if (!hasAnyBuildContent(build)) return clearDraftBuildFromStorage(mode);
 
   const advData: AdvancedPresetData = {
     slots: cloneSlots(build.slots),
@@ -588,10 +613,13 @@ export function saveDraftBuildToStorage(
   };
 
   const advCode = packAdvancedPresetCode(advData);
-  if (!advCode) return;
+  if (!advCode) return false;
 
   const map = readDraftMap(storage);
+  if (!map) return false;
+  const rotation = mode === 'advanced' ? sanitizeBuildRotation(build.rotation) : undefined;
   map[mode] = {
+    ...(mode === 'advanced' ? { rotation: rotation ?? null } : {}),
     id: build.id,
     name: normalizePresetName(build.name, mode),
     advCode,
@@ -600,17 +628,19 @@ export function saveDraftBuildToStorage(
 
   try {
     storage.setItem(ACTIVE_DRAFT_STORAGE_KEY, JSON.stringify(map));
+    return true;
   } catch {
-    // Ignore storage errors
+    return false;
   }
 }
 
-export function clearDraftBuildFromStorage(mode: SavedPresetMode): void {
+export function clearDraftBuildFromStorage(mode: SavedPresetMode): boolean {
   const storage = getLocalStorageSafe();
-  if (!storage) return;
+  if (!storage) return false;
 
   const map = readDraftMap(storage);
-  if (!(mode in map)) return;
+  if (!map) return false;
+  if (!(mode in map)) return true;
 
   delete map[mode];
 
@@ -620,7 +650,8 @@ export function clearDraftBuildFromStorage(mode: SavedPresetMode): void {
     } else {
       storage.setItem(ACTIVE_DRAFT_STORAGE_KEY, JSON.stringify(map));
     }
+    return true;
   } catch {
-    // Ignore storage errors
+    return false;
   }
 }

@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { ToolsGrid } from '@/components/home/tools-grid';
 import { TrekkerSpotlight } from '@/components/home/trekker-spotlight';
 import { ResetTimer } from '@/components/home/reset-timer';
+import { SquadAction } from '@/components/home/squad-action';
 import { BastelinaLive2D } from '@/components/home/bastelina-live2d';
 import { JsonLd } from '@/components/seo/json-ld';
+import '@/components/home/home-layout.css';
 import {
   buildPageMetadata,
   SITE_ALTERNATE_NAMES,
@@ -58,37 +60,34 @@ export default function HomePage() {
   };
 
   return (
-    <>
+    <div className="sstt-home">
       <JsonLd data={jsonLd} />
-      <article className="flex flex-col gap-8 max-w-5xl mx-auto px-4 py-6">
-        {/* Header Welcome Section */}
-        <section className="flex flex-col gap-2.5 pb-5 border-b border-border-subtle">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+      <div className="sstt-home-content">
+        <article className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-7">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Stella Sora Tools
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-            A minimal web companion for Stella Sora. Squad builder with potentials, heartlink affinity optimizer, and event timelines.
-          </p>
-        </section>
 
-        {/* Tools & Resources Grid */}
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+          <section
+            aria-label="Daily briefing"
+            className="grid overflow-hidden rounded-2xl border border-border bg-surface-card sm:grid-cols-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
+          >
+            <TrekkerSpotlight />
+            <ResetTimer />
+            <SquadAction />
+          </section>
+
+          <section className="flex flex-col gap-1 sm:gap-2 lg:gap-4">
+            <h2 id="tools-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
               Tools & Calculators
             </h2>
-          </div>
-          <ToolsGrid />
-        </section>
-
-        {/* Daily Status & Trekker of the Day */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <TrekkerSpotlight />
-          <ResetTimer />
-        </section>
-      </article>
-
+            <nav className="sstt-home-tools" aria-labelledby="tools-heading">
+              <ToolsGrid />
+            </nav>
+          </section>
+        </article>
+      </div>
       <BastelinaLive2D />
-    </>
+    </div>
   );
 }

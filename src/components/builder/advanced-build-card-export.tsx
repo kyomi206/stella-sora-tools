@@ -1,6 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useCopyFeedback } from './use-copy-feedback';
+import { MAX_ENCODED_LENGTH } from '@/lib/share-link';
+import { hasAnyBuildContent } from '@/lib/saved-presets';
 import html2canvas from 'html2canvas-pro';
 import {
   AdvancedTeamBuild,
@@ -42,7 +45,8 @@ export function AdvancedBuildCardExport({
 }: AdvancedBuildCardExportProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
+  const { copy, copied: isCopied, fallback } = useCopyFeedback('share link', build);
+  const [linkError, setLinkError] = useState(false);
   const [hoveredPot, setHoveredPot] = useState<{
     pot: SSPotentialFull;
     level: number;
@@ -96,6 +100,13 @@ export function AdvancedBuildCardExport({
     );
   });
 
+  const showHarmony = (skill: (typeof harmonySkills)[number], target: HTMLButtonElement) => {
+    setHoveredHarmony({
+      skill: skill.skill, level: skill.level, discElement: skill.discElement,
+      targetRect: target.getBoundingClientRect(),
+    });
+  };
+
   const handleDownloadImage = async () => {
     if (!cardRef.current) return;
     setIsExporting(true);
@@ -124,11 +135,12 @@ export function AdvancedBuildCardExport({
 
   const handleCopyShareLink = () => {
     const encoded = compressAdvancedBuild(build);
-    if (!encoded) return;
-    const url = `${window.location.origin}/builder/advanced?b=${encoded}`;
-    navigator.clipboard.writeText(url);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2500);
+    if (!encoded || encoded.length > MAX_ENCODED_LENGTH) {
+      setLinkError(true);
+      return;
+    }
+    setLinkError(false);
+    void copy(`${window.location.origin}/builder/advanced?b=${encodeURIComponent(encoded)}`);
   };
 
   const squadRows = [
@@ -310,6 +322,9 @@ export function AdvancedBuildCardExport({
                           const levelVal = Number(sel.level) || (pot.isCore ? 1 : 6);
                           const isFirst = idx === 0;
                           const isLast = idx === groupPotentials.length - 1;
+                          const showPotential = (e: React.SyntheticEvent<HTMLButtonElement>) => {
+                            setHoveredPot({ pot, level: levelVal, priority: prio.label, targetRect: e.currentTarget.getBoundingClientRect() });
+                          };
 
                           return (
                             <div
@@ -337,22 +352,15 @@ export function AdvancedBuildCardExport({
                                   isLast ? 'rounded-r-md' : 'border-r-[2px]'
                                 )}
                               >
-                                <div
-                                  onMouseEnter={(e) => {
-                                    const rect = e.currentTarget.getBoundingClientRect();
-                                    setHoveredPot({
-                                      pot,
-                                      level: levelVal,
-                                      priority: prio.label,
-                                      targetRect: rect,
-                                    });
-                                  }}
-                                  onMouseMove={(e) => {
-                                    const rect = e.currentTarget.getBoundingClientRect();
-                                    setHoveredPot((prev) => (prev ? { ...prev, targetRect: rect } : null));
-                                  }}
+                                <button
+                                  type="button"
+                                  onMouseEnter={showPotential}
+                                  onFocus={showPotential}
+                                  onClick={showPotential}
+                                  onBlur={() => setHoveredPot(null)}
                                   onMouseLeave={() => setHoveredPot(null)}
-                                  className="relative w-[88px] sm:w-[98px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white"
+                                  onKeyDown={(e) => { if (e.key === 'Escape') setHoveredPot(null); }}
+                                  className="relative block w-[88px] sm:w-[98px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white"
                                 >
                                     {/* Official Potential Graphic */}
                                     <img
@@ -382,7 +390,7 @@ export function AdvancedBuildCardExport({
                                         </span>
                                       </div>
                                     )}
-                                </div>
+                                </button>
                               </div>
                             </div>
                           );
@@ -553,22 +561,10 @@ export function AdvancedBuildCardExport({
                     <button
                       key={skill.key}
                       type="button"
-                      onMouseEnter={(e) =>
-                        setHoveredHarmony({
-                          skill: skill.skill,
-                          level: skill.level,
-                          discElement: skill.discElement,
-                          targetRect: e.currentTarget.getBoundingClientRect(),
-                        })
-                      }
-                      onFocus={(e) =>
-                        setHoveredHarmony({
-                          skill: skill.skill,
-                          level: skill.level,
-                          discElement: skill.discElement,
-                          targetRect: e.currentTarget.getBoundingClientRect(),
-                        })
-                      }
+                      onMouseEnter={(e) => showHarmony(skill, e.currentTarget)}
+                      onFocus={(e) => showHarmony(skill, e.currentTarget)}
+                      onClick={(e) => showHarmony(skill, e.currentTarget)}
+                      onKeyDown={(e) => { if (e.key === 'Escape') setHoveredHarmony(null); }}
                       onMouseLeave={() => setHoveredHarmony(null)}
                       onBlur={() => setHoveredHarmony(null)}
                       aria-label={`Show ${skill.name} harmony skill`}
@@ -692,11 +688,13 @@ export function AdvancedBuildCardExport({
           </h4>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
           <button
             type="button"
             onClick={handleCopyShareLink}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-border bg-surface-elevated hover:bg-border text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback"
+            disabled={!hasAnyBuildContent(build)}
+            aria-live="polite"
+            className="disabled:opacity-50 disabled:cursor-not-allowed flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-border bg-surface-elevated hover:bg-border text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback"
           >
             {isCopied ? (
               <>
@@ -722,6 +720,8 @@ export function AdvancedBuildCardExport({
           </button>
         </div>
       </div>
+      {fallback}
+      {linkError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">This build is too long for a share link. Save and export a JSON backup instead.</p>}
     </div>
   );
 }

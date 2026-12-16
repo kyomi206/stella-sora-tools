@@ -30,18 +30,19 @@ import {
   MAX_PRESET_NAME_LENGTH,
   parsePresetsBackup,
   renameSavedPreset,
-  saveDraftBuildToStorage,
+  readSavedPresetsForUpdate,
+  MAX_SAVED_PRESETS,
   savePresetsToStorage,
   serializePresetsBackup,
   upsertSavedPreset,
-  type BuildContentInput,
   type SavedPresetMode,
   type SavedPresetRecord,
 } from '@/lib/saved-presets';
 import { useOverlayExit } from '@/lib/use-overlay-exit';
 import { cn } from '@/lib/utils';
 import { getTrekkerImageUrl } from '@/lib/wikitide';
-import type { SSCharacter, SSDisc, SlotType, TeamBuild } from '@/types';
+import type { AdvancedTeamBuild, SSCharacter, SSDisc, SlotType, TeamBuild } from '@/types';
+import { useCopyFeedback } from './use-copy-feedback';
 
 export interface SavedPresetsControlProps {
   mode: SavedPresetMode;
@@ -49,12 +50,13 @@ export interface SavedPresetsControlProps {
   buildName: string;
   slots: TeamBuild['slots'];
   advancedData?: Omit<AdvancedPresetData, 'slots'>;
+  rotation?: AdvancedTeamBuild['rotation'] | null;
   characters: Record<string, SSCharacter>;
   discs?: Record<string, SSDisc>;
   onLoadPreset: (payload: {
     id: string;
     name: string;
-    data: AdvancedPresetData;
+    data: AdvancedPresetData & Pick<AdvancedTeamBuild, 'rotation'>;
   }) => void;
   onPresetSaved?: (record: SavedPresetRecord) => void;
 }
@@ -71,7 +73,7 @@ const SLOT_LABELS: ReadonlyArray<{
   },
   {
     key: 'versatile',
-    label: 'Support',
+    label: 'Versatile',
     badgeClass: 'bg-indigo-500/15 text-indigo-700 border-indigo-500/30',
   },
   {
@@ -94,44 +96,13 @@ function formatSavedTimestamp(ts: number): string {
   }
 }
 
-export function useDebouncedDraftSave(
-  mode: SavedPresetMode,
-  build: BuildContentInput & { id: string; name: string },
-  isDraftReady: boolean
-) {
-  const latestBuildRef = useRef(build);
-  latestBuildRef.current = build;
-  const isDraftReadyRef = useRef(isDraftReady);
-  isDraftReadyRef.current = isDraftReady;
-
-  useEffect(() => {
-    if (!isDraftReady) return;
-    const timer = window.setTimeout(() => {
-      saveDraftBuildToStorage(mode, build);
-    }, 180);
-    return () => window.clearTimeout(timer);
-  }, [mode, build, isDraftReady]);
-
-  useEffect(() => {
-    const flushDraft = () => {
-      if (isDraftReadyRef.current) {
-        saveDraftBuildToStorage(mode, latestBuildRef.current);
-      }
-    };
-    window.addEventListener('pagehide', flushDraft);
-    return () => {
-      window.removeEventListener('pagehide', flushDraft);
-      flushDraft();
-    };
-  }, [mode]);
-}
-
 export function SavedPresetsControl({
   mode,
   buildId,
   buildName,
   slots,
   advancedData,
+  rotation,
   characters,
   discs: externalDiscs,
   onLoadPreset,
@@ -147,6 +118,7 @@ export function SavedPresetsControl({
   const [search, setSearch] = useState('');
   const [quickSaved, setQuickSaved] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const codeCopy = useCopyFeedback('saved preset code');
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -162,7 +134,6 @@ export function SavedPresetsControl({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const quickSavedTimerRef = useRef<number | null>(null);
-  const copiedTimerRef = useRef<number | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const lastToggledIdRef = useRef<string | null>(null);
 
@@ -174,7 +145,6 @@ export function SavedPresetsControl({
   useEffect(
     () => () => {
       if (quickSavedTimerRef.current) window.clearTimeout(quickSavedTimerRef.current);
-      if (copiedTimerRef.current) window.clearTimeout(copiedTimerRef.current);
       if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
     },
     []
@@ -188,6 +158,7 @@ export function SavedPresetsControl({
     setConfirmBatchDelete(false);
     lastToggledIdRef.current = null;
     setFeedback(null);
+    setCopiedId(null);
     openerRef.current?.focus();
   }, isOpen);
 
@@ -277,25 +248,43 @@ export function SavedPresetsControl({
       window.clearTimeout(feedbackTimerRef.current);
     }
     setFeedback({ kind, text });
+    if (kind === 'error') return;
     feedbackTimerRef.current = window.setTimeout(() => {
       feedbackTimerRef.current = null;
       setFeedback((prev) => (prev?.text === text ? null : prev));
     }, 3200);
   };
 
-  const persistList = (nextList: SavedPresetRecord[]): boolean => {
-    setPresets(nextList);
-    const saved = savePresetsToStorage(nextList);
-    if (!saved) {
-      showFeedback(
-        'error',
-        'Browser storage is full or unavailable. Export a JSON backup to free space.'
-      );
+  const persistList = (nextList: SavedPresetRecord[], removing = false): boolean => {
+    const current = readSavedPresetsForUpdate();
+    if (!current) {
+      showFeedback('error', 'Could not read Saved Squads. Check browser storage and try again.');
+      return false;
     }
-    return saved;
+    if (JSON.stringify(current) !== JSON.stringify(presets)) {
+      setPresets(current);
+      showFeedback('error', 'Saved Squads changed in another tab. Review them and try again.');
+      return false;
+    }
+    if (!removing && presets.some((prev) => !nextList.some((next) => next.id === prev.id))) {
+      showFeedback('error', `Saved Squads is full (${MAX_SAVED_PRESETS}). Free a slot first.`);
+      return false;
+    }
+    if (!savePresetsToStorage(nextList)) {
+      showFeedback('error', 'Not saved. Check storage and retry, or copy a share link.');
+      return false;
+    }
+    setPresets(nextList);
+    return true;
   };
 
   const handleSaveBuild = (forceNew = false) => {
+    setQuickSaved(false);
+    setFeedback(null);
+    if ((forceNew || !activeSavedRecord) && presets.length >= MAX_SAVED_PRESETS) {
+      showFeedback('error', `Saved Squads is full (${MAX_SAVED_PRESETS}). Free a slot first.`);
+      return;
+    }
     const result = upsertSavedPreset(presets, {
       id: buildId,
       name: buildName,
@@ -304,11 +293,14 @@ export function SavedPresetsControl({
       mainDiscs: advancedData?.mainDiscs,
       supportDiscs: advancedData?.supportDiscs,
       targetNotes: advancedData?.targetNotes,
+      combatRotation: rotation,
       forceNew,
     });
-    if (!result) return;
-
-    const saved = persistList(result.list);
+    if (!result) {
+      showFeedback('error', 'This squad could not be encoded. Check its selections and retry.');
+      return;
+    }
+    if (!persistList(result.list)) return;
     onPresetSaved?.(result.record);
 
     if (quickSavedTimerRef.current) {
@@ -320,7 +312,7 @@ export function SavedPresetsControl({
       setQuickSaved(false);
     }, 1800);
 
-    if (isOpen && saved) {
+    if (isOpen) {
       showFeedback(
         'success',
         forceNew
@@ -330,21 +322,10 @@ export function SavedPresetsControl({
     }
   };
 
-  const handleCopyInGameCode = async (record: SavedPresetRecord) => {
+  const handleCopyInGameCode = (record: SavedPresetRecord) => {
     if (!record.inGameCode) return;
-    try {
-      await navigator.clipboard.writeText(record.inGameCode);
-      if (copiedTimerRef.current) {
-        window.clearTimeout(copiedTimerRef.current);
-      }
-      setCopiedId(record.id);
-      copiedTimerRef.current = window.setTimeout(() => {
-        copiedTimerRef.current = null;
-        setCopiedId((prev) => (prev === record.id ? null : prev));
-      }, 1800);
-    } catch {
-      showFeedback('error', 'Clipboard write failed.');
-    }
+    setCopiedId(record.id);
+    void codeCopy.copy(record.inGameCode);
   };
 
   const handleStartRename = (record: SavedPresetRecord) => {
@@ -356,7 +337,7 @@ export function SavedPresetsControl({
   const handleCommitRename = (id: string) => {
     const nextList = renameSavedPreset(presets, id, renameDraft);
     if (nextList !== presets) {
-      persistList(nextList);
+      if (!persistList(nextList)) return;
       if (id === buildId) {
         const updated = nextList.find((item) => item.id === id);
         if (updated) onPresetSaved?.(updated);
@@ -366,6 +347,10 @@ export function SavedPresetsControl({
   };
 
   const handleDuplicate = (id: string) => {
+    if (presets.length >= MAX_SAVED_PRESETS) {
+      showFeedback('error', 'Saved Squads is full. Free a slot first.');
+      return;
+    }
     const { list: nextList, duplicated } = duplicateSavedPreset(presets, id);
     if (!duplicated) return;
     if (persistList(nextList)) {
@@ -375,7 +360,7 @@ export function SavedPresetsControl({
 
   const handleDelete = (id: string) => {
     const nextList = deleteSavedPreset(presets, id);
-    const saved = persistList(nextList);
+    if (!persistList(nextList, true)) return;
     setConfirmDeleteId(null);
     if (lastToggledIdRef.current === id) {
       lastToggledIdRef.current = null;
@@ -386,22 +371,18 @@ export function SavedPresetsControl({
       next.delete(id);
       return next;
     });
-    if (saved) {
-      showFeedback('success', 'Removed saved squad.');
-    }
+    showFeedback('success', 'Removed saved squad.');
   };
 
   const handleDeleteSelected = () => {
     if (selectedIds.size === 0) return;
     const removedCount = selectedIds.size;
     const nextList = presets.filter((item) => !selectedIds.has(item.id));
-    const saved = persistList(nextList);
+    if (!persistList(nextList, true)) return;
     setSelectedIds(new Set());
     setConfirmBatchDelete(false);
     lastToggledIdRef.current = null;
-    if (saved) {
-      showFeedback('success', `Removed ${removedCount} saved squad(s).`);
-    }
+    showFeedback('success', `Removed ${removedCount} saved squad(s).`);
   };
 
   const handleExportJson = () => {
@@ -549,10 +530,11 @@ export function SavedPresetsControl({
 
   return (
     <>
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
         <button
           type="button"
           data-testid="save-squad-btn"
+          aria-live="polite"
           onClick={() => handleSaveBuild(false)}
           disabled={!hasCurrentContent}
           title={
@@ -562,16 +544,16 @@ export function SavedPresetsControl({
                 : 'Save current squad to local bookmarks'
               : 'Assign at least one Trekker or Runic Disc before saving'
           }
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated hover:border-border-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-600 bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback disabled:border-border disabled:bg-surface-card disabled:text-slate-500 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
         >
           {quickSaved ? (
             <>
-              <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              <span className="text-emerald-600 dark:text-emerald-400">Saved!</span>
+              <Check className="size-3.5" aria-hidden="true" />
+              <span>Saved!</span>
             </>
           ) : (
             <>
-              <BookmarkPlus className="size-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <BookmarkPlus className="size-3.5" aria-hidden="true" />
               <span>{activeSavedRecord ? 'Update Squad' : 'Save Squad'}</span>
             </>
           )}
@@ -583,6 +565,7 @@ export function SavedPresetsControl({
           data-testid="open-saved-squads-btn"
           onClick={() => {
             setPresets(loadSavedPresetsFromStorage());
+            setFeedback(null);
             setIsOpen(true);
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated hover:border-border-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -594,6 +577,10 @@ export function SavedPresetsControl({
           </span>
         </button>
       </div>
+
+      {!isOpen && feedback?.kind === 'error' && (
+        <p role="alert" className="w-full text-xs text-rose-700 dark:text-rose-300">{feedback.text}</p>
+      )}
 
       {isOpen && (
         <div
@@ -613,7 +600,7 @@ export function SavedPresetsControl({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 p-4 sm:p-5 border-b border-border bg-surface-card shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-5 border-b border-border bg-surface-card shrink-0">
               <div className="flex items-center gap-2">
                 <h2
                   id="saved-presets-modal-title"
@@ -626,7 +613,7 @@ export function SavedPresetsControl({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 ml-auto">
                 {presets.length > 0 && (
                   <Link
                     href="/builds"
@@ -634,7 +621,7 @@ export function SavedPresetsControl({
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     <Layers className="size-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-                    <span>Browse Community Builds</span>
+                    <span>Community Builds</span>
                     <ArrowRight className="size-3" aria-hidden="true" />
                   </Link>
                 )}
@@ -1133,15 +1120,18 @@ export function SavedPresetsControl({
                           <button
                             type="button"
                             data-testid="load-saved-squad-btn"
+                            disabled={mode === 'basic' && !hasAnyBuildContent({ slots: unpacked.slots })}
+                            title={mode === 'basic' && !hasAnyBuildContent({ slots: unpacked.slots })
+                              ? 'Open this disc-only squad in Advanced.' : undefined}
                             onClick={() => {
                               onLoadPreset({
                                 id: record.id,
                                 name: record.name,
-                                data: unpacked,
+                                data: { ...unpacked, rotation: record.combatRotation },
                               });
                               requestClose();
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                           >
                             <span>Load Squad</span>
                           </button>
@@ -1156,7 +1146,7 @@ export function SavedPresetsControl({
 
                           {mode === 'basic' && (
                             <Link
-                              href={`/builder/advanced?adv=${encodeURIComponent(record.advCode)}`}
+                              href={`/builder/advanced?saved=${encodeURIComponent(record.id)}`}
                               onClick={requestClose}
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                             >
@@ -1172,7 +1162,7 @@ export function SavedPresetsControl({
                             onClick={() => handleCopyInGameCode(record)}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                           >
-                            {copiedId === record.id ? (
+                            {copiedId === record.id && codeCopy.copied ? (
                               <>
                                 <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                                 <span className="text-emerald-600 dark:text-emerald-400">Code Copied!</span>
@@ -1186,6 +1176,7 @@ export function SavedPresetsControl({
                           </button>
                         )}
                       </div>
+                      {copiedId === record.id && codeCopy.fallback}
                     </article>
                   );
                 })

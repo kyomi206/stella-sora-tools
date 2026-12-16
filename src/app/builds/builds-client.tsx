@@ -27,11 +27,13 @@ import { unpackAdvancedPresetCode } from '@/lib/preset-code';
 import {
   deleteSavedPreset,
   duplicateSavedPreset,
-  loadSavedPresetsFromStorage,
+  MAX_SAVED_PRESETS,
+  readSavedPresetsForUpdate,
   savePresetsToStorage,
   type SavedPresetRecord,
 } from '@/lib/saved-presets';
 import { cn } from '@/lib/utils';
+import { matchesTrekkerName } from '@/lib/trekker-search';
 import { getTrekkerImageUrl } from '@/lib/wikitide';
 import type { ElementType, SSCharacter, SSDisc } from '@/types';
 
@@ -86,12 +88,7 @@ function matchesSearchQuery(
 
   for (const cid of preset.characterIds) {
     const ch = characters[String(cid)];
-    if (
-      ch &&
-      [ch.name.EN, ch.name.JP, ch.name.CN, ch.name.KR, ch.name.TW]
-        .filter(Boolean)
-        .some((n) => n!.toLowerCase().includes(query))
-    ) {
+    if (ch && matchesTrekkerName(ch.name, query)) {
       return true;
     }
   }
@@ -132,6 +129,8 @@ export function BuildsClient({
   const [savedRecords, setSavedRecords] = useState<SavedPresetRecord[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [savedSearch, setSavedSearch] = useState('');
+  const [storageError, setStorageError] = useState('');
   const [elementFilter, setElementFilter] = useState<'all' | ElementType>('all');
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
   const [modeFilter, setModeFilter] = useState<ModeFilter>('all');
@@ -152,7 +151,10 @@ export function BuildsClient({
   const [trekkerSearch, setTrekkerSearch] = useState('');
 
   useEffect(() => {
-    setSavedRecords(loadSavedPresetsFromStorage());
+    const records = readSavedPresetsForUpdate();
+    setConfirmDeleteId(null);
+    setStorageError(records ? '' : 'Could not read saved builds. Check browser storage and reload.');
+    if (records) setSavedRecords(records);
   }, [activeHubTab]);
 
   useEffect(() => {
@@ -203,22 +205,34 @@ export function BuildsClient({
   };
 
   const handleDuplicateSaved = (id: string) => {
-    const res = duplicateSavedPreset(loadSavedPresetsFromStorage(), id);
-    if (res.duplicated && savePresetsToStorage(res.list)) {
-      setSavedRecords(res.list);
+    const list = readSavedPresetsForUpdate();
+    if (list && list.length >= MAX_SAVED_PRESETS) {
+      setStorageError('Saved builds are full. Free a slot before duplicating.');
+      return;
     }
+    const res = list && duplicateSavedPreset(list, id);
+    if (!res?.duplicated || !savePresetsToStorage(res.list)) {
+      setStorageError('Could not duplicate this build. Check browser storage and try again.');
+      return;
+    }
+    setStorageError('');
+    setSavedRecords(res.list);
   };
 
   const handleDeleteSaved = (id: string) => {
-    const next = deleteSavedPreset(loadSavedPresetsFromStorage(), id);
-    if (savePresetsToStorage(next)) {
-      setSavedRecords(next);
-      setConfirmDeleteId(null);
+    const list = readSavedPresetsForUpdate();
+    const next = list && deleteSavedPreset(list, id);
+    if (!next || !savePresetsToStorage(next)) {
+      setStorageError('Could not delete this build. Check browser storage and try again.');
+      return;
     }
+    setStorageError('');
+    setSavedRecords(next);
+    setConfirmDeleteId(null);
   };
 
   const filteredSavedRecords = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = savedSearch.trim().toLowerCase();
     if (!q) return savedRecords;
     return savedRecords.filter((record) => {
       if (record.name.toLowerCase().includes(q)) return true;
@@ -227,14 +241,10 @@ export function BuildsClient({
       return (['vanguard', 'versatile', 'support'] as const).some((slot) => {
         const cid = unpacked.slots[slot]?.characterId;
         const ch = cid ? characters[String(cid)] : undefined;
-        return ch
-          ? [ch.name.EN, ch.name.JP, ch.name.CN, ch.name.KR, ch.name.TW]
-              .filter(Boolean)
-              .some((n) => n!.toLowerCase().includes(q))
-          : false;
+        return ch && matchesTrekkerName(ch.name, q);
       });
     });
-  }, [savedRecords, search, characters]);
+  }, [savedRecords, savedSearch, characters]);
 
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const analyticsSet = useMemo(() => new Set(analyticsPresetIds), [analyticsPresetIds]);
@@ -295,11 +305,7 @@ export function BuildsClient({
   const filteredPickerTrekkers = useMemo(() => {
     const q = trekkerSearch.trim().toLowerCase();
     if (!q) return availableTrekkers;
-    return availableTrekkers.filter(({ char }) =>
-      [char.name.EN, char.name.JP, char.name.CN, char.name.KR, char.name.TW]
-        .filter(Boolean)
-        .some((n) => n!.toLowerCase().includes(q))
-    );
+    return availableTrekkers.filter(({ char }) => matchesTrekkerName(char.name, q));
   }, [availableTrekkers, trekkerSearch]);
 
   // Pre-element filtered list so element pills show live counts for current search + Trekker + Mode
@@ -388,11 +394,23 @@ export function BuildsClient({
           <div
             role="tablist"
             aria-label="Builds hub sections"
+            onKeyDown={(event) => {
+              const next = event.key === 'Home' ? 'public' : event.key === 'End' ? 'saved'
+                : event.key === 'ArrowLeft' || event.key === 'ArrowRight'
+                  ? activeHubTab === 'public' ? 'saved' : 'public'
+                  : null;
+              if (!next) return;
+              event.preventDefault();
+              setHubTab(next);
+              document.getElementById(`builds-tab-${next}`)?.focus();
+            }}
             className="inline-flex items-center p-1 rounded-xl border border-border bg-surface-subtle"
           >
             <button
               type="button"
               role="tab"
+              id="builds-tab-public"
+              tabIndex={activeHubTab === 'public' ? 0 : -1}
               aria-selected={activeHubTab === 'public'}
               onClick={() => setHubTab('public')}
               className={cn(
@@ -407,6 +425,8 @@ export function BuildsClient({
             <button
               type="button"
               role="tab"
+              id="builds-tab-saved"
+              tabIndex={activeHubTab === 'saved' ? 0 : -1}
               aria-selected={activeHubTab === 'saved'}
               onClick={() => setHubTab('saved')}
               className={cn(
@@ -425,12 +445,16 @@ export function BuildsClient({
           href="/builder/advanced"
           className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
-          New Build
+          Open Builder
         </Link>
       </div>
 
+      {activeHubTab === 'saved' && storageError && (
+        <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{storageError}</p>
+      )}
+
       {activeHubTab === 'saved' ? (
-        savedRecords.length === 0 ? (
+        savedRecords.length === 0 && storageError ? null : savedRecords.length === 0 ? (
           <div className="game-card celestial-card p-10 text-center space-y-3">
             <Bookmark className="size-8 mx-auto text-slate-400" aria-hidden="true" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -466,16 +490,16 @@ export function BuildsClient({
                 />
                 <input
                   type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  value={savedSearch}
+                  onChange={(e) => setSavedSearch(e.target.value)}
                   placeholder="Search saved builds or Trekker…"
                   aria-label="Search saved builds"
                   className="w-full rounded-lg border border-border bg-base pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-white/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 />
-                {search && (
+                {savedSearch && (
                   <button
                     type="button"
-                    onClick={() => setSearch('')}
+                    onClick={() => setSavedSearch('')}
                     aria-label="Clear saved builds search"
                     className="absolute right-1.5 top-1/2 -translate-y-1/2 size-6 flex items-center justify-center rounded text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                   >
@@ -488,11 +512,11 @@ export function BuildsClient({
             {filteredSavedRecords.length === 0 ? (
               <div className="game-card celestial-card p-8 text-center space-y-2">
                 <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  No saved builds match &ldquo;{search}&rdquo;
+                  No saved builds match &ldquo;{savedSearch}&rdquo;
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSearch('')}
+                  onClick={() => setSavedSearch('')}
                   className="px-3 py-1 rounded-lg border border-border bg-surface-card text-xs font-semibold text-slate-800 dark:text-white cursor-pointer"
                 >
                   Clear Search
@@ -515,7 +539,7 @@ export function BuildsClient({
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <Link
-                        href={`/builds/local?id=${encodeURIComponent(record.id)}&tab=math`}
+                        href={`/builds/local?id=${encodeURIComponent(record.id)}`}
                         className="text-sm font-bold text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 hover:underline line-clamp-1"
                       >
                         {record.name}
@@ -532,7 +556,7 @@ export function BuildsClient({
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       {slotIds.map((cid) => {
                         const ch = characters[String(cid)];
                         return (
@@ -833,10 +857,10 @@ export function BuildsClient({
           </span>
         </div>
 
-        {/* Row 2: Source Pills + Element Pills (horizontally scrollable on mobile so cards stay above the fold) */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-thin pb-0.5 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
+        {/* Keep each filter group discoverable on narrow screens. */}
+        <div className="flex flex-wrap items-center gap-2">
           <div
-            className="inline-flex items-center gap-1 shrink-0"
+            className="flex flex-wrap items-center gap-1"
             role="group"
             aria-label="Filter by build source"
           >
@@ -863,11 +887,11 @@ export function BuildsClient({
 
           <span
             aria-hidden="true"
-            className="h-4 w-px bg-border shrink-0"
+            className="hidden xl:block h-4 w-px bg-border shrink-0"
           />
 
           <div
-            className="inline-flex sm:flex sm:flex-wrap items-center gap-1.5 shrink-0"
+            className="flex flex-wrap items-center gap-1.5"
             role="group"
             aria-label="Filter by element"
           >
@@ -919,7 +943,7 @@ export function BuildsClient({
         <div className="game-card celestial-card p-10 text-center space-y-3">
           <Layers className="size-7 mx-auto text-slate-500 dark:text-white/55" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            No matching builds
+            {presets.length === 0 ? 'No public builds available' : 'No matching builds'}
           </h2>
           {hasActiveFilters && (
             <button

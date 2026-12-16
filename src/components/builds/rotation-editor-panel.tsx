@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useCopyFeedback } from '@/components/builder/use-copy-feedback';
 import {
   Check,
   ChevronDown,
@@ -29,8 +30,8 @@ export interface RotationEditorPanelProps {
   activeRotation: BuildRotation | null;
   rotationOrigin: 'auto' | 'preset' | 'local';
   canEdit: boolean;
-  onRotationChange?: (next: BuildRotation | null) => void;
-  onSaveAndCustomize?: () => void;
+  onRotationChange?: (next: BuildRotation | null) => boolean;
+  onSaveAndCustomize?: () => boolean;
 }
 
 const SLOT_LABELS: Record<SlotKey, string> = {
@@ -60,7 +61,8 @@ export function RotationEditorPanel({
   const isCustomActive = hasActiveRotationEntries(activeRotation);
   const [expanded, setExpanded] = useState<boolean>(canEdit && isCustomActive);
   const [selectedAddBySlot, setSelectedAddBySlot] = useState<Partial<Record<SlotKey, string>>>({});
-  const [copiedJson, setCopiedJson] = useState(false);
+  const { copy, copied: copiedJson, fallback } = useCopyFeedback('rotation JSON');
+  const [saveError, setSaveError] = useState('');
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -80,13 +82,11 @@ export function RotationEditorPanel({
   };
 
   const commitRotation = (next: BuildRotation | null) => {
-    if (!onRotationChange) return;
-    if (!next) {
-      onRotationChange(null);
-      return;
-    }
-    const clean = sanitizeBuildRotation(next);
-    onRotationChange(clean ?? null);
+    if (!onRotationChange) return false;
+    const clean = next ? sanitizeBuildRotation(next) : null;
+    const saved = onRotationChange(clean ?? null);
+    setSaveError(saved ? '' : 'Could not save rotation. Check browser storage and try again.');
+    return saved;
   };
 
   const handleToggleMode = (mode: 'auto' | 'custom') => {
@@ -145,11 +145,7 @@ export function RotationEditorPanel({
     if (!canEdit) return;
     const options = discRankingContext.parsedSkillsBySlot?.[slot] ?? [];
     if (options.length === 0) return;
-    const currentList = activeRotation?.slots[slot] ?? [];
-    const chosenId =
-      selectedAddBySlot[slot] ||
-      options.find((o) => !currentList.some((e) => e.id === o.id))?.id ||
-      options[0].id;
+    const chosenId = selectedAddBySlot[slot] ?? options[0].id;
     const opt = options.find((o) => o.id === chosenId) ?? options[0];
     const newEntry: BuildRotationEntry = {
       id: `${opt.id}-${Date.now().toString(36).slice(-4)}`,
@@ -195,16 +191,7 @@ export function RotationEditorPanel({
     setExpanded(true);
   };
 
-  const handleCopyJson = async () => {
-    const payload = activeRotation ?? buildStarterRotation();
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-      setCopiedJson(true);
-      window.setTimeout(() => setCopiedJson(false), 1600);
-    } catch {
-      // Ignore clipboard failures in restricted environments
-    }
-  };
+  const handleCopyJson = () => copy(JSON.stringify(activeRotation ?? buildStarterRotation()));
 
   const handleApplyImportJson = () => {
     if (!canEdit) return;
@@ -219,11 +206,11 @@ export function RotationEditorPanel({
     const sanitized = sanitizeBuildRotation(parsed);
     if (!sanitized) {
       setImportError(
-        'JSON must be a valid BuildRotation (version: 1) with at least one non-zero entry.'
+        'Use a version 1 rotation with at least one valid skill. Zero casts are allowed.'
       );
       return;
     }
-    commitRotation(sanitized);
+    if (!commitRotation(sanitized)) return;
     setImportOpen(false);
     setImportText('');
     setExpanded(true);
@@ -325,7 +312,9 @@ export function RotationEditorPanel({
             onSaveAndCustomize && (
               <button
                 type="button"
-                onClick={onSaveAndCustomize}
+                onClick={() => {
+                  setSaveError(onSaveAndCustomize() ? '' : 'Could not save a copy. Check available slots and browser storage.');
+                }}
                 className="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Save &amp; Customize Rotation
@@ -334,6 +323,9 @@ export function RotationEditorPanel({
           )}
         </div>
       </div>
+
+      {saveError && <p role="alert" className="px-3 pb-2 text-xs text-rose-700 dark:text-rose-300">{saveError}</p>}
+      {fallback}
 
       {expanded && (
         <div className="border-t border-border bg-surface-card/70 px-3.5 py-3 space-y-3">
@@ -349,8 +341,7 @@ export function RotationEditorPanel({
               {!isCustomActive ? (
                 <div className="flex flex-wrap items-center gap-2 text-slate-600 dark:text-white/75">
                   <span>
-                    Using signal-fused auto-profile from kit MVs, cooldowns, class priors, and
-                    disc buffs.
+                    Estimated from skill damage, cooldowns, roles, and disc buffs.
                   </span>
                   <button
                     type="button"
@@ -360,6 +351,8 @@ export function RotationEditorPanel({
                     Enable Custom Rotation
                   </button>
                 </div>
+              ) : totalCasts === 0 ? (
+                <span>No casts in this rotation.</span>
               ) : (
                 derivedPreview && (
                   <span className="text-slate-700 dark:text-white/85">

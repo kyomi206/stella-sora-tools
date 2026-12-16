@@ -1,0 +1,37 @@
+.roadmap-popup {
+  --popup-border: #d5dde8;
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 16px));
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--popup-border);
+  border-radius: 0.5rem;
+  background: #f5f7fa;
+  color: #172235;
+  box-shadow: 0 2px 6px #0003;
+  font-size: 0.75rem;
+  line-height: 1.15;
+}
+.roadmap-popup strong { font-size: 0.75rem; }
+.roadmap-popup-kind {
+  color: #475569;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.roadmap-popup-shop { margin-top: 0.15rem; }
+.roadmap-popup-arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  bottom: -5px;
+  rotate: 45deg;
+  translate: -50% 0;
+  background: inherit;
+  border-right: 1px solid var(--popup-border);
+  border-bottom: 1px solid var(--popup-border);
+}
+.roadmap-popup[data-below] .roadmap-popup-arrow { bottom: auto; top: -5px; rotate: 225deg; }

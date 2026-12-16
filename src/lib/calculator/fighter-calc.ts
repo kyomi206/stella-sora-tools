@@ -110,6 +110,7 @@ export interface FighterCalc {
   stats: CharacterStats;
   effectiveDef: number;
   defAmend: number;
+  unsupportedDef?: boolean;
   effectiveRes: number;
   erAmend: number;
   abilities: Array<{ entry: RotationAbility; damage: AbilityDamageResult }>;
@@ -190,7 +191,7 @@ function rosterTriggersElementMark(
     }
     if (
       f.element === element &&
-      f.state.rotation.some((ab) => ab.damageType === 'Mark')
+      f.state.rotation.some((ab) => ab.damageType === 'Mark' && ab.casts > 0 && ab.motionValuePct > 0)
     ) {
       hasTrigger = true;
     }
@@ -268,7 +269,7 @@ function applyTalents(
 }
 
 function isHpScaler(combat: CharacterCombatEntry | null, rotation: RotationAbility[]): boolean {
-  if (rotation.some((r) => r.scalingStat === 'HP')) return true;
+  if (rotation.some((r) => r.scalingStat === 'HP' && r.casts > 0 && r.motionValuePct > 0)) return true;
   if (combat?.id === 162) return true;
   const skillDesc = combat?.skill?.desc ?? '';
   const normalDesc = combat?.normalAtk?.desc ?? '';
@@ -371,6 +372,7 @@ export function calculateTeam(input: TeamCalcInput): TeamCalcResult {
       stats,
       effectiveDef: defInfo.effectiveDef,
       defAmend: defInfo.defAmend,
+      ...(defInfo.unsupported ? { unsupportedDef: true } : {}),
       effectiveRes: resInfo.effectiveRes,
       erAmend: resInfo.erAmend,
       abilities,

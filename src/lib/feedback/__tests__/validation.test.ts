@@ -7,6 +7,7 @@ import {
 } from '../../community-builds/security.ts';
 import {
   generateFeedbackId,
+  getFeedbackHref,
   resolveFeedbackFromPath,
   validateFeedbackInput,
 } from '../validation.ts';
@@ -16,6 +17,15 @@ import {
 } from '../discord.ts';
 
 describe('feedback validation & helpers', () => {
+  it('links to the current public page without sharing preset codes or local IDs', () => {
+    assert.equal(getFeedbackHref('/damage?b=private'), '/feedback?from=%2Fdamage');
+    assert.equal(getFeedbackHref('/trekkers/Kaede'), '/feedback?from=%2Ftrekkers%2FKaede');
+    assert.equal(getFeedbackHref('/builds/local?id=private&tab=math'), '/feedback?from=%2Fbuilds%2Flocal');
+    for (const path of ['/', '/admin/builds', '/feedback', '/feedback?from=/builder']) {
+      assert.equal(getFeedbackHref(path), '/feedback');
+    }
+  });
+
   it('accepts valid feedback, preserves message newlines, and normalizes optional fields', () => {
     const res = validateFeedbackInput({
       category: 'math',

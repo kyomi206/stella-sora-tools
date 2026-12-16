@@ -27,6 +27,14 @@ const DEFAULT_SUPPORT_DISCS: [SelectedSupportDisc, SelectedSupportDisc, Selected
 
 const VALID_NOTE_NAMES = new Set(MUSICAL_NOTES.map((n) => n.name));
 
+function readBuildMetadata(raw: Record<string, unknown>) {
+  return {
+    id: typeof raw.id === 'string' && raw.id.trim() ? raw.id : 'default',
+    name: typeof raw.name === 'string' && raw.name.trim() ? raw.name : 'New Squad Build',
+    createdAt: typeof raw.createdAt === 'number' && Number.isFinite(raw.createdAt) ? raw.createdAt : 0,
+  };
+}
+
 function sanitizeSlots(
   rawSlots: Record<string, any>,
   characters: Record<string, unknown>
@@ -120,9 +128,7 @@ export function decompressBuild(
     if (!slots) return null;
 
     return {
-      id: raw.id,
-      name: raw.name,
-      createdAt: raw.createdAt,
+      ...readBuildMetadata(raw),
       slots,
     };
   } catch {
@@ -234,9 +240,7 @@ export function decompressAdvancedBuild(
     const rotation = sanitizeBuildRotation(raw.rotation);
 
     return {
-      id: raw.id || 'default',
-      name: raw.name || 'New Squad Build',
-      createdAt: raw.createdAt || Date.now(),
+      ...readBuildMetadata(raw),
       slots,
       mainDiscs,
       supportDiscs,

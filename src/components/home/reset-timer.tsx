@@ -6,9 +6,16 @@ import { useEffect, useState } from 'react';
 const RESET_HOUR_UTC = 20;
 const RESET_MINUTE_UTC = 0;
 
+interface Countdown {
+  days?: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
 interface TimerState {
-  daily: { hours: number; minutes: number; seconds: number };
-  weekly: { days: number; hours: number; minutes: number; seconds: number };
+  daily: Countdown;
+  weekly: Countdown;
   localResetText: string;
 }
 
@@ -68,66 +75,36 @@ export function ResetTimer() {
     return () => clearInterval(interval);
   }, []);
 
-  const format2 = (n: number) => String(n).padStart(2, '0');
+  return (
+    <section
+      aria-label="Server reset countdowns"
+      className="flex min-w-0 flex-col justify-center border-t border-border px-3 py-1.5 sm:gap-1 sm:border-l sm:border-t-0 sm:px-4 sm:py-2.5"
+    >
+      <dl className="grid grid-cols-2 gap-4">
+        <TimerReading label="Daily reset" countdown={timerState?.daily} />
+        <TimerReading label="Weekly reset" countdown={timerState?.weekly} />
+      </dl>
+      <p className="text-xs leading-5 text-slate-600">
+        {timerState ? `Resets at ${timerState.localResetText} local` : 'Resets at 20:00 UTC'}
+      </p>
+    </section>
+  );
+}
+
+function TimerReading({ label, countdown }: { label: string; countdown?: Countdown }) {
+  const { days = 0, hours, minutes, seconds } = countdown ?? {};
+  const clock = [hours, minutes, seconds].map((part) => part === undefined ? '--' : String(part).padStart(2, '0')).join(':');
 
   return (
-    <div className="flex flex-col gap-3 h-full">
-      {/* Outer Section Title */}
-      <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-        Server Time
-      </h2>
-
-      {/* Main Card */}
-      <div className="flex-1 p-6 game-card celestial-card border border-border bg-surface-card flex flex-col justify-center gap-5">
-        {/* Daily Reset Countdown */}
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 font-medium">
-            <span>Next reset in:</span>
-            {timerState?.localResetText && (
-              <span className="text-xs text-slate-500 font-normal">
-                ({timerState.localResetText} local)
-              </span>
-            )}
-          </div>
-          <div
-            suppressHydrationWarning
-            className="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5 tabular-nums"
-          >
-            {timerState ? (
-              `${format2(timerState.daily.hours)}:${format2(timerState.daily.minutes)}:${format2(timerState.daily.seconds)}`
-            ) : (
-              <span className="text-slate-400 dark:text-slate-500">--:--:--</span>
-            )}
-          </div>
-        </div>
-
-        {/* Separator / Rhythm */}
-        <div className="w-16 h-px bg-border-subtle mx-auto" />
-
-        {/* Weekly Reset Countdown */}
-        <div className="flex flex-col items-center justify-center text-center">
-          <span className="text-xs sm:text-sm text-slate-600 font-medium">
-            Next weekly reset in:
-          </span>
-          <div
-            suppressHydrationWarning
-            className="text-2xl sm:text-3xl font-bold text-slate-800 mt-0.5 tabular-nums"
-          >
-            {timerState ? (
-              <>
-                {timerState.weekly.days > 0 && (
-                  <span className="text-slate-600 mr-2 text-xl sm:text-2xl font-normal">
-                    {timerState.weekly.days}d
-                  </span>
-                )}
-                {format2(timerState.weekly.hours)}:{format2(timerState.weekly.minutes)}:{format2(timerState.weekly.seconds)}
-              </>
-            ) : (
-              <span className="text-slate-400 dark:text-slate-500">--:--:--</span>
-            )}
-          </div>
-        </div>
-      </div>
+    <div>
+      <dt className="text-xs font-medium leading-5 text-slate-600">{label}</dt>
+      <dd className="text-base font-semibold leading-6 whitespace-nowrap tabular-nums xl:text-lg">
+        {countdown ? (
+          <time dateTime={`P${days}DT${hours}H${minutes}M${seconds}S`}>
+            {days > 0 ? `${days}d ` : ''}{clock}
+          </time>
+        ) : <span aria-label="Loading countdown">{clock}</span>}
+      </dd>
     </div>
   );
 }

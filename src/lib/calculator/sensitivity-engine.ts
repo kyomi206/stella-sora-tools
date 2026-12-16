@@ -104,8 +104,14 @@ export function computePenCurve(
   maxPen = Math.max(400, Math.ceil(Math.max(0, enemyRes) / 50) * 50 + 100),
   step = 10
 ): PenPoint[] {
+  // A sweep is a chart, not an exhaustive search. Keep normal ten-point
+  // intervals and sample the full range when a custom step is too small.
+  const limit = Number.isFinite(maxPen) ? Math.max(0, maxPen) : 400;
+  const interval = Math.max(limit / 500, Number.isFinite(step) && step > 0 ? step : 10);
+  const count = Math.min(500, Math.floor(limit / interval));
   const points: Array<Omit<PenPoint, 'gainPct'>> = [];
-  for (let pen = 0; pen <= maxPen; pen += step) {
+  for (let i = 0; i <= count; i++) {
+    const pen = i * interval;
     const { effectiveRes, erAmend } = calculateResAmend(enemyRes, pen, vulPct, resIgnorePct);
     points.push({ pen, effectiveRes, erAmend });
   }

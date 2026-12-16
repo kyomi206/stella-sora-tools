@@ -16,6 +16,7 @@ interface TrekkerCardProps {
   onDragLeave?: () => void;
   onDrop?: (sourceSlot: SlotType, targetSlot: SlotType) => void;
   onDragEnd?: () => void;
+  primary?: boolean;
   isDragging?: boolean;
   isDragOver?: boolean;
 }
@@ -30,6 +31,7 @@ export function TrekkerCard({
   onDragLeave,
   onDrop,
   onDragEnd,
+  primary = false,
   isDragging = false,
   isDragOver = false,
 }: TrekkerCardProps) {
@@ -39,7 +41,7 @@ export function TrekkerCard({
       badgeBg: 'bg-rose-500/15 text-rose-600 border border-rose-500/30',
     },
     versatile: {
-      label: 'Support',
+      label: 'Versatile',
       badgeBg: 'bg-indigo-500/15 text-indigo-700 border border-indigo-500/30',
     },
     support: {
@@ -77,6 +79,8 @@ export function TrekkerCard({
             onSelectClick();
           }
         }}
+        aria-haspopup="dialog"
+        data-trekker-seat={slot}
         aria-label={`Assign ${role.label} slot`}
         onDragOver={(e) => {
           e.preventDefault();
@@ -90,28 +94,30 @@ export function TrekkerCard({
           onDrop?.(source, slot);
         }}
         className={cn(
-          'relative w-32 sm:w-36 aspect-[3.4/4.4] rounded-xl overflow-hidden border border-dashed transition-[border-color,background-color] flex flex-col items-center justify-between p-3.5 group cursor-pointer select-none shrink-0 bg-surface-card focus-visible:ring-2 focus-visible:ring-slate-400',
+          'relative w-full max-w-36 min-w-0 aspect-[3.4/4.4] rounded-xl overflow-hidden border transition-[border-color,background-color] flex flex-col items-center justify-between p-1 sm:p-3.5 group cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-amber-400',
           isDragOver
             ? 'border-slate-400 bg-surface-elevated'
-            : 'border-border hover:border-slate-400 hover:bg-surface-hover'
+            : primary
+              ? 'bg-amber-500 hover:bg-amber-400 border-amber-600 text-slate-950'
+              : 'border-dashed border-border bg-surface-card text-slate-800 dark:text-white hover:border-slate-400 hover:bg-surface-hover'
         )}
       >
         <div className="w-full text-center">
-          <span className="text-[11px] font-semibold text-slate-600 dark:text-white/75">
+          <span className="text-[11px] font-semibold text-current">
             Slot #{slot === 'vanguard' ? '1' : slot === 'versatile' ? '2' : '3'}
           </span>
         </div>
         <div className="flex flex-col items-center justify-center my-auto">
           <UserPlus
-            className="size-5 text-slate-500 group-hover:text-slate-700 dark:text-white/70 dark:group-hover:text-white transition-colors mb-1"
+            className="size-5 mb-1 text-current"
             aria-hidden="true"
           />
-          <span className="text-xs font-semibold text-slate-800 dark:text-white group-hover:text-slate-900 dark:group-hover:text-white text-center transition-colors">
+          <span className="text-xs font-bold text-current text-center">
             Assign {role.label}
           </span>
         </div>
-        <span className="text-[11px] text-slate-600 dark:text-white/75 text-center">
-          {isDragOver ? 'Drop Trekker here' : 'Click to choose'}
+        <span className="hidden sm:block text-[11px] text-center text-current">
+          {isDragOver ? 'Drop Trekker here' : 'Select Trekker'}
         </span>
       </div>
     );
@@ -122,7 +128,7 @@ export function TrekkerCard({
   const classInfo = classConfig[charClass] || classConfig.Versatile;
 
   return (
-    <div className="relative group shrink-0">
+    <div className="relative group w-full max-w-36 min-w-0">
       <div
         role="button"
         tabIndex={0}
@@ -133,6 +139,8 @@ export function TrekkerCard({
             onSelectClick();
           }
         }}
+        aria-haspopup="dialog"
+        data-trekker-seat={slot}
         aria-label={`Slot ${role.label}: ${character.name.EN}, click to change`}
         draggable={true}
         onDragStart={(e) => {
@@ -154,7 +162,7 @@ export function TrekkerCard({
         onDragEnd={() => onDragEnd?.()}
         title="Click to change, or drag to swap seats"
         className={cn(
-          'relative w-32 sm:w-36 aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface-card border select-none transition-[border-color] cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-slate-400',
+          'relative w-full aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface-card border select-none transition-[border-color] cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-slate-400',
           isDragging && 'opacity-40 ring-2 ring-dashed ring-slate-400',
           isDragOver && 'ring-2 ring-slate-400 z-20',
           !isDragOver && !isDragging && 'hover:border-slate-400',
@@ -192,7 +200,7 @@ export function TrekkerCard({
         <div className="absolute top-0 right-0 z-20 flex items-stretch h-5.5 shadow-sm pointer-events-none">
           <div
             className={cn(
-              'flex items-center px-2 text-[11px] font-bold tracking-tight text-white',
+              'hidden sm:flex items-center px-2 text-[11px] font-bold tracking-tight text-white',
               '[clip-path:polygon(7px_0%,100%_0%,100%_100%,0%_100%)] pl-2.5',
               classInfo.badgeBg
             )}
@@ -224,8 +232,8 @@ export function TrekkerCard({
         <div className="absolute inset-x-0 bottom-1.5 h-12 bg-gradient-to-t from-black/90 via-black/60 to-transparent pointer-events-none z-10" />
 
         {/* Character Name in Crisp White Font & Stars at Bottom */}
-        <div className="absolute bottom-2 inset-x-1.5 z-20 flex items-center justify-between gap-1 pointer-events-none">
-          <span className="font-bold text-xs sm:text-sm text-white tracking-tight drop-shadow truncate">
+        <div className="absolute bottom-2 inset-x-1.5 z-20 flex flex-col items-start gap-0.5 pointer-events-none">
+          <span className="max-w-full font-bold text-xs sm:text-sm text-white tracking-tight drop-shadow truncate">
             {character.name.EN}
           </span>
           <RarityStars count={character.star || 4} size="sm" />

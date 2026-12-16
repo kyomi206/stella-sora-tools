@@ -385,8 +385,8 @@ export interface BuildAnalyticsSectionProps {
   activeRotation?: BuildRotation | null;
   rotationOrigin?: 'auto' | 'preset' | 'local';
   canEditRotation?: boolean;
-  onRotationChange?: (next: BuildRotation | null) => void;
-  onSaveAndCustomize?: () => void;
+  onRotationChange?: (next: BuildRotation | null) => boolean;
+  onSaveAndCustomize?: () => boolean;
 }
 
 export function BuildAnalyticsSection({
@@ -525,9 +525,6 @@ export function BuildAnalyticsSection({
   const hasAnyPotentialsSection =
     hasAnySkillPlus3 || hasSheetPotentials || hasEstimatedPotentials;
   const hasAnyEmblemsSection = hasSheetEmblems || hasEstimatedEmblems;
-  const hasSheetAnalytics = Boolean(
-    hasSheetDiscs || hasSheetSkillPlus3 || hasSheetPotentials || hasSheetEmblems || hasTalentsSection
-  );
 
   const availableTabs = useMemo(() => {
     const tabs: Array<{ id: AnalyticsTabId; label: string }> = [
@@ -586,6 +583,13 @@ export function BuildAnalyticsSection({
     isEstimatedPotActive ||
     isEstimatedEmblemActive ||
     isEstimatedTalentActive;
+
+  const anySheetVisible =
+    (showDiscs && hasSheetDiscs && effectiveDiscSource === 'sheet') ||
+    (showPotentials && hasSheetSkillPlus3 && effectiveSkillSource === 'sheet') ||
+    (showPotentials && hasSheetPotentials && effectivePotSource === 'sheet') ||
+    (showEmblems && hasSheetEmblems && effectiveEmblemSource === 'sheet') ||
+    (showTalents && hasSheetTalents && effectiveTalentSource === 'sheet');
 
   const estimatedDiscRankings = useMemo(() => {
     if (!effectiveContext || !isEstimatedDiscActive) return null;
@@ -832,12 +836,6 @@ export function BuildAnalyticsSection({
     }
   };
 
-  const anySheetVisible =
-    (showDiscs && effectiveDiscSource === 'sheet') ||
-    (showPotentials && effectivePotSource === 'sheet') ||
-    (showEmblems && effectiveEmblemSource === 'sheet') ||
-    (showTalents && effectiveTalentSource === 'sheet');
-
   return (
     <section
       aria-labelledby="theorycraft-breakdown-heading"
@@ -852,9 +850,9 @@ export function BuildAnalyticsSection({
           >
             Theorycraft Breakdown
           </h2>
-          {hasSheetAnalytics ? (
+          {anySheetVisible ? (
             <span className="px-2 py-0.5 rounded-full border border-teal-500/35 bg-teal-500/10 text-xs font-semibold text-teal-700 dark:text-teal-400">
-              ZiLenTz
+              {anyEstimatedVisible ? 'ZiLenTz + estimates' : 'ZiLenTz'}
             </span>
           ) : (
             <span className="px-2 py-0.5 rounded-full border border-amber-500/35 bg-amber-500/10 text-xs font-semibold text-amber-800 dark:text-amber-300">

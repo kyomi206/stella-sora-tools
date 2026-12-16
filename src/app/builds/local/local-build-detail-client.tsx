@@ -18,7 +18,7 @@ import type { ResolvedCommunityPreset } from '@/lib/community-presets';
 import { unpackAdvancedPresetCode } from '@/lib/preset-code';
 import {
   getSavedPresetById,
-  loadSavedPresetsFromStorage,
+  readSavedPresetsForUpdate,
   savePresetsToStorage,
   updateSavedPresetRotation,
   type SavedPresetRecord,
@@ -160,16 +160,18 @@ export function LocalBuildDetailClient() {
   const searchParams = useSearchParams();
   const recordId = searchParams.get('id') || '';
   const rawTab = searchParams.get('tab');
-  const initialTab =
-    rawTab === 'math' || rawTab === 'notes' || rawTab === 'build' ? rawTab : 'build';
+  // Local records have no Notes panel. Stale Notes links must still show the build.
+  const initialTab = rawTab === 'math' ? 'math' : 'build';
 
   const [record, setRecord] = useState<SavedPresetRecord | null>(null);
   const [storageReady, setStorageReady] = useState(false);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
   const [engineData, setEngineData] = useState<LoadedEngineData | null>(null);
 
   useEffect(() => {
-    const list = loadSavedPresetsFromStorage();
-    setRecord(getSavedPresetById(list, recordId));
+    const list = readSavedPresetsForUpdate();
+    setStorageUnavailable(list === null);
+    setRecord(list && getSavedPresetById(list, recordId));
     setStorageReady(true);
   }, [recordId]);
 
@@ -198,11 +200,14 @@ export function LocalBuildDetailClient() {
 
   const handleRotationChange = useCallback(
     (next: BuildRotation | null) => {
-      if (!record) return;
-      const list = loadSavedPresetsFromStorage();
+      if (!record) return false;
+      const list = readSavedPresetsForUpdate();
+      if (!list) return false;
       const updatedList = updateSavedPresetRotation(list, record.id, next);
-      savePresetsToStorage(updatedList);
-      setRecord(getSavedPresetById(updatedList, record.id));
+      const updated = getSavedPresetById(updatedList, record.id);
+      if (!updated || !savePresetsToStorage(updatedList)) return false;
+      setRecord(updated);
+      return true;
     },
     [record]
   );
@@ -330,11 +335,12 @@ export function LocalBuildDetailClient() {
         <div className="game-card celestial-card p-6 text-center space-y-3">
           <Bookmark className="size-8 mx-auto text-slate-400" aria-hidden="true" />
           <h1 className="text-lg font-bold text-slate-900 dark:text-white">
-            Saved Build Not Found
+            {storageUnavailable ? 'Saved Builds Unavailable' : 'Saved Build Not Found'}
           </h1>
           <p className="text-xs text-slate-600 dark:text-white/75">
-            This local build was not found in browser storage. Save a community build or create a
-            new squad in the Preset Builder.
+            {storageUnavailable
+              ? 'Could not read your saved builds. Check browser storage and reload.'
+              : 'This build is not saved in this browser. Try the device and browser where you saved it.'}
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <Link
@@ -357,6 +363,7 @@ export function LocalBuildDetailClient() {
 
   return (
     <BuildDetailClient
+      key={record.id}
       preset={built.preset}
       characters={built.slicedCharacters}
       discs={built.slicedDiscs}

@@ -113,7 +113,6 @@ export function sanitizeBuildRotation(raw: unknown): BuildRotation | undefined {
 
   const rawSlots = obj.slots as Record<string, unknown>;
   const slots: Partial<Record<SlotKey, BuildRotationEntry[]>> = {};
-  let hasActive = false;
 
   for (const slot of VALID_SLOTS) {
     const arr = rawSlots[slot];
@@ -121,19 +120,14 @@ export function sanitizeBuildRotation(raw: unknown): BuildRotation | undefined {
     const cleaned: BuildRotationEntry[] = [];
     for (let i = 0; i < arr.length; i++) {
       const entry = sanitizeEntry(arr[i], i);
-      if (entry) {
-        cleaned.push(entry);
-        if (entry.motionValuePct > 0 && entry.casts > 0) {
-          hasActive = true;
-        }
-      }
+      if (entry) cleaned.push(entry);
     }
     if (cleaned.length > 0) {
       slots[slot] = cleaned;
     }
   }
 
-  if (!hasActive) return undefined;
+  if (!hasActiveRotationEntries({ version: 1, slots })) return undefined;
 
   const result: BuildRotation = {
     version: 1,
@@ -150,13 +144,14 @@ export function sanitizeBuildRotation(raw: unknown): BuildRotation | undefined {
   return result;
 }
 
+/** An explicitly idle rotation is still a custom rotation, not a request for defaults. */
 export function hasActiveRotationEntries(rotation: BuildRotation | null | undefined): boolean {
   if (!rotation || rotation.version !== 1 || !rotation.slots) return false;
   for (const slot of VALID_SLOTS) {
     const entries = rotation.slots[slot];
     if (!Array.isArray(entries)) continue;
     for (const entry of entries) {
-      if (entry && entry.motionValuePct > 0 && entry.casts > 0) {
+      if (entry && entry.motionValuePct > 0 && entry.casts >= 0) {
         return true;
       }
     }
@@ -164,20 +159,21 @@ export function hasActiveRotationEntries(rotation: BuildRotation | null | undefi
   return false;
 }
 
-export function toSlotRotationAbilities(rotation: BuildRotation, slot: SlotKey): RotationAbility[] {
+export function toSlotRotationAbilities(
+  rotation: BuildRotation,
+  slot: SlotKey,
+  { includeInactive = false } = {}
+): RotationAbility[] {
   const entries = rotation.slots[slot] ?? [];
   return entries
-    .filter((entry) => entry.casts > 0 && entry.motionValuePct > 0)
-    .map((entry) => ({
-      id: entry.id,
-      source: entry.source,
-      name: entry.name,
-      damageType: entry.damageType,
-      scalingStat: entry.scalingStat,
-      motionValuePct: entry.motionValuePct,
-      hits: entry.hits,
-      casts: entry.casts,
-    }));
+    .filter((entry) => includeInactive || (entry.casts > 0 && entry.motionValuePct > 0))
+    .map((entry) => {
+      // The editor appends a per-row suffix when it adds a duplicate skill part.
+      const partId = entry.source !== 'custom' && entry.id.startsWith(entry.source + '-')
+        ? entry.id.match(/-(param-\d+)(?:-|$)/)?.[1]
+        : undefined;
+      return { ...entry, ...(partId ? { partId } : {}) };
+    });
 }
 
 const HP_SCALE_NORM = 0.16;

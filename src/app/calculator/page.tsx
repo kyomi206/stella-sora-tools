@@ -8,7 +8,7 @@ import {
 } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Calculate exact Dorra, EXP, class breakthrough materials, and skill cartridge costs to raise any Stella Sora Trekker from level 1–90 and skill ranks 1–10.';
+  'Calculate Dorra and materials for Stella Sora Trekker breakthroughs and skill upgrades from rank 1 to 10.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Resource Calculator',
@@ -32,7 +32,7 @@ export default function ResourceCalculatorPage() {
           description: DESCRIPTION,
           path: '/calculator',
           featureList: [
-            'Level 1–90 EXP and breakthrough material tally',
+            'Breakthrough materials for levels 1–90',
             'Normal, Combat, Support, and Ultimate skill rank 1–10 costs',
             'Exact Dorra and class-specific cartridge breakdown per Trekker',
           ],

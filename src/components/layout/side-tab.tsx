@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState, type FocusEvent, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -17,6 +17,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/layout/sidebar-context';
 import { useOverlayExit } from '@/lib/use-overlay-exit';
+import { getFeedbackHref } from '@/lib/feedback/validation';
 
 export function SideTab() {
   const pathname = usePathname();
@@ -33,12 +34,38 @@ export function SideTab() {
     setIsMobileOpen(false);
   }, [pathname, setIsMobileOpen]);
 
-  // Close mobile drawer on Escape key
+  const [tooltip, setTooltip] = useState<{ label: string; top: number } | null>(null);
+
+  // Move keyboard users into the drawer even though it precedes the trigger in DOM order.
   useEffect(() => {
     if (!isMobileOpen) return;
+    const drawer = document.getElementById('tools-navigation');
+    const first = drawer?.querySelector<HTMLElement>('a[aria-current]') ?? drawer?.querySelector<HTMLElement>('a');
+    first?.focus({ preventScroll: true });
+  }, [isMobileOpen]);
+
+  // Close the rail label or mobile drawer on Escape.
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        handleCloseMobile();
+        setTooltip(null);
+        if (isMobileOpen) {
+          handleCloseMobile();
+          document.getElementById('tools-navigation-toggle')?.focus({ preventScroll: true });
+        }
+      }
+      if (isMobileOpen && e.key === 'Tab') {
+        const links = document.querySelectorAll<HTMLAnchorElement>('#tools-navigation a[href]');
+        const trigger = document.getElementById('tools-navigation-toggle');
+        if (document.activeElement === trigger || (e.shiftKey && document.activeElement === links[0]) ||
+            (!e.shiftKey && document.activeElement === links[links.length - 1])) {
+          e.preventDefault();
+          if (document.activeElement === trigger) {
+            links[e.shiftKey ? links.length - 1 : 0]?.focus();
+          } else {
+            trigger?.focus();
+          }
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -83,24 +110,36 @@ export function SideTab() {
     },
   ];
 
-  const feedbackHref =
-    pathname &&
-    pathname !== '/' &&
-    !pathname.startsWith('/feedback') &&
-    !pathname.startsWith('/admin')
-      ? `/feedback?from=${encodeURIComponent(pathname)}`
-      : '/feedback';
+  const feedbackHref = getFeedbackHref(pathname);
   const isFeedbackActive =
     pathname === '/feedback' || pathname.startsWith('/feedback/');
-  const isRailCollapsed = isCollapsed && !isMobileOpen && !isMobileClosing;
+  const isRailCollapsed = isCollapsed && !isMobileOpen;
+  const linkTooltip = (label: string) => {
+    if (!isRailCollapsed) return {};
+    const show = (e: FocusEvent<HTMLAnchorElement> | MouseEvent<HTMLAnchorElement>) => {
+      const { top, height } = e.currentTarget.getBoundingClientRect();
+      setTooltip({ label, top: top + height / 2 });
+    };
+    return {
+      onMouseEnter: show,
+      onMouseLeave: (e: MouseEvent<HTMLAnchorElement>) => {
+        if (!e.currentTarget.matches(':focus-visible')) setTooltip(null);
+      },
+      onFocus: (e: FocusEvent<HTMLAnchorElement>) => {
+        if (e.currentTarget.matches(':focus-visible')) show(e);
+      },
+      onBlur: () => setTooltip(null),
+    };
+  };
 
   return (
     <>
       {/* Mobile Backdrop Overlay */}
-      {(isMobileOpen || isMobileClosing) && (
+      {isMobileOpen && (
         <button
           type="button"
-          aria-label="Close navigation menu"
+          tabIndex={-1}
+          aria-label="Dismiss navigation backdrop"
           className={cn(
             'md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm w-full h-full border-0 cursor-default',
             isMobileClosing ? 'backdrop-exit' : 'overlay-backdrop'
@@ -111,6 +150,7 @@ export function SideTab() {
 
       {/* Main Sidebar (Docked on desktop, drawer on mobile) */}
       <aside
+        id="tools-navigation"
         aria-label="Tools Navigation Sidebar"
         className={cn(
           'border-r border-border-subtle select-none z-40 flex flex-col rail-collapse',
@@ -118,7 +158,7 @@ export function SideTab() {
           'hidden md:flex md:shrink-0 md:h-dvh md:sticky md:top-0',
           isCollapsed ? 'md:w-14' : 'md:w-60',
           // Mobile styles: fixed slide-over drawer below TopBar (h-12)
-          (isMobileOpen || isMobileClosing) && [
+          isMobileOpen && [
             'game-gradient-bg !flex fixed left-0 top-12 bottom-0 w-64 shadow-2xl z-50',
             isMobileClosing ? 'sidebar-mobile-exit' : 'sidebar-mobile-enter'
           ]
@@ -135,6 +175,8 @@ export function SideTab() {
             <Link
               href="/"
               aria-label="Stella Sora Tools"
+              onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
+              {...linkTooltip('Stella Sora Tools')}
               className="flex items-center gap-2.5 overflow-hidden press-feedback rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <div className="size-7 rounded-md bg-surface-elevated border border-amber-500/30 shadow-xs flex items-center justify-center overflow-hidden shrink-0">
@@ -149,23 +191,22 @@ export function SideTab() {
                 Stella Sora Tools
               </span>
             </Link>
-            {isRailCollapsed && (
-              <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-                Stella Sora Tools
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
-              </div>
-            )}
           </div>
         </div>
 
         {/* Scrollable Navigation Body */}
-        <div className="flex-1 overflow-y-auto py-3 px-2 flex flex-col gap-4 overflow-x-hidden">
+        <div
+          className="flex-1 overflow-y-auto py-3 px-2 flex flex-col gap-4 overflow-x-hidden"
+          onScroll={() => setTooltip(null)}
+        >
           {/* 1. Overview */}
           <div>
             <div className="relative group">
               <Link
                 href="/"
                 aria-label="Home"
+                aria-current={pathname === '/' ? 'page' : undefined}
+                {...linkTooltip('Home')}
                 onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
                 className={cn(
                   'flex items-center rounded-lg transition-colors text-sm press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-10 px-2.5 gap-3',
@@ -184,12 +225,6 @@ export function SideTab() {
                   Home
                 </span>
               </Link>
-              {isRailCollapsed && (
-                <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-                  Home
-                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
-                </div>
-              )}
             </div>
           </div>
 
@@ -224,6 +259,8 @@ export function SideTab() {
                     <Link
                       href={tool.href}
                       aria-label={tool.name}
+                      aria-current={pathname === tool.href ? 'page' : isActive ? 'location' : undefined}
+                      {...linkTooltip(tool.name)}
                       onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
                       className={cn(
                         'flex items-center rounded-lg transition-colors text-sm press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-10 px-2.5 gap-3',
@@ -242,12 +279,6 @@ export function SideTab() {
                         {tool.name}
                       </span>
                     </Link>
-                    {isRailCollapsed && (
-                      <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-                        {tool.name}
-                        <div className="absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
-                      </div>
-                    )}
                   </div>
                 );
               })}
@@ -261,6 +292,7 @@ export function SideTab() {
             <Link
               href={feedbackHref}
               aria-label="Feedback"
+              {...linkTooltip('Feedback')}
               aria-current={isFeedbackActive ? 'page' : undefined}
               onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
               className={cn(
@@ -280,14 +312,17 @@ export function SideTab() {
                 Feedback
               </span>
             </Link>
-            {isRailCollapsed && (
-              <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-                Feedback
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
-              </div>
-            )}
           </div>
         </div>
+        {isRailCollapsed && tooltip && (
+          <span
+            aria-hidden="true"
+            className="absolute left-full z-50 hidden -translate-y-1/2 whitespace-nowrap rounded-md border border-border-hover bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 shadow-lg md:block"
+            style={{ top: tooltip.top }}
+          >
+            {tooltip.label}
+          </span>
+        )}
       </aside>
     </>
   );

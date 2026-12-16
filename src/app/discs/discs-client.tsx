@@ -357,20 +357,20 @@ export function DiscsClient() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto px-4 py-6">
-      {/* Header */}
-      <div className="flex flex-col gap-2 border-b border-border-subtle pb-5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+    <div className="flex flex-col gap-3 max-w-5xl mx-auto px-4 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border">
+        <h1 className="bg-[var(--color-navy)] py-2 pl-3 pr-7 text-base font-bold text-white sm:text-xl [clip-path:polygon(0_0,100%_0,calc(100%-10px)_100%,0_100%)]">
           Runic Disc Encyclopedia
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-white/75">
-          Browse all {allDiscs.length} Runic Discs in Stella Sora. Filter by element, tags, or Musical Notes and click any disc to inspect its Melody Skill, Harmony skills, and Support Notes.
-        </p>
-      </div>
+        <output className="text-xs text-slate-700 tabular-nums">
+          <strong className="text-slate-900">{filteredDiscs.length}</strong>
+          {filteredDiscs.length !== allDiscs.length && ` of ${allDiscs.length}`} discs
+        </output>
+      </header>
 
       {/* Filter, Search, and Sort Bar */}
-      <div className="relative z-30 p-4 game-card celestial-card overflow-visible flex flex-col gap-3">
-        <div className="flex flex-col sm:flex-row gap-2.5">
+      <div className="relative z-30 p-2.5 rounded-lg celestial-card overflow-visible flex flex-col gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search
               className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-white/70"
@@ -378,7 +378,7 @@ export function DiscsClient() {
             />
             <input
               type="text"
-              placeholder="Search Runic Discs by name, skill effect, tag, or Trekker…"
+              placeholder="Name, skill, tag, or Trekker"
               aria-label="Search Runic Discs"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -434,10 +434,7 @@ export function DiscsClient() {
               inactiveClass={INACTIVE_CHIP_STYLE}
             />
           ))}
-        </div>
-
-        {hasActiveFilters && (
-          <div>
+          {hasActiveFilters && (
             <button
               type="button"
               onClick={handleClearFilters}
@@ -446,25 +443,8 @@ export function DiscsClient() {
               <X className="size-3.5" aria-hidden="true" />
               <span>Clear Filters</span>
             </button>
-          </div>
-        )}
-      </div>
-
-      {/* Results Count */}
-      <div className="text-xs text-slate-600 dark:text-white/75 flex items-center justify-between">
-        <span>
-          Showing <strong className="text-slate-900 dark:text-white tabular-nums">{filteredDiscs.length}</strong> of{' '}
-          <span className="tabular-nums">{allDiscs.length}</span> Runic Discs
-        </span>
-        {hasActiveFilters && (
-          <button
-            type="button"
-            onClick={handleClearFilters}
-            className="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 text-xs font-medium cursor-pointer transition-colors"
-          >
-            Clear all filters
-          </button>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Discs Grid or Empty State */}
@@ -500,7 +480,7 @@ export function DiscsClient() {
                 title={`View ${disc.name} details`}
                 aria-label={`${disc.name}, ${disc.star}-Star ${disc.element === 'None' ? 'Neutral' : disc.element} Runic Disc`}
                 className={cn(
-                  'group relative w-full aspect-[3.8/4.2] rounded-xl overflow-hidden bg-surface-card select-none transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg block press-feedback focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer hover:border-border-hover',
+                  'group flex min-w-0 flex-col rounded-lg overflow-hidden bg-surface-card select-none transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg press-feedback focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer hover:border-border-hover',
                   isFiveStar
                     ? 'border-2 border-purple-400/45 shadow-md shadow-purple-500/10'
                     : isFourStar
@@ -508,74 +488,72 @@ export function DiscsClient() {
                     : 'border-2 border-sky-400/40 shadow-sm'
                 )}
               >
-                {/* Top Rarity Bar */}
-                <div
-                  className={cn(
-                    'absolute inset-x-0 top-0 h-0.5 z-20',
-                    isFiveStar
-                      ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
-                      : isFourStar
-                      ? 'bg-[#fde047]'
-                      : 'bg-[#7dd3fc]'
-                  )}
-                />
+                <div className="relative isolate aspect-square overflow-hidden bg-surface-subtle">
+                  {/* Top Rarity Bar */}
+                  <div
+                    className={cn(
+                      'absolute inset-x-0 top-0 h-0.5 z-20',
+                      isFiveStar
+                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
+                        : isFourStar
+                        ? 'bg-[#fde047]'
+                        : 'bg-[#7dd3fc]'
+                    )}
+                  />
 
-                {/* Top Dark Gradient Overlay */}
-                <div className="absolute inset-x-0 top-0 h-11 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none z-10" />
+                  {/* Top Dark Gradient Overlay */}
+                  <div className="absolute inset-x-0 top-0 h-11 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none z-10" />
 
-                {/* Top-Left Element Badge */}
-                <div className="absolute top-1 left-1 z-20 pointer-events-none">
-                  {disc.element !== 'None' ? (
-                    <img
-                      src={`/ss-element/${disc.element}.webp`}
-                      alt={disc.element}
-                      width={32}
-                      height={32}
-                      className="size-7 sm:size-8 object-contain drop-shadow-md"
-                    />
-                  ) : (
-                    <span
-                      title="Neutral"
-                      className="flex size-7 items-center justify-center rounded-full bg-slate-900/75 border border-white/25 text-slate-200 shadow-sm"
-                    >
-                      <Disc className="size-4" aria-hidden="true" />
-                    </span>
-                  )}
+                  {/* Top-Left Element Badge */}
+                  <div className="absolute top-1 left-1 z-20 pointer-events-none">
+                    {disc.element !== 'None' ? (
+                      <img
+                        src={`/ss-element/${disc.element}.webp`}
+                        alt={disc.element}
+                        width={32}
+                        height={32}
+                        className="size-7 sm:size-8 object-contain drop-shadow-md"
+                      />
+                    ) : (
+                      <span
+                        title="Neutral"
+                        className="flex size-7 items-center justify-center rounded-full bg-slate-900/75 border border-white/25 text-slate-200 shadow-sm"
+                      >
+                        <Disc className="size-4" aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Full-Bleed Disc Artwork */}
+                  <img
+                    src={getDiscOutfitIconUrl(disc.id, 'full')}
+                    alt=""
+                    width={240}
+                    height={265}
+                    loading={index >= 8 ? 'lazy' : undefined}
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  />
+
+                  <div className="absolute bottom-2 left-2 z-20 pointer-events-none drop-shadow-sm">
+                    <RarityStars count={disc.star} size="sm" />
+                  </div>
+
+                  {/* Bottom Rarity Bar */}
+                  <div
+                    className={cn(
+                      'absolute inset-x-0 bottom-0 h-1.5 z-20',
+                      isFiveStar
+                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
+                        : isFourStar
+                        ? 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
+                        : 'bg-gradient-to-r from-[#7dd3fc] via-[#38bdf8] to-[#0ea5e9] border-t border-sky-200/50'
+                    )}
+                  />
                 </div>
-
-                {/* Full-Bleed Disc Artwork */}
-                <img
-                  src={getDiscOutfitIconUrl(disc.id, 'full')}
-                  alt={disc.name}
-                  width={240}
-                  height={265}
-                  loading={index >= 8 ? 'lazy' : undefined}
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                />
-
-                {/* Bottom Dark Gradient Fade */}
-                <div className="absolute inset-x-0 bottom-1.5 h-16 bg-gradient-to-t from-black/90 via-black/60 to-transparent pointer-events-none z-10" />
-
-                {/* Disc Name & Rarity Stars */}
-                <div className="absolute bottom-2 inset-x-2 z-20 flex items-end justify-between gap-1.5 pointer-events-none">
-                  <span className="font-bold text-xs sm:text-sm text-white tracking-tight leading-tight drop-shadow line-clamp-2">
-                    {disc.name}
-                  </span>
-                  <RarityStars count={disc.star} size="sm" />
-                </div>
-
-                {/* Bottom Rarity Bar */}
-                <div
-                  className={cn(
-                    'absolute inset-x-0 bottom-0 h-1.5 z-20',
-                    isFiveStar
-                      ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
-                      : isFourStar
-                      ? 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
-                      : 'bg-gradient-to-r from-[#7dd3fc] via-[#38bdf8] to-[#0ea5e9] border-t border-sky-200/50'
-                  )}
-                />
+                <span className="flex flex-1 items-center justify-center px-2.5 py-2 text-center text-sm font-bold leading-tight text-slate-900 wrap-anywhere">
+                  {disc.name}
+                </span>
               </Link>
             );
           })}

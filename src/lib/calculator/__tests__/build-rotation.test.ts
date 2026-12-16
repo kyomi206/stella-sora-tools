@@ -67,26 +67,8 @@ describe('build-rotation schema & helpers', () => {
     assert.equal(sanitizeBuildRotation(null), undefined);
     assert.equal(sanitizeBuildRotation('bad'), undefined);
     assert.equal(sanitizeBuildRotation({ version: 2, slots: {} }), undefined);
-    assert.equal(
-      sanitizeBuildRotation({
-        version: 1,
-        slots: {
-          vanguard: [
-            {
-              id: 'zero-casts',
-              source: 'skill',
-              name: 'Skill',
-              damageType: 'Skill',
-              scalingStat: 'ATK',
-              motionValuePct: 500,
-              hits: 1,
-              casts: 0,
-            },
-          ],
-        },
-      }),
-      undefined,
-    );
+    assert.equal(sanitizeBuildRotation({ version: 1, slots: {} }), undefined);
+    assert.equal(sanitizeBuildRotation({ version: 1, slots: { support: [] } }), undefined);
 
     const sanitized = sanitizeBuildRotation({
       version: 1,
@@ -139,6 +121,24 @@ describe('build-rotation schema & helpers', () => {
     assert.equal(sanitized.slots.vanguard?.[0].hits, 99);
     assert.equal(sanitized.slots.vanguard?.[0].casts, 999);
     assert.equal(hasActiveRotationEntries(sanitized), true);
+  });
+
+  it('keeps explicitly zero casts editable, even when the entire custom rotation is idle', () => {
+    const idle = {
+      id: 'supportSkill-param-2-abc1', source: 'supportSkill', name: 'Secondary hit',
+      damageType: 'Skill', scalingStat: 'ATK', motionValuePct: 500, hits: 1, casts: 0,
+    };
+    for (const vanguard of [[], [{ ...idle, source: 'skill', casts: 1 }]]) {
+      const rotation = sanitizeBuildRotation({ version: 1, slots: { vanguard, support: [idle] } });
+      assert.ok(rotation);
+      assert.equal(hasActiveRotationEntries(rotation), true, 'must not revert to automatic mode');
+      const abilities = toSlotRotationAbilities(rotation, 'support', { includeInactive: true });
+      assert.equal(abilities.length, 1);
+      assert.equal(abilities[0].casts, 0);
+      assert.equal(abilities[0].partId, 'param-2');
+      assert.deepEqual(toSlotRotationAbilities(rotation, 'support'), [], 'no contribution in rankings');
+      assert.deepEqual(toSlotRotationAbilities(rotation, 'versatile', { includeInactive: true }), []);
+    }
   });
 
   it('deriveProfileFromRotation selects highest normalized-MV slot (including versatile carry & HP normalization)', () => {

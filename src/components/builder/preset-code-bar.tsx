@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { useCopyFeedback } from './use-copy-feedback';
+import { createEmptyDiscsAndNotes } from '@/lib/saved-presets';
 import { useRouter } from 'next/navigation';
 import { Check, ChevronDown, Copy, KeyRound, SlidersHorizontal } from 'lucide-react';
 import { TeamBuild } from '@/types';
@@ -20,20 +22,6 @@ interface PresetCodeBarProps {
   onLoadAdvancedBuild?: (data: AdvancedPresetData) => void;
 }
 
-const EMPTY_DISCS_AND_NOTES: Omit<AdvancedPresetData, 'slots'> = {
-  mainDiscs: [
-    { discId: null, crescendo: 1, level: 90 },
-    { discId: null, crescendo: 1, level: 90 },
-    { discId: null, crescendo: 1, level: 90 },
-  ],
-  supportDiscs: [
-    { discId: null, phase: 8, level: 80, crescendo: 1 },
-    { discId: null, phase: 8, level: 80, crescendo: 1 },
-    { discId: null, phase: 8, level: 80, crescendo: 1 },
-  ],
-  targetNotes: {},
-};
-
 export function PresetCodeBar({
   slots,
   onLoadSlots,
@@ -46,7 +34,6 @@ export function PresetCodeBar({
     kind: 'error' | 'success';
     text: string;
   } | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
 
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [advCodeInput, setAdvCodeInput] = useState('');
@@ -54,12 +41,14 @@ export function PresetCodeBar({
     kind: 'error' | 'success';
     text: string;
   } | null>(null);
-  const [isAdvCopied, setIsAdvCopied] = useState(false);
 
   const generatedCode = packPresetCode(slots);
   const generatedAdvCode = packAdvancedPresetCode(
-    advancedBuild ?? { slots, ...EMPTY_DISCS_AND_NOTES }
+    advancedBuild ?? { slots, ...createEmptyDiscsAndNotes() }
   );
+
+  const standardCopy = useCopyFeedback('preset code', generatedCode);
+  const advancedCopy = useCopyFeedback('advanced preset code', generatedAdvCode);
 
   const handleLoad = (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,23 +70,8 @@ export function PresetCodeBar({
       return;
     }
 
-    onLoadSlots(parsed);
-    setStatusMessage({
-      kind: 'success',
-      text: 'Preset loaded!',
-    });
-    setTimeout(() => {
-      setStatusMessage((prev) => (prev?.kind === 'success' ? null : prev));
-    }, 2500);
-  };
-
-  const handleCopyCode = () => {
-    if (!generatedCode) return;
-    navigator.clipboard.writeText(generatedCode);
-    setCodeInput(generatedCode);
     setStatusMessage(null);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2500);
+    onLoadSlots(parsed);
   };
 
   const handleLoadAdvanced = (e: React.FormEvent) => {
@@ -128,14 +102,8 @@ export function PresetCodeBar({
     }
 
     if (onLoadAdvancedBuild) {
+      setAdvStatusMessage(null);
       onLoadAdvancedBuild(parsed);
-      setAdvStatusMessage({
-        kind: 'success',
-        text: 'Advanced preset loaded!',
-      });
-      setTimeout(() => {
-        setAdvStatusMessage((prev) => (prev?.kind === 'success' ? null : prev));
-      }, 2500);
       return;
     }
 
@@ -143,15 +111,6 @@ export function PresetCodeBar({
     if (normalized) {
       router.push(`/builder/advanced?adv=${encodeURIComponent(normalized)}`);
     }
-  };
-
-  const handleCopyAdvancedCode = () => {
-    if (!generatedAdvCode) return;
-    navigator.clipboard.writeText(generatedAdvCode);
-    setAdvCodeInput(generatedAdvCode);
-    setAdvStatusMessage(null);
-    setIsAdvCopied(true);
-    setTimeout(() => setIsAdvCopied(false), 2500);
   };
 
   return (
@@ -179,21 +138,22 @@ export function PresetCodeBar({
             placeholder="Paste Stella Sora preset code…"
             aria-label="Stella Sora preset code"
             suppressHydrationWarning
-            className="flex-1 min-w-[220px] rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="flex-1 basis-52 min-w-0 w-full rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           />
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="submit"
-              className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               Load Preset
             </button>
 
             <button
               type="button"
-              onClick={handleCopyCode}
+              onClick={() => { if (generatedCode) { setStatusMessage(null); void standardCopy.copy(generatedCode); } }}
               disabled={!generatedCode}
+              aria-live="polite"
               title={
                 generatedCode
                   ? `Copy in-game preset code (${generatedCode})`
@@ -201,7 +161,7 @@ export function PresetCodeBar({
               }
               className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-elevated hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
             >
-              {isCopied ? (
+              {standardCopy.copied ? (
                 <>
                   <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                   <span className="text-emerald-600 dark:text-emerald-400">Code Copied!</span>
@@ -216,6 +176,7 @@ export function PresetCodeBar({
           </div>
         </div>
 
+        {standardCopy.fallback}
         {statusMessage && (
           <p
             role={statusMessage.kind === 'error' ? 'alert' : 'status'}
@@ -239,7 +200,7 @@ export function PresetCodeBar({
           aria-controls="advanced-preset-code-panel"
           className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-white/65 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
-          <span>advanced</span>
+          <span>Advanced codes</span>
           <ChevronDown
             className={`size-3 transition-transform duration-150 ${isAdvancedOpen ? 'rotate-180' : ''}`}
             aria-hidden="true"
@@ -283,21 +244,22 @@ export function PresetCodeBar({
               placeholder="Paste Advanced Preset Code…"
               aria-label="Advanced preset code"
               suppressHydrationWarning
-              className="flex-1 min-w-[220px] rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="flex-1 basis-52 min-w-0 w-full rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             />
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Load Preset
               </button>
 
               <button
                 type="button"
-                onClick={handleCopyAdvancedCode}
+                onClick={() => { if (generatedAdvCode) { setAdvStatusMessage(null); void advancedCopy.copy(generatedAdvCode); } }}
                 disabled={!generatedAdvCode}
+                aria-live="polite"
                 title={
                   generatedAdvCode
                     ? 'Copy Advanced Preset Code (Trekkers, Discs & Notes)'
@@ -305,7 +267,7 @@ export function PresetCodeBar({
                 }
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-elevated hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                {isAdvCopied ? (
+                {advancedCopy.copied ? (
                   <>
                     <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                     <span className="text-emerald-600 dark:text-emerald-400">Code Copied!</span>
@@ -320,6 +282,7 @@ export function PresetCodeBar({
             </div>
           </div>
 
+          {advancedCopy.fallback}
           {advStatusMessage && (
             <p
               role={advStatusMessage.kind === 'error' ? 'alert' : 'status'}

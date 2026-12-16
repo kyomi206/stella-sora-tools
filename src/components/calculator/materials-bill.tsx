@@ -89,7 +89,7 @@ export function MaterialsBill({
           </span>
         </div>
         {tally.breakthroughItems.length + tally.skillItems.length === 0 ? (
-          <div className="p-3 text-center rounded-lg bg-surface-subtle border border-border text-slate-600 text-xs">No upgrade materials required for this range.</div>
+          <div className="p-3 text-center rounded-lg bg-surface-subtle border border-border text-slate-600 text-xs">No breakthroughs or skill upgrades in this range. Leveling EXP isn’t included.</div>
         ) : (
           <div className="space-y-1">
             {[...tally.breakthroughItems.map((item) => ({ ...item, category: 'Tier Item' })), ...tally.skillItems.map((item) => ({ ...item, category: 'Skill Cartridge / Disc' }))].map((item) => (

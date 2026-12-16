@@ -160,7 +160,10 @@ export function RotationPanel({
             Rotation
           </h2>
           <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-400">
-            Ability sequence per Trekker. Tune multipliers, hits, and casts — expected damage updates live.
+            {build.rotation
+              ? 'Custom rotation. Unassigned abilities and zero casts deal no direct damage.'
+              : 'Default rotation. These starting casts are estimates, not a saved sequence.'}
+            {' '}Adjust hits and casts to match your run.
           </p>
         </div>
         <span className="rounded-md border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-xs font-bold tabular-nums text-amber-700">
@@ -313,7 +316,8 @@ export function RotationPanel({
                         const activePart = skillParts.find((part) => part.id === activePartId);
                         const skillTitle = skillEntry?.name ?? entry.name;
                         const hasNoteText = (entry.note?.trim().length ?? 0) > 0;
-                        const noteVisible = openNotes[entry.id] ?? hasNoteText;
+                        const noteKey = fighter.state.slot + ':' + entry.id;
+                        const noteVisible = openNotes[noteKey] ?? hasNoteText;
                         const rowShare =
                           fighter.totals.expected > 0
                             ? Math.min(1, damage.expectedDamage / fighter.totals.expected)
@@ -321,7 +325,7 @@ export function RotationPanel({
                         const isInactive = entry.casts <= 0;
 
                         const stepCasts = (delta: number) => {
-                          const next = Math.max(0, +(entry.casts + delta).toFixed(2));
+                          const next = Math.max(0, Math.min(999, +(entry.casts + delta).toFixed(2)));
                           onUpdateRotation(fighter.state.slot, entry.id, { casts: next });
                         };
 
@@ -526,11 +530,12 @@ export function RotationPanel({
                                     <input
                                       type="number"
                                       min={0}
+                                      max={100000}
                                       step="0.1"
                                       value={entry.motionValuePct}
                                       onChange={(event) =>
                                         onUpdateRotation(fighter.state.slot, entry.id, {
-                                          motionValuePct: Math.max(0, Number(event.target.value) || 0),
+                                          motionValuePct: Math.min(100000, Math.max(0, Number(event.target.value) || 0)),
                                         })
                                       }
                                       className={cn(
@@ -556,11 +561,12 @@ export function RotationPanel({
                                   <input
                                     type="number"
                                     min={1}
+                                    max={99}
                                     step={1}
                                     value={entry.hits}
                                     onChange={(event) =>
                                       onUpdateRotation(fighter.state.slot, entry.id, {
-                                        hits: Math.max(1, Math.floor(Number(event.target.value) || 1)),
+                                        hits: Math.min(99, Math.max(1, Math.floor(Number(event.target.value) || 1))),
                                       })
                                     }
                                     className={cn(
@@ -589,11 +595,12 @@ export function RotationPanel({
                                     <input
                                       type="number"
                                       min={0}
+                                      max={999}
                                       step="0.1"
                                       value={entry.casts}
                                       onChange={(event) =>
                                         onUpdateRotation(fighter.state.slot, entry.id, {
-                                          casts: Math.max(0, Number(event.target.value) || 0),
+                                          casts: Math.min(999, Math.max(0, Number(event.target.value) || 0)),
                                         })
                                       }
                                       className="no-spinner h-full min-w-0 flex-1 bg-transparent text-center text-xs font-bold tabular-nums text-slate-800 focus:outline-none dark:text-white"
@@ -602,6 +609,7 @@ export function RotationPanel({
                                     <button
                                       type="button"
                                       onClick={() => stepCasts(1)}
+                                      disabled={entry.casts >= 999}
                                       aria-label={`Increase casts for ${entry.name}`}
                                       className="press-feedback grid h-full w-6 shrink-0 place-items-center text-slate-600 transition-colors hover:bg-surface-subtle hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                     >
@@ -662,7 +670,7 @@ export function RotationPanel({
                                 <div className="flex shrink-0 items-center justify-end gap-1">
                                   <button
                                     type="button"
-                                    onClick={() => toggleNote(entry.id, hasNoteText)}
+                                    onClick={() => toggleNote(noteKey, hasNoteText)}
                                     aria-expanded={noteVisible}
                                     aria-label={
                                       noteVisible

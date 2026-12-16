@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type {
   AdvancedTeamBuild,
@@ -69,7 +68,6 @@ import {
   type DiscSweepEntry,
 } from '@/lib/calculator/sensitivity-engine';
 import { PieChart, PieLegend } from './damage-charts';
-import type { PieSlice } from './damage-charts';
 import { RotationPanel } from './rotation-panel';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import {
@@ -232,12 +230,6 @@ const ELEMENT_HEX: Record<ElementType, string> = {
   Umbra: '#a855f7',
 };
 
-const SLOT_HEX: Record<SlotKey, string> = {
-  vanguard: '#f59e0b',
-  versatile: '#0ea5e9',
-  support: '#10b981',
-};
-
 const DAMAGE_TYPE_HEX: Record<DamageType, string> = {
   'Auto Attack': '#3b82f6',
   Skill: '#ef4444',
@@ -285,6 +277,9 @@ const SENSITIVITY_TABS: Array<{ key: SensitivityTab; label: string }> = [
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70 focus-visible:border-teal-500';
+
+const BREAKDOWN_CELL =
+  'min-w-0 px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400 max-lg:flex max-lg:flex-col max-lg:items-start max-lg:text-left max-lg:before:font-semibold max-lg:before:content-[attr(data-label)]';
 
 const INPUT_CLASS =
   'w-full rounded-lg border border-border bg-base px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/35 dark:text-white';
@@ -436,7 +431,6 @@ function createFighters(
     const character = characterId ? characters[String(characterId)] ?? null : null;
     const combat = characterId ? COMBAT_DB[String(characterId)] ?? null : null;
     const star = character?.star ?? combat?.star ?? 5;
-    const fromBuild = build.rotation ? toSlotRotationAbilities(build.rotation, slot) : [];
     return {
       slot,
       level: '90',
@@ -444,7 +438,12 @@ function createFighters(
       affinityLevel: 30,
       talentTier: star === 4 ? 5 : 0,
       emblems: createEmblemSet(),
-      rotation: fromBuild.length > 0 ? fromBuild : createDefaultRotation(slot, combat),
+      // No casts assigned within a saved rotation means zero, not auto-fill.
+      rotation: !character
+        ? []
+        : build.rotation
+          ? toSlotRotationAbilities(build.rotation, slot, { includeInactive: true })
+          : createDefaultRotation(slot, combat),
     };
   });
 }
@@ -705,8 +704,12 @@ function BuffRow({
           <input
             type="number"
             step="any"
+            min={-100000}
+            max={100000}
             value={row.value}
-            onChange={(event) => onChange({ value: Number(event.target.value) || 0 })}
+            onChange={(event) => onChange({
+              value: Math.max(-100000, Math.min(100000, Number(event.target.value) || 0)),
+            })}
             className={cn(INPUT_CLASS, suffix && 'pr-6')}
             aria-label="Buff value"
           />
@@ -843,17 +846,9 @@ export function TheoreticalDamageCalculator({
   const [fightDurationSec, setFightDurationSec] = useState(() => build.rotation?.durationSec ?? 90);
   const [baseline, setBaseline] = useState<BaselineSnapshot | null>(null);
   const [sensitivityTab, setSensitivityTab] = useState<SensitivityTab>('talents');
-  const [talentSlot, setTalentSlot] = useState<SlotKey>('vanguard');
-
-  useEffect(() => {
-    setFighters(createFighters(build, characters));
-    setBuffs([]);
-    setDisabledPresetBuffIds({});
-    setPotentialBonusLevels({});
-    setPotentialLevelOverrides({});
-    setFightDurationSec(build.rotation?.durationSec ?? 90);
-    setBaseline(null);
-  }, [build, characters]);
+  const [talentSlot, setTalentSlot] = useState<SlotKey>(
+    () => SLOT_KEYS.find(slot => build.slots[slot].characterId !== null) ?? 'vanguard'
+  );
 
   const supportStartingNotes = useMemo(
     () => calculateSupportStartingNotes(build.supportDiscs, discs),
@@ -865,7 +860,7 @@ export function TheoreticalDamageCalculator({
       MUSICAL_NOTES.map((note) => {
         const start = supportStartingNotes[note.name] || 0;
         const custom = build.targetNotes[note.name];
-        return [note.name, custom !== undefined ? Math.max(0, Number(custom) || 0) : start];
+        return [note.name, custom !== undefined ? Math.min(99, Math.max(0, Number(custom) || 0)) : start];
       })
     ) as Record<NoteName, number>;
   }, [supportStartingNotes, build.targetNotes]);
@@ -980,6 +975,7 @@ export function TheoreticalDamageCalculator({
       contributions,
       buffs: combinedBuffs,
       recordLevel,
+      uptimeMode,
       enemy: {
         def: enemyDef,
         res: enemyRes,
@@ -992,6 +988,7 @@ export function TheoreticalDamageCalculator({
     contributions,
     combinedBuffs,
     recordLevel,
+    uptimeMode,
     enemyDef,
     enemyRes,
     resilienceBreakUptimePct,
@@ -1023,7 +1020,7 @@ export function TheoreticalDamageCalculator({
   }, [build.mainDiscs, build.supportDiscs, discs]);
 
   const discPoints = useMemo(() => {
-    if (discEntries.length === 0) return [];
+    if (sensitivityTab !== 'discs' || discEntries.length === 0) return [];
 
     const getReducedSetup = (without: DiscSweepEntry | null) => {
       const mainDiscs =
@@ -1092,6 +1089,7 @@ export function TheoreticalDamageCalculator({
 
     return computeDiscContributions(teamInput, discEntries, rebuild, rebuildBuffs);
   }, [
+    sensitivityTab,
     teamInput,
     discEntries,
     build.mainDiscs,
@@ -1108,8 +1106,8 @@ export function TheoreticalDamageCalculator({
   ]);
 
   const talentPoints = useMemo(
-    () => computeTalentProgression(teamInput, talentSlot),
-    [teamInput, talentSlot]
+    () => sensitivityTab === 'talents' ? computeTalentProgression(teamInput, talentSlot) : [],
+    [teamInput, talentSlot, sensitivityTab]
   );
 
   const penReferenceFighter = useMemo(() => {
@@ -1118,25 +1116,26 @@ export function TheoreticalDamageCalculator({
   }, [teamCalc.fighters]);
 
   const penPoints = useMemo(
-    () =>
-      computePenCurve(
+    () => sensitivityTab === 'pen'
+      ? computePenCurve(
         enemyRes,
         penReferenceFighter?.stats.vulPct ?? 0,
         penReferenceFighter?.stats.resIgnorePct ?? 0
-      ),
-    [enemyRes, penReferenceFighter]
+      )
+      : [],
+    [enemyRes, penReferenceFighter, sensitivityTab]
   );
 
-  const fighterCalcs: FighterCalc[] = teamCalc.fighters;
+  const fighterCalcs: FighterCalc[] = teamCalc.fighters.filter(fighter => fighter.character);
   const totalExpected = teamCalc.totalExpected;
   const totalNonCrit = teamCalc.totalNonCrit;
   const totalCrit = teamCalc.totalCrit;
   const totalHits = teamCalc.totalHits;
   const activeAbilities = fighterCalcs.reduce(
-    (sum, fighter) => sum + fighter.abilities.length,
+    (sum, fighter) => sum + fighter.abilities.filter(({ damage }) => damage.totalHits > 0).length,
     0
   );
-  const teamSize = fighterCalcs.filter((fighter) => fighter.character).length;
+  const teamSize = fighterCalcs.length;
   const avgCritMult = totalNonCrit > 0 ? totalExpected / totalNonCrit : 1;
   const snapshotDelta =
     baseline && baseline.total > 0
@@ -1147,14 +1146,6 @@ export function TheoreticalDamageCalculator({
   const teamDps = totalExpected / Math.max(1, fightDurationSec);
   const baseDefAmend = calculateDefAmend(enemyDef).defAmend;
   const baseResAmend = calculateResAmend(enemyRes).erAmend;
-
-  const teamSlices: PieSlice[] = fighterCalcs
-    .filter((fighter) => fighter.character)
-    .map((fighter) => ({
-      label: fighter.character?.name.EN ?? fighter.state.slot,
-      value: fighter.totals.expected,
-      color: SLOT_HEX[fighter.state.slot],
-    }));
 
   const typeBreakdown = fighterCalcs
     .filter((fighter) => fighter.character)
@@ -1183,6 +1174,12 @@ export function TheoreticalDamageCalculator({
   const damageRows = fighterCalcs.flatMap((fighter) =>
     fighter.abilities.map(({ entry, damage }) => ({ fighter, entry, damage }))
   );
+  const invalidDef = fighterCalcs.find(fighter => fighter.unsupportedDef);
+  const damageError = invalidDef
+    ? `Effective DEF for ${invalidDef.character?.name.EN} is outside the formula’s range. Adjust enemy DEF, DEF reduction or penetration.`
+    : damageRows.some(({ damage }) => damage.expectedDamage < 0 || !Number.isFinite(damage.expectedDamage))
+      ? 'These bonuses produce invalid damage. Check the manual stat rows.'
+      : null;
 
   const discSlotEntries: DiscSlotEntry[] = [
     ...build.mainDiscs.map((slot, index) => ({
@@ -1216,7 +1213,13 @@ export function TheoreticalDamageCalculator({
     }),
   ];
 
-  const nextRotationId = () => `rotation-${rotationSeq.current++}`;
+  const nextRotationId = () => {
+    let id: string;
+    do {
+      id = `rotation-${rotationSeq.current++}`;
+    } while (fighters.some(fighter => fighter.rotation.some(entry => entry.id === id)));
+    return id;
+  };
 
   const updateFighter = (slot: SlotKey, patch: Partial<FighterStateInput>) => {
     const characterId = build.slots[slot].characterId;
@@ -1527,6 +1530,7 @@ export function TheoreticalDamageCalculator({
               <button
                 type="button"
                 onClick={saveBaseline}
+                disabled={Boolean(damageError)}
                 className={cn(
                   'inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-700 transition-colors hover:bg-amber-500/15',
                   FOCUS_RING
@@ -1538,129 +1542,95 @@ export function TheoreticalDamageCalculator({
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.7fr)_minmax(0,0.9fr)] lg:items-start">
-            <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Expected team damage
-              </div>
-              <div className="mt-1 flex flex-wrap items-end gap-2">
-                <AnimatedNumber
-                  value={totalExpected}
-                  format={formatNumber}
-                  className="text-3xl font-bold leading-none tracking-tight text-slate-900 tabular-nums dark:text-white"
-                />
-                {snapshotDelta !== null && <DeltaChip value={snapshotDelta} />}
-              </div>
-              {teamSize > 0 && (
-                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 tabular-nums">
-                  {activeAbilities} {activeAbilities === 1 ? 'ability' : 'abilities'} ·{' '}
-                  {formatNumber(totalHits)} hits · {teamSize}{' '}
-                  {teamSize === 1 ? 'Trekker' : 'Trekkers'}
-                </p>
-              )}
-
-              <div className="mt-4">
-                <div className="flex h-2 overflow-hidden rounded-full border border-border-subtle bg-surface-subtle">
-                  {fighterCalcs.map((fighter) => {
-                    const share = totalExpected > 0 ? (fighter.totals.expected / totalExpected) * 100 : 0;
-                    if (share <= 0) return null;
-                    return (
-                      <div
-                        key={fighter.state.slot}
-                        className={ELEMENT_STYLES[fighter.element].bar}
-                        style={{ width: `${share}%` }}
-                        title={`${fighter.character?.name.EN ?? SLOT_META[fighter.state.slot].label}: ${share.toFixed(1)}%`}
-                      />
-                    );
-                  })}
-                </div>
-                {teamSize === 0 ? (
-                  <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                    No team loaded.{' '}
-                    <Link
-                      href="/builder/advanced"
-                      className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70"
-                    >
-                      Select Trekkers in Advanced Visualizer
-                    </Link>
-                  </p>
-                ) : (
-                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                    {fighterCalcs
-                      .filter((fighter) => fighter.character)
-                      .map((fighter) => {
-                        const share =
-                          totalExpected > 0
-                            ? (fighter.totals.expected / totalExpected) * 100
-                            : 0;
-                        return (
-                          <span
-                            key={fighter.state.slot}
-                            className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400"
-                          >
-                            <span
-                              className={cn(
-                                'size-1.5 shrink-0 rounded-full',
-                                ELEMENT_STYLES[fighter.element].dot
-                              )}
-                            />
-                            <span className="font-semibold text-slate-700">
-                              {fighter.character?.name.EN}
-                            </span>
-                            <span className="tabular-nums text-slate-600 dark:text-slate-400">
-                              {share.toFixed(0)}%
-                            </span>
-                          </span>
-                        );
-                      })}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-border-subtle bg-surface-subtle p-3">
-              <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Team damage
-              </div>
-              {totalExpected <= 0 ? (
-                <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                  No damage calculated yet.
-                </p>
-              ) : (
-                <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                  <PieChart slices={teamSlices} size={124} label="Team damage share" />
-                  <PieLegend
-                    slices={teamSlices}
-                    total={totalExpected}
-                    className="w-full"
+          {damageError ? (
+            <p role="alert" className="mt-4 text-sm font-semibold text-rose-700 dark:text-rose-400">
+              Damage unavailable. {damageError}
+            </p>
+          ) : (
+            <section aria-label="Squad totals" className="mt-4 grid items-start gap-5 lg:grid-cols-2">
+              <section className="min-w-0">
+                <h2 className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  Expected team damage
+                </h2>
+                <p className="mt-1 flex flex-wrap items-center gap-2">
+                  <AnimatedNumber
+                    value={totalExpected}
+                    format={formatNumber}
+                    className="break-all text-3xl font-bold tracking-tight text-slate-900 tabular-nums dark:text-white"
                   />
-                </div>
-              )}
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <HeroMetric
-                label="Team DPS"
-                value={`${formatCompact(teamDps)}/s`}
-                hint={`${fightDurationSec}s fight`}
-              />
-              <HeroMetric
-                label="Non-crit floor"
-                value={formatCompact(totalNonCrit)}
-                hint="All hits · no crits"
-              />
-              <HeroMetric
-                label="Full-crit ceiling"
-                value={formatCompact(totalCrit)}
-                hint="Every hit crits"
-              />
-              <HeroMetric
-                label="Avg crit multiplier"
-                value={`×${avgCritMult.toFixed(2)}`}
-                hint={`${formatNumber(totalHits)} hits · ${activeAbilities} abilities`}
-              />
-            </div>
-          </div>
+                  {snapshotDelta !== null && <DeltaChip value={snapshotDelta} />}
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  {build.rotation ? 'Custom rotation' : 'Default rotation'} · {uptimeMode === 'ideal' ? 'Ideal' : 'Realistic'} uptime
+                  {' · '}{teamSize} {teamSize === 1 ? 'Trekker' : 'Trekkers'}
+                </p>
+                <table aria-label="Damage by Trekker" className="mt-3 w-full text-xs tabular-nums">
+                  <thead className="bg-slate-800 text-white dark:bg-slate-100">
+                    <tr>
+                      <th scope="col" className="rounded-l-md px-2 py-1.5 text-left">Trekker</th>
+                      <th scope="col" className="px-2 py-1.5 text-right">Damage</th>
+                      <th scope="col" className="rounded-r-md px-2 py-1.5 text-right">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fighterCalcs.map(({ state, character, totals }) => {
+                      if (!character) return null;
+                      const share = totalExpected > 0 ? (totals.expected / totalExpected) * 100 : 0;
+                      return (
+                        <tr key={state.slot} className="border-b border-border-subtle last:border-0">
+                          <th scope="row" className="p-2 text-left text-slate-800 dark:text-white">
+                            <p className="flex items-center gap-2">
+                              <img
+                                src={getTrekkerImageUrl(character.id)}
+                                alt=""
+                                className="size-9 shrink-0 rounded border border-border bg-surface-subtle object-cover object-top"
+                                onError={(event) => { event.currentTarget.hidden = true; }}
+                              />
+                              {character.name.EN}
+                            </p>
+                          </th>
+                          <td className="break-all p-2 text-right font-bold text-slate-900 dark:text-white">
+                            {formatNumber(totals.expected)}
+                          </td>
+                          <td className="w-20 p-2 text-right text-slate-700 dark:text-slate-300">
+                            <progress
+                              className="mb-1 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-teal-500 [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-teal-500"
+                              aria-label={character.name.EN + ' damage share'}
+                              max={100}
+                              value={share}
+                            />
+                            {share.toFixed(1)}%
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </section>
+              <section aria-label="Damage range" className="grid grid-cols-2 gap-2">
+                <HeroMetric
+                  label="Team DPS"
+                  value={`${formatCompact(teamDps)}/s`}
+                  hint={`${fightDurationSec}s fight`}
+                />
+                <HeroMetric
+                  label="Non-crit floor"
+                  value={formatCompact(totalNonCrit)}
+                  hint="No hits crit"
+                />
+                <HeroMetric
+                  label="Full-crit ceiling"
+                  value={formatCompact(totalCrit)}
+                  hint="Every hit crits"
+                />
+                <HeroMetric
+                  label="Avg crit multiplier"
+                  value={`x${avgCritMult.toFixed(2)}`}
+                  hint={`${formatNumber(totalHits)} ${totalHits === 1 ? 'hit' : 'hits'} · ${activeAbilities} active ${activeAbilities === 1 ? 'ability' : 'abilities'}`}
+                />
+              </section>
+            </section>
+          )}
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-3">
             <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -1745,7 +1715,8 @@ export function TheoreticalDamageCalculator({
               type="number"
               min={0}
               value={enemyDef}
-              onChange={(event) => setEnemyDef(Math.max(0, Number(event.target.value) || 0))}
+              max={3000}
+              onChange={(event) => setEnemyDef(Math.max(0, Math.min(3000, Number(event.target.value) || 0)))}
               className={INPUT_CLASS}
               aria-label="Enemy defense"
             />
@@ -1753,8 +1724,10 @@ export function TheoreticalDamageCalculator({
           <Field label="Enemy RES">
             <input
               type="number"
+              min={0}
+              max={10000}
               value={enemyRes}
-              onChange={(event) => setEnemyRes(Number(event.target.value) || 0)}
+              onChange={(event) => setEnemyRes(Math.max(0, Math.min(10000, Number(event.target.value) || 0)))}
               className={INPUT_CLASS}
               aria-label="Enemy resistance"
             />
@@ -1955,7 +1928,7 @@ export function TheoreticalDamageCalculator({
                             {stats.critRatePct.toFixed(1)}%
                           </div>
                           <div className="truncate text-xs tabular-nums text-slate-600 dark:text-slate-400">
-                            {stats.critDmgPct.toFixed(0)}% DMG
+                            {stats.critDmgPct.toFixed(1)}% DMG
                           </div>
                         </div>
                         <div className="min-w-0 border-l border-border-subtle pl-1.5">
@@ -2082,7 +2055,7 @@ export function TheoreticalDamageCalculator({
                 <div className="flex items-center gap-1.5">
                   {cardDelta !== null && <DeltaChip value={cardDelta} label="" />}
                   <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">
-                    {formatCompact(fighter.totals.expected)}
+                    {damageError ? '—' : formatCompact(fighter.totals.expected)}
                   </span>
                 </div>
               </div>
@@ -2246,7 +2219,7 @@ export function TheoreticalDamageCalculator({
       <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
         <SectionHeader
           title="Auto-imported Disc, Potential & Kit buffs"
-          subtitle="Active Melody skills, active Harmony skills from Musical Notes, equipped Potentials, and Trekker kit buffs. Uncheck conditional effects that are inactive."
+          subtitle="Realistic uses estimated uptime for conditional buffs and talents. Ideal assumes full uptime. Uncheck effects that are inactive."
           right={
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-lg border border-border bg-surface-subtle p-0.5 text-xs font-semibold">
@@ -2487,7 +2460,7 @@ export function TheoreticalDamageCalculator({
       <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
         <SectionHeader
           title="Buffs & manual stats"
-          subtitle="Potentials and conditional team buffs. Target the whole team or a single Trekker. Talents and emblems are set per Trekker above."
+          subtitle="These stats apply to every cast for the selected Trekker or team. Compare different buff windows separately."
           right={
             <button
               type="button"
@@ -2528,6 +2501,10 @@ export function TheoreticalDamageCalculator({
         )}
       </div>
 
+      {damageError && (
+        <p className="text-sm font-semibold text-rose-700 dark:text-rose-400">{damageError}</p>
+      )}
+      <section hidden={Boolean(damageError)} aria-label="Rotation and results" className="space-y-5">
       {/* Rotation */}
       <RotationPanel
         build={build}
@@ -2538,14 +2515,11 @@ export function TheoreticalDamageCalculator({
         onUpdateRotation={updateRotation}
         onRemoveRotation={removeRotation}
       />
-
-
-
       {/* Damage breakdown */}
       <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
         <SectionHeader
           title="Damage breakdown"
-          subtitle="Expected damage per rotation entry after crit weighting, DEF / RES amendment, and taken multipliers."
+          subtitle="Open an expected value to compare raw non-crit and critical damage across all casts."
           right={
             <span className="rounded-md border border-amber-500/20 bg-amber-500/10 px-2 py-1 text-xs font-bold tabular-nums text-amber-700">
               {formatNumber(totalExpected)} total
@@ -2561,30 +2535,30 @@ export function TheoreticalDamageCalculator({
           </div>
         ) : (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[780px] text-xs">
-              <thead>
+            <table aria-label="Damage breakdown by ability" className="w-full text-xs max-lg:block">
+              <thead className="max-lg:sr-only">
                 <tr className="border-b border-border text-xs font-semibold text-slate-600 dark:text-slate-400">
                   <th className="px-2 py-2 text-left font-bold">Trekker</th>
                   <th className="px-2 py-2 text-left font-bold">Ability</th>
                   <th className="px-2 py-2 text-left font-bold">Type</th>
                   <th className="px-2 py-2 text-right font-bold">MV</th>
                   <th className="px-2 py-2 text-right font-bold">Hits</th>
-                  <th className="px-2 py-2 text-right font-bold">Crit</th>
+                  <th className="px-2 py-2 text-right font-bold">Crit rate / DMG</th>
                   <th className="px-2 py-2 text-right font-bold">DEF / RES</th>
                   <th className="px-2 py-2 text-right font-bold">Expected</th>
                   <th className="px-2 py-2 text-right font-bold">Share</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="max-lg:block">
                 {damageRows.map(({ fighter, entry, damage }) => {
                   const share =
                     totalExpected > 0 ? (damage.expectedDamage / totalExpected) * 100 : 0;
                   return (
                     <tr
                       key={`${fighter.state.slot}-${entry.id}`}
-                      className="border-b border-border-subtle last:border-0 hover:bg-surface-subtle/60"
+                      className="border-b border-border-subtle last:border-0 hover:bg-surface-subtle/60 max-lg:grid max-lg:grid-cols-2 max-lg:items-start max-lg:py-2"
                     >
-                      <td className="px-2 py-2">
+                      <td className="px-2 py-2 max-lg:col-span-2">
                         <div className="flex items-center gap-1.5">
                           <span
                             className={cn(
@@ -2600,44 +2574,52 @@ export function TheoreticalDamageCalculator({
                           </span>
                         </div>
                       </td>
-                      <td className="px-2 py-2">
+                      <td className="min-w-0 px-2 py-2 max-lg:col-span-2">
                         <div className="flex items-center gap-1.5">
                           <AbilityIcon icon={entry.icon} className="size-5" />
-                          <span className="text-xs font-medium text-slate-700">
+                          <span className="min-w-0 break-words text-xs font-medium text-slate-700">
                             {entry.name}
                           </span>
                         </div>
                       </td>
-                      <td className="px-2 py-2">
+                      <td className="px-2 py-2 max-lg:hidden">
                         <span className="inline-flex rounded border border-border bg-surface-subtle px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">
                           {entry.damageType}
                         </span>
                       </td>
-                      <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                      <td className={BREAKDOWN_CELL} data-label={entry.damageType + ' MV'}>
                         {entry.motionValuePct.toFixed(1)}%
                       </td>
-                      <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                      <td className={BREAKDOWN_CELL} data-label="Hits × casts">
                         {entry.hits}×{entry.casts}
                       </td>
-                      <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
-                        {fighter.stats.critRatePct.toFixed(1)}% /{' '}
-                        {fighter.stats.critDmgPct.toFixed(0)}%
+                      <td className={BREAKDOWN_CELL} data-label="Crit rate / DMG">
+                        {damage.critRatePct.toFixed(1)}% /{' '}
+                        {(damage.critMult * 100).toFixed(1)}%
                       </td>
-                      <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                      <td className={BREAKDOWN_CELL} data-label="DEF / RES">
                         {(damage.defAmend * 100).toFixed(1)}% /{' '}
                         {(damage.erAmend * 100).toFixed(1)}%
                       </td>
-                      <td className="px-2 py-2 text-right text-xs font-bold tabular-nums text-amber-700">
-                        {formatNumber(damage.expectedDamage)}
+                      <td className={cn(BREAKDOWN_CELL, 'font-bold text-amber-700 dark:text-amber-400')} data-label="Expected">
+                        <details className="lg:whitespace-nowrap">
+                          <summary className="cursor-pointer rounded py-1 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-teal-500/70">
+                            {formatNumber(damage.expectedDamage)}
+                          </summary>
+                          <dl className="grid gap-x-2 py-1 font-medium text-slate-700 lg:grid-cols-2 dark:text-slate-300">
+                            <dt>Non-crit</dt><dd>{formatNumber(damage.nonCritDamage)}</dd>
+                            <dt>Crit</dt><dd>{formatNumber(damage.critDamage)}</dd>
+                          </dl>
+                        </details>
                       </td>
-                      <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                      <td className={BREAKDOWN_CELL} data-label="Share">
                         {share.toFixed(1)}%
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
-              <tfoot>
+              <tfoot className="max-lg:hidden">
                 <tr className="border-t border-border bg-surface-subtle">
                   <td
                     colSpan={7}
@@ -2649,7 +2631,7 @@ export function TheoreticalDamageCalculator({
                     {formatNumber(totalExpected)}
                   </td>
                   <td className="px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400">
-                    100%
+                    {totalExpected > 0 ? '100%' : '0%'}
                   </td>
                 </tr>
               </tfoot>
@@ -2979,6 +2961,7 @@ export function TheoreticalDamageCalculator({
           </div>
         )}
       </div>
+      </section>
     </section>
   );
 }

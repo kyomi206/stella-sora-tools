@@ -8,6 +8,7 @@ import { Search, ChevronDown, Check, X } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { getTrekkerImageUrl } from '@/lib/wikitide';
+import { matchesTrekkerName } from '@/lib/trekker-search';
 import { RarityStars } from '@/components/ui/rarity-stars';
 
 interface FilterOption {
@@ -241,14 +242,9 @@ export function TrekkersClient() {
   };
 
   const filteredCharacters = useMemo(() => {
-    const q = search.trim().toLowerCase();
     return charList.filter((char) => {
       const lore = loreMap[String(char.id)];
-      const matchSearch =
-        !q ||
-        char.name.EN.toLowerCase().includes(q) ||
-        (char.name.JP && char.name.JP.includes(search.trim())) ||
-        (char.name.CN && char.name.CN.includes(search.trim()));
+      const matchSearch = matchesTrekkerName(char.name, search);
       const matchElement =
         selectedElements.length === 0 || selectedElements.includes(char.element);
       const matchStyle =
@@ -307,30 +303,31 @@ export function TrekkersClient() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto px-4 py-6">
-      {/* Header */}
-      <div className="flex flex-col gap-2 border-b border-border-subtle pb-5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+    <div className="flex flex-col gap-3 max-w-5xl mx-auto px-4 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border">
+        <h1 className="bg-[var(--color-navy)] py-2 pl-3 pr-7 text-base font-bold text-white sm:text-xl [clip-path:polygon(0_0,100%_0,calc(100%-10px)_100%,0_100%)]">
           Trekker Encyclopedia
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600">
-          Browse all playable Trekkers in Stella Sora. Click any Trekker card to view their detailed profile, skills, and information.
-        </p>
-      </div>
+        <output className="text-xs text-slate-700 tabular-nums">
+          <strong className="text-slate-900">{filteredCharacters.length}</strong> Trekkers
+        </output>
+      </header>
 
       {/* Filter and Search Bar */}
-      <div className="relative z-30 p-4 game-card celestial-card overflow-visible flex flex-col gap-3">
+      <div className="relative z-30 p-2.5 rounded-lg celestial-card overflow-visible flex flex-col gap-2">
         <div className="relative">
           <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" aria-hidden="true" />
           <input
             type="text"
             placeholder="Search Trekkers by name…"
             aria-label="Search Trekkers by name"
+            aria-describedby="trekker-search-languages"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             suppressHydrationWarning
             className="w-full pl-9 pr-4 py-2 rounded-lg bg-base border border-border-subtle text-xs sm:text-sm text-slate-900 placeholder-slate-500 focus-visible:ring-2 focus-visible:ring-amber-400 focus:outline-none transition-colors"
           />
+          <span id="trekker-search-languages" className="sr-only">Search in English, Japanese, or Chinese.</span>
         </div>
 
         <div ref={dropdownContainerRef} className="flex flex-wrap items-center gap-2 text-xs">
@@ -400,10 +397,7 @@ export function TrekkersClient() {
             activeClass={ACTIVE_CHIP_STYLE}
             inactiveClass={INACTIVE_CHIP_STYLE}
           />
-        </div>
-
-        {hasActiveFilters && (
-          <div>
+          {hasActiveFilters && (
             <button
               type="button"
               onClick={handleClearFilters}
@@ -412,24 +406,8 @@ export function TrekkersClient() {
               <X className="size-3.5" aria-hidden="true" />
               <span>Clear Filters</span>
             </button>
-          </div>
-        )}
-      </div>
-
-      {/* Results Count */}
-      <div className="text-xs text-slate-600 flex items-center justify-between">
-        <span>
-          Showing <strong className="text-slate-900">{filteredCharacters.length}</strong> Trekkers
-        </span>
-        {hasActiveFilters && (
-          <button
-            type="button"
-            onClick={handleClearFilters}
-            className="text-amber-600 hover:text-amber-700 text-xs font-medium cursor-pointer transition-colors"
-          >
-            Clear all filters
-          </button>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Trekkers Grid or Empty State */}
@@ -463,90 +441,88 @@ export function TrekkersClient() {
                 title={`View ${char.name.EN} details`}
                 aria-label={`${char.name.EN}, ${char.star}-Star ${char.element} ${char.class}`}
                 className={cn(
-                  'group relative w-full aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface-card border select-none transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg block press-feedback focus-visible:ring-2 focus-visible:ring-amber-400',
+                  'group flex min-w-0 flex-col rounded-lg overflow-hidden bg-surface-card select-none transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg press-feedback focus-visible:ring-2 focus-visible:ring-amber-400',
                   'cursor-pointer hover:border-border-hover',
                   isFiveStar
                     ? 'border-2 border-purple-400/40 shadow-md shadow-purple-500/10'
                     : 'border-2 border-border-subtle'
                 )}
               >
-                {/* Top Accent Line for 5-star vs 4-star */}
-                <div
-                  className={cn(
-                    'absolute inset-x-0 top-0 h-0.5 z-20',
-                    isFiveStar
-                      ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
-                      : 'bg-[#fde047]'
-                  )}
-                />
-
-                {/* Top Dark Gradient Overlay */}
-                <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/60 via-black/20 to-transparent pointer-events-none z-10" />
-
-                {/* Top-Left Element Badge */}
-                <div className="absolute top-0.5 left-0.5 z-20 pointer-events-none">
-                  <img
-                    src={`/ss-element/${char.element}.webp`}
-                    alt={char.element}
-                    width={34}
-                    height={34}
-                    className="size-8 sm:size-8.5 object-contain drop-shadow-md"
-                  />
-                </div>
-
-                {/* Top-Right Slanted Role Banner + Dark Navy Attack Type Box: High visibility */}
-                <div className="absolute top-0 right-0 z-20 flex items-stretch h-5.5 shadow-sm pointer-events-none">
+                <div className="relative isolate aspect-[4/4.5] overflow-hidden bg-surface-subtle">
+                  {/* Top Accent Line for 5-star vs 4-star */}
                   <div
                     className={cn(
-                      'flex items-center px-2 text-[10px] font-bold tracking-tight text-white',
-                      '[clip-path:polygon(7px_0%,100%_0%,100%_100%,0%_100%)] pl-2.5',
-                      roleMeta.badgeBg
+                      'absolute inset-x-0 top-0 h-0.5 z-20',
+                      isFiveStar
+                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
+                        : 'bg-[#fde047]'
                     )}
-                  >
-                    {char.class}
-                  </div>
-                  <div className="bg-[#0f172a] px-1.5 flex items-center justify-center border-l border-white/20">
+                  />
+
+                  {/* Top Dark Gradient Overlay */}
+                  <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/60 via-black/20 to-transparent pointer-events-none z-10" />
+
+                  {/* Top-Left Element Badge */}
+                  <div className="absolute top-0.5 left-0.5 z-20 pointer-events-none">
                     <img
-                      src={`/ss-class/${char.attackType}.png`}
-                      alt={char.attackType}
-                      width={14}
-                      height={14}
-                      className="size-3.5 object-contain filter brightness-0 invert drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]"
+                      src={`/ss-element/${char.element}.webp`}
+                      alt={char.element}
+                      width={34}
+                      height={34}
+                      className="size-8 sm:size-8.5 object-contain drop-shadow-md"
                     />
                   </div>
+
+                  {/* Top-Right Slanted Role Banner + Dark Navy Attack Type Box: High visibility */}
+                  <div className="absolute top-0 right-0 z-20 flex items-stretch h-5.5 shadow-sm pointer-events-none">
+                    <div
+                      className={cn(
+                        'flex items-center px-2 text-[10px] font-bold tracking-tight text-white',
+                        '[clip-path:polygon(7px_0%,100%_0%,100%_100%,0%_100%)] pl-2.5',
+                        roleMeta.badgeBg
+                      )}
+                    >
+                      {char.class}
+                    </div>
+                    <div className="bg-[#0f172a] px-1.5 flex items-center justify-center border-l border-white/20">
+                      <img
+                        src={`/ss-class/${char.attackType}.png`}
+                        alt={char.attackType}
+                        width={14}
+                        height={14}
+                        className="size-3.5 object-contain filter brightness-0 invert drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Character Bust Artwork */}
+                  <img
+                    src={getTrekkerImageUrl(char.id)}
+                    alt={char.name.EN}
+                    width={200}
+                    height={260}
+                    loading={index >= 8 ? 'lazy' : undefined}
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
+                  />
+
+                  <div className="absolute bottom-2 left-2 z-20 pointer-events-none drop-shadow-sm">
+                    <RarityStars count={char.star || 4} size="sm" />
+                  </div>
+
+                  {/* Bottom Horizontal Bar: 5-Star Rainbow/Purple vs 4-Star Yellow/Gold */}
+                  <div
+                    className={cn(
+                      'absolute inset-x-0 bottom-0 h-1.5 z-20',
+                      isFiveStar
+                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
+                        : 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
+                    )}
+                  />
                 </div>
-
-                {/* Character Bust Artwork */}
-                <img
-                  src={getTrekkerImageUrl(char.id)}
-                  alt={char.name.EN}
-                  width={200}
-                  height={260}
-                  loading={index >= 8 ? 'lazy' : undefined}
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
-                />
-
-                {/* Bottom Dark Gradient Fade */}
-                <div className="absolute inset-x-0 bottom-1.5 h-12 bg-gradient-to-t from-black/90 via-black/60 to-transparent pointer-events-none z-10" />
-
-                {/* Character Name & Stars at Bottom */}
-                <div className="absolute bottom-2 inset-x-1.5 z-20 flex items-center justify-between gap-1 pointer-events-none">
-                  <span className="font-bold text-xs sm:text-sm text-white tracking-tight drop-shadow truncate">
-                    {char.name.EN}
-                  </span>
-                  <RarityStars count={char.star || 4} size="sm" />
-                </div>
-
-                {/* Bottom Horizontal Bar: 5-Star Rainbow/Purple vs 4-Star Yellow/Gold */}
-                <div
-                  className={cn(
-                    'absolute inset-x-0 bottom-0 h-1.5 z-20',
-                    isFiveStar
-                      ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
-                      : 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
-                  )}
-                />
+                <span className="flex flex-1 items-center px-2.5 py-2 text-sm font-bold leading-tight text-slate-900 wrap-anywhere">
+                  {char.name.EN}
+                </span>
               </Link>
             );
           })}

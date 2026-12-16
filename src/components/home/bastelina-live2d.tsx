@@ -12,11 +12,12 @@ export function BastelinaLive2D() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const lastMotionRef = useRef<string>('');
   const lastInteractTimeRef = useRef<number>(0);
 
-  // Initialize saved minimize state from localStorage
+  // Match lg:block so the hidden phone layout never loads or runs WebGL.
   useEffect(() => {
     try {
       const saved = localStorage.getItem('sstt_bastelina_minimized');
@@ -26,6 +27,11 @@ export function BastelinaLive2D() {
     } catch {
       // localStorage may fail in private mode
     }
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const syncViewport = () => setIsDesktop(desktop.matches);
+    syncViewport();
+    desktop.addEventListener('change', syncViewport);
+    return () => desktop.removeEventListener('change', syncViewport);
   }, []);
 
   // Trigger a random interaction motion (ChatA..ChatE)
@@ -94,7 +100,10 @@ export function BastelinaLive2D() {
 
   // Load Live2D Model
   useEffect(() => {
-    if (isMinimized) return;
+    if (!isDesktop || isMinimized || loadError) {
+      setIsLoaded(false);
+      return;
+    }
 
     let isMounted = true;
     let l2d: any = null;
@@ -146,10 +155,11 @@ export function BastelinaLive2D() {
             (window as any).__sstt_bastelina = l2d;
           }
 
+          let modelReady = false;
           l2d.on('loaded', () => {
             if (!isMounted) return;
+            modelReady = true;
             setIsLoaded(true);
-            setLoadError(false);
             disableMouseTracking(l2d);
 
             // Greet user with a random interaction when switching to Home
@@ -165,6 +175,9 @@ export function BastelinaLive2D() {
             scale: 1.38,
             position: [0.22, -0.415],
             logLevel: 'warn',
+          }).then(() => {
+            // The loader can resolve without a loaded event on fetch or WebGL failure.
+            if (isMounted && !modelReady) setLoadError(true);
           }).catch((err: any) => {
             console.error('[Bastelina] Failed to load model:', err);
             if (isMounted) setLoadError(true);
@@ -206,7 +219,7 @@ export function BastelinaLive2D() {
         delete (window as any).__sstt_bastelina;
       }
     };
-  }, [isMinimized]);
+  }, [isDesktop, isMinimized, loadError]);
 
   const toggleMinimize = (minimized: boolean) => {
     setIsMinimized(minimized);
@@ -219,74 +232,46 @@ export function BastelinaLive2D() {
     return null;
   }
 
-  // Minimized Floating Pill Mode
-  if (isMinimized) {
-    return (
-      <div className="fixed bottom-4 right-4 z-20 hidden lg:block">
-        <button
-          type="button"
-          onClick={() => toggleMinimize(false)}
-          className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-border hover:border-border-hover transition-[opacity,transform,background-color,border-color] duration-200 text-xs font-medium text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-          title="Show Bastelina"
-        >
-          <div className="size-6 rounded-full overflow-hidden bg-surface-subtle border border-border flex-shrink-0">
-            <img src="/bastelina.png" alt="Bastelina" className="size-full object-contain" />
-          </div>
-          <span>Show Bastelina</span>
-        </button>
-      </div>
-    );
-  }
-
+  const toggleLabel = isMinimized ? 'Show Bastelina' : 'Minimize Bastelina';
   return (
     <aside
       aria-label="Bastelina Mascot"
-      className="fixed bottom-0 -right-6 2xl:-right-2 z-20 pointer-events-none select-none hidden lg:block group"
+      data-home-mascot={isMinimized ? 'minimized' : 'open'}
+      className={isMinimized
+        ? 'pointer-events-none fixed bottom-4 right-4 z-10 hidden lg:block'
+        : 'sstt-home-mascot group pointer-events-none fixed bottom-0 z-10 hidden select-none lg:block'}
     >
-      <div className="relative flex flex-col items-center">
-        {/* Floating Minimize Button (Appears on Hover) */}
-        <div className="pointer-events-auto absolute top-6 right-4 z-30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
+      {/* Keep a single toggle mounted so keyboard focus survives both actions. */}
+      <button
+        type="button"
+        onClick={() => toggleMinimize(!isMinimized)}
+        aria-label={toggleLabel}
+        aria-expanded={!isMinimized}
+        title={toggleLabel}
+        className={`flex items-center gap-2 rounded-full bg-surface-card border border-border hover:border-border-hover text-xs font-medium text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+          isMinimized ? 'pointer-events-auto px-3 py-1.5' : 'pointer-events-auto absolute top-[13%] right-8 z-10 p-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100'
+        }`}
+      >
+        {isMinimized ? (
+          <>
+            <img src="/bastelina.png" alt="" className="size-6 rounded-full object-contain" />
+            {toggleLabel}
+          </>
+        ) : <X className="size-3.5" aria-hidden="true" />}
+      </button>
+      {!isMinimized && (
+        <div className={`relative aspect-[7/12] transition-opacity motion-reduce:transition-none ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+          <canvas ref={canvasRef} aria-hidden="true" className="block size-full" />
           <button
             type="button"
-            onClick={() => toggleMinimize(true)}
-            className="p-1.5 rounded-full bg-surface-card border border-border text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            title="Minimize"
-            aria-label="Minimize Bastelina"
-          >
-            <X className="size-3.5" aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Live2D Canvas (Non-blocking, isolated GPU layer, passes clicks through) */}
-        <div
-          className={`relative pointer-events-none transition-opacity duration-500 transform-gpu ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ transform: 'translateZ(0)' }}
-        >
-          <canvas
-            ref={canvasRef}
-            className="pointer-events-none w-[420px] h-[720px] 2xl:w-[480px] 2xl:h-[780px] object-contain"
-            style={{ width: '420px', height: '720px' }}
-          />
-
-          {/* Narrow Hit-Box strictly over Bastelina's Figure */}
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => playRandomInteractionRef.current(600)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                playRandomInteractionRef.current(600);
-              }
-            }}
+            disabled={!isLoaded}
+            onClick={() => playRandomInteraction(600)}
             aria-label="Interact with Bastelina"
-            className="pointer-events-auto absolute bottom-0 right-2 w-[180px] 2xl:w-[210px] h-[640px] 2xl:h-[700px] cursor-pointer rounded-t-[80px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             title="Click to interact with Bastelina"
+            className="absolute top-[24%] right-[15%] bottom-[10%] w-[35%] rounded-full enabled:pointer-events-auto enabled:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           />
         </div>
-      </div>
+      )}
     </aside>
   );
 }

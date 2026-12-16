@@ -43,3 +43,31 @@ test('getDataminedUnreleasedTrekkers returns unreleased character list', () => {
   assert.ok(unreleased.length > 0);
   assert.ok(unreleased.every((u) => u.displayName.startsWith('Upcoming Trekker')));
 });
+
+test('Version 2.2 keeps event play, reward exchange and recruitment deadlines separate', () => {
+  const items = new Map(getMergedRoadmapItems().map((item) => [item.id, item]));
+  const get = (id: string) => {
+    const item = items.get(id);
+    assert.ok(item, id);
+    return item;
+  };
+  const activeAt = (id: string, timestamp: string) => {
+    const item = get(id);
+    const now = Date.parse(timestamp);
+    return Date.parse(item.startDate) <= now && now <= Date.parse(item.endDate);
+  };
+
+  // Dec 18, 03:00 UTC+07: the playable event ends as Urgent Bounty starts.
+  const reset = '2026-12-18T03:00:00+07:00';
+  assert.equal(activeAt('event-riot-of-blooms-dec26', '2026-12-18T02:59:59+07:00'), true);
+  assert.equal(activeAt('event-riot-of-blooms-dec26', reset), false);
+  assert.equal(activeAt('event-urgent-bounty-dec26', reset), true);
+  assert.equal(activeAt('event-sweetness-brewing-shop-dec26', reset), true);
+  assert.equal(activeAt('banner-gacha-11114', reset), true);
+  assert.equal(activeAt('banner-gacha-11114', '2026-12-18T10:00:00+07:00'), false);
+
+  for (const id of ['event-sweetness-brewing-shop-dec26', 'banner-gacha-10121', 'banner-gacha-20121']) {
+    assert.equal(activeAt(id, '2026-12-22T09:59:59+07:00'), true);
+    assert.equal(activeAt(id, '2026-12-22T10:00:00+07:00'), false);
+  }
+});

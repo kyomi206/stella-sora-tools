@@ -97,6 +97,11 @@ export function resolveFeedbackFromPath(raw: string | null | undefined): {
   };
 }
 
+export function getFeedbackHref(pathname: string): string {
+  const { exactPath } = resolveFeedbackFromPath(pathname);
+  return exactPath && exactPath !== '/' ? `/feedback?from=${encodeURIComponent(exactPath)}` : '/feedback';
+}
+
 export function validateFeedbackInput(raw: unknown): FeedbackValidationResult {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return { ok: false, error: 'Invalid request body.' };
