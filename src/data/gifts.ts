@@ -385,3 +385,24 @@ export function getCharacterFavoriteFamilies(characterId: number): GiftFamily[] 
   }
   return families;
 }
+
+// Use the strongest favorite for bulk EXP, then the smallest favorite that covers
+// the last gap. This keeps the number of added gifts as low as possible.
+export function getFavoriteGiftTopUp(characterId: number, remainingExp: number): Record<string, number> {
+  if (remainingExp <= 0) return {};
+  const favorites = STELLA_SORA_GIFTS
+    .filter((gift) => isGiftLovedBy(gift, characterId))
+    .map((gift) => ({ id: gift.id, exp: getGiftEffectiveExp(gift, characterId) }));
+  if (favorites.length === 0) return {};
+
+  const strongest = favorites.reduce((best, gift) => gift.exp > best.exp ? gift : best);
+  const bulkCount = Math.ceil(remainingExp / strongest.exp) - 1;
+  const lastGap = remainingExp - bulkCount * strongest.exp;
+  const last = favorites.reduce(
+    (best, gift) => gift.exp >= lastGap && gift.exp < best.exp ? gift : best,
+    strongest,
+  );
+  const additions: Record<string, number> = bulkCount > 0 ? { [strongest.id]: bulkCount } : {};
+  additions[last.id] = (additions[last.id] ?? 0) + 1;
+  return additions;
+}

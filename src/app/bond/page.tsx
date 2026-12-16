@@ -34,7 +34,7 @@ export default function BondCalculatorPage() {
           featureList: [
             'Current-to-target Affinity level EXP calculation',
             'Loved (+50% EXP), Neutral, and Disliked gift preference matching per Trekker',
-            'One-click optimal gift allocation auto-fill',
+            'One-click favorite gift top-up that keeps existing selections',
             'Daily 10 gifts/day Heartlink mail days planner',
           ],
         },

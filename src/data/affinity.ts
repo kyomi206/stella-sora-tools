@@ -1,4 +1,4 @@
-import { AffinityLevelData } from '@/types';
+import type { AffinityLevelData } from '@/types';
 
 export const AFFINITY_EXP_TABLE: AffinityLevelData[] = [
   { level: 1, needExp: 100, totalExpToLevel: 100, isKey: false, stage: 1 },
@@ -149,6 +149,11 @@ export function calculateAffinityReq(
     neededExp,
     isAlreadyReached: currentTotal >= targetTotal,
   };
+}
+
+export function getAffinityProgress(providedExp: number, neededExp: number): number {
+  if (providedExp >= neededExp) return 100;
+  return Math.min(99, Math.round((providedExp / neededExp) * 100));
 }
 
 export function optimizeGifts(

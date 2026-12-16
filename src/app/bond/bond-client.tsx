@@ -1,155 +1,31 @@
 'use client';
 
-import { useState, useMemo, useEffect, Suspense, type Dispatch, type SetStateAction } from 'react';
+import { Suspense, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { useSearchParams } from 'next/navigation';
 import charactersData from '@/data/characters.json';
-import { SSCharacter } from '@/types';
-import { calculateAffinityReq } from '@/data/affinity';
-import {
-  STELLA_SORA_GIFTS,
-  GiftAffinityMood,
-  isGiftLovedBy,
-  getGiftAffinityMood,
-  getGiftEffectiveExp,
-} from '@/data/gifts';
-import { TrekkerSelector } from '@/components/calculator/trekker-selector';
-import {
-  Heart,
-  RotateCcw,
-  Star,
-  Trash2,
-  Minus,
-  Plus,
-} from 'lucide-react';
+import type { SSCharacter } from '@/types';
+import { calculateAffinityReq, getAffinityProgress, getCumulativeExp } from '@/data/affinity';
+import { STELLA_SORA_GIFTS, GIFT_FAMILIES, getCharacterFavoriteFamilies, isGiftLovedBy, getGiftEffectiveExp, getFavoriteGiftTopUp } from '@/data/gifts';
+import { TrekkerPickerModal } from '@/components/builder/trekker-picker-modal';
+import { RarityStars } from '@/components/ui/rarity-stars';
 import { cn } from '@/lib/utils';
+import { getTrekkerImageUrl } from '@/lib/wikitide';
+import { BondGiftGrid } from './bond-gift-grid';
+import './bond.css';
 
-type RarityTier = 3 | 4 | 5;
+const LEVELS = Array.from({ length: 99 }, (_, index) => index + 1);
+const MILESTONES = [5, 10, 20, 30, 50, 70, 99];
+const FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'favorites', label: 'Favorites' },
+  { value: 5, label: '5-Star Exquisite Gift' },
+  { value: 4, label: '4-Star Rare Gift' },
+  { value: 3, label: '3-Star Common Gift' },
+] as const;
 
-const rarityTheme: Record<
-  RarityTier,
-  {
-    label: string;
-    shortLabel: string;
-    cardBorder: string;
-    cardBg: string;
-    badgeStyle: string;
-    titleColor: string;
-    totalExpColor: string;
-    fillBtnStyle: string;
-    inputFocus: string;
-  }
-> = {
-  5: {
-    label: 'Exquisite Gift',
-    shortLabel: 'EXQ',
-    cardBorder: 'border-purple-500/35 hover:border-purple-500/60',
-    cardBg: 'bg-purple-50',
-    badgeStyle: 'bg-purple-500/20 text-purple-700 border-purple-500/40',
-    titleColor: 'text-purple-700',
-    totalExpColor: 'text-purple-700',
-    fillBtnStyle: 'border-purple-500/40 bg-purple-500/15 hover:bg-purple-500/25 text-purple-700',
-    inputFocus: 'focus:border-purple-500',
-  },
-  4: {
-    label: 'Rare Gift',
-    shortLabel: 'RAR',
-    cardBorder: 'border-amber-500/30 hover:border-amber-500/50',
-    cardBg: 'bg-amber-50',
-    badgeStyle: 'bg-amber-500/20 text-amber-700 border-amber-500/40',
-    titleColor: 'text-amber-700',
-    totalExpColor: 'text-amber-700',
-    fillBtnStyle: 'border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-700',
-    inputFocus: 'focus:border-amber-500',
-  },
-  3: {
-    label: 'Common Gift',
-    shortLabel: 'COM',
-    cardBorder: 'border-sky-500/30 hover:border-sky-500/50',
-    cardBg: 'bg-sky-50',
-    badgeStyle: 'bg-sky-500/20 text-sky-700 border-sky-500/40',
-    titleColor: 'text-sky-700',
-    totalExpColor: 'text-sky-700',
-    fillBtnStyle: 'border-sky-500/40 bg-sky-500/15 hover:bg-sky-500/25 text-sky-700',
-    inputFocus: 'focus:border-sky-500',
-  },
-};
-
-function AffinityMoodFace({ mood }: { mood: GiftAffinityMood }) {
-  if (mood === 'loved') {
-    return (
-      <div
-        className="size-4 sm:size-4.5 rounded-full bg-amber-400 border border-amber-500 shadow-sm flex items-center justify-center shrink-0 select-none ring-1 ring-black/40"
-        title="Loved Gift (+50% Affinity EXP)"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          className="size-2.5 sm:size-3 text-slate-950"
-          strokeWidth="2.2"
-          stroke="currentColor"
-          aria-hidden="true"
-        >
-          {/* Joyful curved eyes */}
-          <path d="M7 9C7.5 7.5 9.5 7.5 10 9" strokeLinecap="round" />
-          <path d="M14 9C14.5 7.5 16.5 7.5 17 9" strokeLinecap="round" />
-          {/* Big happy smile */}
-          <path
-            d="M7.5 13C8.5 17 15.5 17 16.5 13"
-            fill="currentColor"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-    );
-  }
-
-  if (mood === 'disliked') {
-    return (
-      <div
-        className="size-4 sm:size-4.5 rounded-full bg-slate-400 border border-slate-500 shadow-sm flex items-center justify-center shrink-0 select-none ring-1 ring-black/40"
-        title="Disliked Gift (-20% Affinity EXP)"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          className="size-2.5 sm:size-3 text-slate-950"
-          strokeWidth="2.2"
-          stroke="currentColor"
-          aria-hidden="true"
-        >
-          {/* Dot eyes */}
-          <circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none" />
-          <circle cx="16" cy="10" r="1.3" fill="currentColor" stroke="none" />
-          {/* Straight flat mouth */}
-          <line x1="8" y1="15" x2="16" y2="15" strokeLinecap="round" />
-        </svg>
-      </div>
-    );
-  }
-
-  // Neutral (Green face)
-  return (
-    <div
-      className="size-4 sm:size-4.5 rounded-full bg-emerald-400 border border-emerald-500 shadow-sm flex items-center justify-center shrink-0 select-none ring-1 ring-black/40"
-      title="Neutral Gift (Standard 1x EXP)"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        className="size-2.5 sm:size-3 text-slate-950"
-        strokeWidth="2.2"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        {/* Dot eyes */}
-        <circle cx="8" cy="9.5" r="1.3" fill="currentColor" stroke="none" />
-        <circle cx="16" cy="9.5" r="1.3" fill="currentColor" stroke="none" />
-        {/* Gentle pleasant smile */}
-        <path d="M8 14C9.5 16 14.5 16 16 14" strokeLinecap="round" />
-      </svg>
-    </div>
-  );
-}
+const panelClass = 'min-w-0 rounded-2xl border border-border bg-surface-card p-3.5 sm:p-4';
+const fieldClass = 'mt-1 block min-h-10 w-full min-w-0 rounded-lg border border-border bg-surface-subtle px-2 text-sm text-foreground tabular-nums focus-visible:ring-2 focus-visible:ring-amber-400';
+const buttonClass = 'min-h-9 rounded-lg border border-border bg-surface-subtle px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400';
 
 function BondQuerySync({
   characters,
@@ -176,8 +52,15 @@ export function BondClient() {
 
   const [selectedCharId, setSelectedCharId] = useState<number>(charList[0]?.id || 103);
   const [currentLevel, setCurrentLevel] = useState<number>(1);
-  const currentExp = 0;
   const [targetLevel, setTargetLevel] = useState<number>(20);
+  const [currentExp, setCurrentExp] = useState<number | ''>('');
+  const maxCurrentExp = getCumulativeExp(currentLevel + 1) - getCumulativeExp(currentLevel) - 1;
+  const changeCurrentLevel = (level: number) => {
+    if (level === currentLevel) return;
+    setCurrentLevel(level);
+    setCurrentExp('');
+    if (level >= targetLevel) setTargetLevel(level + 1);
+  };
 
   // Filter tab for the gifts list
   const [giftFilter, setGiftFilter] = useState<'all' | 'favorites' | 5 | 4 | 3>('all');
@@ -189,7 +72,7 @@ export function BondClient() {
 
   // Calculation results
   const expStats = useMemo(() => {
-    return calculateAffinityReq(currentLevel, currentExp, targetLevel);
+    return calculateAffinityReq(currentLevel, currentExp || 0, targetLevel);
   }, [currentLevel, currentExp, targetLevel]);
 
   const favoriteGifts = useMemo(() => {
@@ -209,10 +92,7 @@ export function BondClient() {
   const overflowExp = Math.max(0, totalExpProvided - expStats.neededExp);
   const remainingExp = Math.max(0, expStats.neededExp - totalExpProvided);
 
-  const progressPct = useMemo(() => {
-    if (expStats.neededExp <= 0) return 100;
-    return Math.min(100, Math.round((totalExpProvided / expStats.neededExp) * 100));
-  }, [totalExpProvided, expStats.neededExp]);
+  const progressPct = getAffinityProgress(totalExpProvided, expStats.neededExp);
 
   const totalGiftsCount = useMemo(() => {
     return Object.values(giftCounts).reduce((sum, c) => sum + (c || 0), 0);
@@ -229,26 +109,24 @@ export function BondClient() {
     }));
   };
 
+  const canFillFavorites = remainingExp > 0 && favoriteGifts.length > 0;
   const autoFillFavorites = () => {
-    if (favoriteGifts.length === 0 || expStats.neededExp <= 0) return;
-    let accumulated = 0;
-    const newCounts: Record<string, number> = {};
-    for (const gift of favoriteGifts) {
-      const exp = getGiftEffectiveExp(gift, selectedChar.id);
-      const needed = Math.max(0, expStats.neededExp - accumulated);
-      if (needed <= 0) break;
-      const count = Math.ceil(needed / exp);
-      newCounts[gift.id] = count;
-      accumulated += count * exp;
-      break;
-    }
-    setGiftCounts(newCounts);
+    if (!canFillFavorites) return;
+    const additions = getFavoriteGiftTopUp(selectedChar.id, remainingExp);
+    setGiftCounts((prev) => {
+      const next = { ...prev };
+      for (const [id, amount] of Object.entries(additions)) {
+        next[id] = (next[id] ?? 0) + amount;
+      }
+      return next;
+    });
+
   };
 
   // Filtered gifts to display
   const displayedGifts = useMemo(() => {
     if (giftFilter === 'favorites') {
-      return favoriteGifts.length > 0 ? favoriteGifts : STELLA_SORA_GIFTS;
+      return favoriteGifts;
     }
     if (giftFilter === 'all') {
       return STELLA_SORA_GIFTS;
@@ -256,416 +134,194 @@ export function BondClient() {
     return STELLA_SORA_GIFTS.filter((g) => g.rarity === giftFilter);
   }, [giftFilter, favoriteGifts]);
 
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const favoriteFamilies = getCharacterFavoriteFamilies(selectedChar.id).map((family) => GIFT_FAMILIES[family].label);
+  const selectedGifts = STELLA_SORA_GIFTS.filter((gift) => giftCounts[gift.id] > 0);
+  const { neededExp } = expStats;
+  const targetMet = remainingExp === 0;
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 text-foreground">
+    <div className="mx-auto w-full max-w-7xl px-3.5 py-4 text-foreground sm:px-6 sm:py-6">
       <Suspense fallback={null}>
         <BondQuerySync characters={characters} setSelectedCharId={setSelectedCharId} />
       </Suspense>
-      {/* Top Banner / Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border-subtle pb-5">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Affinity Calculator
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600">
-            Calculate the exact Affinity EXP required to level up your Trekkers' affinity level and customize gift allocations.
-          </p>
+      <header className="mb-3.5 sm:mb-5">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Affinity Calculator</h1>
+        <p className="mt-1 text-xs text-slate-600 sm:text-sm">Plan the gifts you’ll send to reach your target.</p>
+      </header>
+
+      <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(15.5rem,1fr)_minmax(0,2fr)] lg:gap-4">
+        <div className="grid min-w-0 gap-3">
+          <section aria-label="Selected Trekker" className={cn(panelClass, 'flex min-w-0 items-center gap-2.5 p-2.5 lg:grid lg:grid-cols-[minmax(4rem,.8fr)_minmax(0,1fr)] lg:gap-3')}>
+            <img
+              src={getTrekkerImageUrl(selectedChar.id)}
+              alt=""
+              width={96}
+              height={118}
+              className="size-12 shrink-0 rounded-full border border-amber-400 bg-surface-subtle object-cover object-[center_22%] lg:row-span-2 lg:h-auto lg:w-full lg:aspect-[4/5] lg:rounded-xl lg:object-top"
+            />
+            <div className="min-w-0 flex-1 lg:self-end">
+              <h2 className="text-base font-bold leading-tight lg:text-xl">{selectedChar.name.EN}</h2>
+              {favoriteFamilies.length > 0 ? (
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-600 sm:text-xs">
+                  Loves {favoriteFamilies.join(' · ')}<br />
+                  <strong className="bond-positive">+50% Affinity EXP</strong>
+                </p>
+              ) : (
+                <p className="mt-0.5 text-xs text-slate-600">No favorite gifts listed.</p>
+              )}
+            </div>
+            <button type="button" className={cn(buttonClass, 'shrink-0 lg:col-start-2 lg:self-start lg:justify-self-start')} onClick={() => setPickerOpen(true)}>
+              Switch Trekker
+            </button>
+          </section>
+
+          <section aria-labelledby="bond-milestone" className={panelClass}>
+            <h2 id="bond-milestone" className="text-sm font-bold">Affinity Milestone</h2>
+            <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] gap-1.5 sm:gap-2">
+              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+                Current level
+                <select aria-label="Current level" className={fieldClass} value={currentLevel} onChange={(event) => changeCurrentLevel(Number(event.target.value))}>
+                  {LEVELS.slice(0, -1).map((level) => <option key={level} value={level}>{level}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+                Target level
+                <select aria-label="Target level" className={fieldClass} value={targetLevel} onChange={(event) => setTargetLevel(Number(event.target.value))}>
+                  {LEVELS.slice(currentLevel).map((level) => <option key={level} value={level}>{level}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+                <span>EXP earned <span className="hidden min-[390px]:inline">at Lv. {currentLevel}</span></span>
+                <input
+                  aria-label={`EXP earned at Lv. ${currentLevel}`}
+                  className={fieldClass}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={maxCurrentExp}
+                  title={`Up to ${maxCurrentExp.toLocaleString()} EXP at this level`}
+                  placeholder="0"
+                  value={currentExp}
+                  onChange={(event) => {
+                    const value = event.currentTarget.valueAsNumber;
+                    setCurrentExp(Number.isFinite(value) ? Math.min(maxCurrentExp, Math.max(0, Math.floor(value))) : '');
+                  }}
+                />
+              </label>
+            </div>
+            <div role="group" aria-label="Quick milestone targets" className="mt-2.5 flex flex-wrap gap-1">
+              {MILESTONES.map((level) => (
+                <button key={level} type="button" disabled={level <= currentLevel} aria-pressed={level === targetLevel}
+                  onClick={() => setTargetLevel(level)}
+                  className={cn(buttonClass, 'min-h-7 px-1.5 py-1 disabled:opacity-40', level === targetLevel && 'border-amber-500/70 bg-amber-500/20')}
+                >Lv. {level}</button>
+              ))}
+            </div>
+          </section>
         </div>
-      </div>
 
-      {/* Main Grid: 5 cols left (Trekker & Level Steppers), 7 cols right (Progress & Gifts Window) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Columns: Trekker Card & Milestone Stepper */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
-          {/* Trekker Selector Showcase Card */}
-          <TrekkerSelector
-            selectedId={String(selectedCharId)}
-            onSelect={(id) => setSelectedCharId(Number(id))}
-          />
+        <div className="grid min-w-0 gap-3">
+          <section aria-labelledby="bond-results" className={cn(panelClass, targetMet ? 'border-t-emerald-500/70 border-t-2' : 'border-t-teal-500/60 border-t-2')}>
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <h2 id="bond-results" className="text-sm font-bold">Affinity EXP</h2>
+              {targetMet && <span role="status" className="rounded-full border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold bond-positive">Target Met</span>}
+            </div>
+            <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
+              <strong className="text-2xl font-bold tracking-tight sm:text-3xl">{totalExpProvided.toLocaleString()}</strong>
+              <span className="text-xs text-slate-600">/ {neededExp.toLocaleString()} EXP</span>
+            </p>
+            <div className="flex flex-wrap justify-between gap-x-2 text-xs text-slate-600 tabular-nums">
+              <span>Lv. {currentLevel} → Lv. {targetLevel}</span>
+              <span>
+                {targetMet
+                  ? (overflowExp > 0 ? `(+${overflowExp.toLocaleString()} EXP overflow)` : '100% Complete')
+                  : <><span>{remainingExp.toLocaleString()} EXP remaining</span><span aria-hidden="true"> · </span><span>{progressPct}% Complete</span></>}
+              </span>
+            </div>
+            <progress aria-label="Affinity target progress" className="bond-progress mt-2 block h-1.5 w-full overflow-hidden rounded-full" max={100} value={progressPct} />
 
-          {/* Affinity Milestone Levels Card */}
-          <div className="p-5 rounded-2xl border border-border bg-surface-card celestial-card flex flex-col gap-5">
-            <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-sm sm:text-base !text-slate-900">
-                  Affinity Milestone
-                </span>
-              </div>
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 border border-amber-500/30 tabular-nums">
-                Lv. {currentLevel} &rarr; Lv. {targetLevel}
+            <div className="my-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                aria-disabled={!canFillFavorites}
+                aria-describedby="bond-gift-fill-help"
+                onClick={autoFillFavorites}
+                className="min-h-10 rounded-lg border border-amber-600 bg-amber-500 px-3 text-xs font-bold !text-[#1c1508] hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-amber-400 aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
+              >Fill with Favorites</button>
+              <button type="button" onClick={() => setGiftCounts({})} disabled={totalGiftsCount === 0} className={cn(buttonClass, 'disabled:opacity-45')}>
+                Clear gifts
+              </button>
+              <span id="bond-gift-fill-help" className="sr-only">
+                {favoriteGifts.length === 0 ? 'No favorite gifts are listed for this Trekker.' : 'Adds favorites for the remaining EXP without clearing your picks.'}
               </span>
             </div>
 
-            <div className="space-y-4">
-              <div className="bg-surface-subtle border border-border-subtle rounded-lg p-3 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-700">Current Level</span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setCurrentLevel((prev) => Math.max(1, prev - 1))}
-                      disabled={currentLevel <= 1}
-                      aria-label="Decrease current level"
-                      className="size-8 sm:size-7 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 touch-manipulation"
-                    >
-                      <Minus className="size-3" aria-hidden="true" />
-                    </button>
-                    <span className="text-slate-900 font-bold w-8 text-center tabular-nums">Lv. {currentLevel}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = Math.min(98, currentLevel + 1);
-                        setCurrentLevel(next);
-                        if (next >= targetLevel) setTargetLevel(next + 1);
-                      }}
-                      disabled={currentLevel >= 98}
-                      aria-label="Increase current level"
-                      className="size-8 sm:size-7 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 touch-manipulation"
-                    >
-                      <Plus className="size-3" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={98}
-                  value={currentLevel}
-                  aria-label="Current level slider"
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setCurrentLevel(val);
-                    if (val >= targetLevel) setTargetLevel(val + 1);
-                  }}
-                  className="w-full celestial-slider focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
-                />
-              </div>
-
-              <div className="bg-surface-subtle border border-border-subtle rounded-lg p-3 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-700">Target Level</span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setTargetLevel((prev) => Math.max(currentLevel + 1, prev - 1))}
-                      disabled={targetLevel <= currentLevel + 1}
-                      aria-label="Decrease target level"
-                      className="size-8 sm:size-7 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 touch-manipulation"
-                    >
-                      <Minus className="size-3" aria-hidden="true" />
-                    </button>
-                    <span className="text-slate-900 font-bold w-8 text-center tabular-nums">Lv. {targetLevel}</span>
-                    <button
-                      type="button"
-                      onClick={() => setTargetLevel((prev) => Math.min(99, prev + 1))}
-                      disabled={targetLevel >= 99}
-                      aria-label="Increase target level"
-                      className="size-8 sm:size-7 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400 touch-manipulation"
-                    >
-                      <Plus className="size-3" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={currentLevel + 1}
-                  max={99}
-                  value={targetLevel}
-                  aria-label="Target level slider"
-                  onChange={(e) => setTargetLevel(Number(e.target.value))}
-                  className="w-full celestial-slider focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
-                />
-              </div>
-
-              {/* Quick Milestones */}
-              <div className="pt-1">
-                <span className="text-xs font-medium text-slate-600 block mb-2">
-                  Quick Milestone Targets
-                </span>
-                <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-                  {[5, 10, 20, 30, 50, 70, 99].map((lvl) => (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => {
-                        if (lvl > currentLevel) setTargetLevel(lvl);
-                      }}
-                      className={cn(
-                        'py-1 rounded-md text-xs font-medium tabular-nums border transition-colors cursor-pointer text-center press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                        targetLevel === lvl
-                          ? 'bg-amber-500 text-slate-950 border-amber-600 font-bold'
-                          : 'bg-surface-elevated text-slate-700 border-border hover:text-slate-900 hover:border-slate-400'
-                      )}
-                    >
-                      Lv. {lvl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Columns: Calculation Outputs & Gifts Window */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          {/* Progress Card (Required Affinity EXP Window) */}
-          <div className="p-5 rounded-2xl border border-border bg-surface-card celestial-card flex flex-col gap-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="text-xs text-slate-600 font-medium">
-                  Required Affinity EXP
-                </span>
-                <div className="flex items-baseline gap-2 mt-1">
-                  {remainingExp === 0 ? (
-                    <>
-                      <span className="text-2xl sm:text-3xl font-bold text-emerald-600 tabular-nums">
-                        Target Met
-                      </span>
-                      {overflowExp > 0 && (
-                        <span className="text-xs text-emerald-600/80 tabular-nums">
-                          (+{overflowExp.toLocaleString()} EXP overflow)
-                        </span>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">
-                        {remainingExp.toLocaleString()}
-                      </span>
-                      <span className="text-xs text-slate-600">points remaining</span>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <div className="text-xs bg-base px-3 py-2 rounded-lg border border-border tabular-nums">
-                <span className="text-slate-600 block text-xs">Current</span>
-                <strong className={cn('font-bold tabular-nums', totalExpProvided >= expStats.neededExp ? 'text-emerald-600' : 'text-slate-800')}>
-                  {totalExpProvided.toLocaleString()}
-                </strong>
-              </div>
-            </div>
-
-            {/* Progress Bar (Composite-only scaleX transform) */}
-            <div className="space-y-1.5">
-              <div className="h-2.5 w-full rounded-full bg-base overflow-hidden border border-border">
-                <div
-                  className={cn(
-                    'h-full w-full origin-left transition-transform duration-300',
-                    progressPct >= 100
-                      ? 'bg-emerald-500'
-                      : 'bg-amber-500'
-                  )}
-                  style={{ transform: `scaleX(${progressPct / 100})` }}
-                />
-              </div>
-              <div className="flex justify-between text-xs text-slate-600 tabular-nums">
-                <span>Lv. {currentLevel}</span>
-                <span className={cn('font-semibold tabular-nums', progressPct >= 100 ? 'text-emerald-600' : 'text-amber-600')}>
-                  {progressPct}% Complete
-                </span>
-                <span>Lv. {targetLevel}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Gift Allocation Card */}
-          <div className="p-5 rounded-2xl border border-border bg-surface-card celestial-card flex flex-col gap-4">
-            {/* Header with Title and Quick Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
-              <div>
-                <h3 className="font-semibold text-base text-slate-900">
-                  Gift Allocation
-                </h3>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  Select and allocate gifts to reach your target Affinity EXP
+            <section aria-labelledby="bond-plan" className="border-t border-border-subtle pt-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <h3 id="bond-plan" className="text-sm font-bold">Gift plan</h3>
+                <p role="status" className="text-xs text-slate-600 tabular-nums">
+                  {totalGiftsCount.toLocaleString()} {totalGiftsCount === 1 ? 'gift' : 'gifts'} · {daysNeeded.toLocaleString()} mail {daysNeeded === 1 ? 'day' : 'days'}
                 </p>
               </div>
+              {selectedGifts.length === 0 ? (
+                <p className="mt-1 text-xs text-slate-600">Fill with Favorites or add gifts below.</p>
+              ) : (
+                <ul className="mt-1.5 space-y-1.5">
+                  {selectedGifts.map((gift) => (
+                    <li key={gift.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-border-subtle bg-surface-subtle px-2 py-1">
+                      <img src={gift.imageUrl} alt="" width={32} height={32} className="size-8 shrink-0 object-contain" />
+                      <span className="min-w-0 flex-1 text-xs font-semibold leading-tight">{gift.name}</span>
+                      <strong className="shrink-0 rounded-md border border-border bg-surface-elevated px-1.5 py-0.5 text-xs tabular-nums">×{giftCounts[gift.id].toLocaleString()}</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </section>
 
-              {/* Action buttons */}
-              <div className="flex items-center gap-2 flex-wrap">
+          <section aria-labelledby="bond-gifts" className={panelClass}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+              <h2 id="bond-gifts" className="text-sm font-bold">Browse gifts</h2>
+              <p className="text-xs text-slate-600">10 gifts per mail day</p>
+            </div>
+            <div role="group" aria-label="Filter gifts" className="my-2 flex flex-wrap gap-1.5">
+              {FILTERS.map(({ value, label }) => (
                 <button
+                  key={value}
                   type="button"
-                  onClick={() => setGiftCounts({})}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base text-slate-700 border border-border text-xs font-medium hover:text-slate-900 hover:bg-surface-hover transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
-                  title="Reset all gift amounts to 0"
+                  aria-label={label}
+                  aria-pressed={giftFilter === value}
+                  onClick={() => setGiftFilter(value)}
+                  className={cn(buttonClass, 'inline-flex min-h-8 items-center px-2',
+                    value === 3 && 'bg-sky-100 dark:bg-sky-950',
+                    giftFilter === value && 'border-sky-500/70 ring-1 ring-sky-500/35')}
                 >
-                  <Trash2 className="size-3.5" aria-hidden="true" />
-                  <span>Empty All</span>
+                  {typeof value === 'number' ? <RarityStars count={value} size="sm" /> : label}
                 </button>
-              </div>
+              ))}
             </div>
-
-            {/* Gift Filter Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-              <button
-                type="button"
-                onClick={() => setGiftFilter('all')}
-                className={cn(
-                  'px-3 py-1.5 rounded-lg border font-semibold transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400',
-                  giftFilter === 'all'
-                    ? 'bg-slate-100 text-slate-900 border-slate-300'
-                    : 'bg-base text-slate-600 border-border hover:text-slate-900'
-                )}
-              >
-                <span>All Gifts ({STELLA_SORA_GIFTS.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGiftFilter('favorites')}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400',
-                  giftFilter === 'favorites'
-                    ? 'bg-pink-500/20 text-pink-800 border-pink-500/40 shadow-sm shadow-pink-500/20'
-                    : 'bg-base text-slate-600 border-border hover:text-slate-900'
-                )}
-              >
-                <Heart className="size-3 fill-pink-400 text-pink-600" aria-hidden="true" />
-                <span>Favorites ({favoriteGifts.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGiftFilter(5)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                  giftFilter === 5
-                    ? 'bg-purple-500/20 text-purple-800 border-purple-500/40'
-                    : 'bg-base text-slate-600 border-border hover:text-slate-900'
-                )}
-              >
-                <span>5-Star Exquisite Gift</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGiftFilter(4)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                  giftFilter === 4
-                    ? 'bg-amber-500/20 text-amber-800 border-amber-500/40'
-                    : 'bg-base text-slate-600 border-border hover:text-slate-900'
-                )}
-              >
-                <span>4-Star Rare Gift</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setGiftFilter(3)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                  giftFilter === 3
-                    ? 'bg-sky-500/20 text-sky-800 border-sky-500/40'
-                    : 'bg-base text-slate-600 border-border hover:text-slate-900'
-                )}
-              >
-                <span>3-Star Common Gift</span>
-              </button>
-            </div>
-
-            {/* Grid of Gifts */}
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 max-h-[520px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-              {displayedGifts.map((gift) => {
-                const effectiveExp = getGiftEffectiveExp(gift, selectedChar.id);
-                const mood: GiftAffinityMood = getGiftAffinityMood(gift, selectedChar.id);
-                const count = giftCounts[gift.id] || 0;
-                const theme = rarityTheme[gift.rarity];
-
-                return (
-                  <div
-                    key={gift.id}
-                    className={cn(
-                      'flex flex-col items-center p-1.5 rounded-lg border transition-colors bg-base relative group select-none',
-                      count > 0 ? 'border-amber-500/50 ring-1 ring-amber-500/30' : 'border-border hover:border-slate-400'
-                    )}
-                    title={`${gift.name} (${gift.rarity}-Star) · +${effectiveExp.toLocaleString()} EXP`}
-                  >
-                    {/* Picture of the Gift as an accessible button */}
-                    <button
-                      type="button"
-                      onClick={() => updateGiftCount(gift.id, count + 1)}
-                      aria-label={`Select ${gift.name} to increase amount`}
-                      className={cn(
-                        'relative aspect-square w-full rounded-md border flex items-center justify-center overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                        theme.badgeStyle
-                      )}
-                    >
-                      <img
-                        src={gift.imageUrl}
-                        alt={gift.name}
-                        width={64}
-                        height={64}
-                        loading="lazy"
-                        className="size-full object-contain p-1.5"
-                      />
-
-                      {/* Top Right of Gift Image: Loved / Neutral / Disliked */}
-                      <div className="absolute top-1 right-1 z-10 pointer-events-none">
-                        <AffinityMoodFace mood={mood} />
-                      </div>
-
-                      {/* Bottom Right: Compact Rarity Star Pill */}
-                      <span className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] tabular-nums font-bold bg-black/85 text-amber-300 border border-white/20 leading-none pointer-events-none">
-                        <span>{gift.rarity}</span>
-                        <Star className="size-2.5 fill-amber-300 text-amber-300" aria-hidden="true" />
-                      </span>
-                    </button>
-
-                    {/* Stepper Controls */}
-                    <div className="flex items-center justify-between w-full mt-1.5 bg-surface border border-border rounded-md p-0.5">
-                      <button
-                        type="button"
-                        aria-label="Decrease"
-                        onClick={() => updateGiftCount(gift.id, Math.max(0, count - 1))}
-                        disabled={count === 0}
-                        title={`Decrease ${gift.name}`}
-                        className="size-6 rounded flex items-center justify-center text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer focus-visible:ring-1 focus-visible:ring-amber-400"
-                      >
-                        -
-                      </button>
-
-                      <input
-                        type="number"
-                        min={0}
-                        value={count}
-                        onChange={(e) =>
-                          updateGiftCount(gift.id, Math.max(0, parseInt(e.target.value) || 0))
-                        }
-                        aria-label={`${gift.name} count`}
-                        className="w-8 text-center tabular-nums font-bold text-xs bg-transparent text-slate-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 rounded [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                      />
-
-                      <button
-                        type="button"
-                        aria-label="Increase"
-                        onClick={() => updateGiftCount(gift.id, count + 1)}
-                        title={`Increase ${gift.name}`}
-                        className="size-6 rounded flex items-center justify-center text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Days required counter based on 10 gifts/day Heartlink Mail limit */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs pt-3 border-t border-border">
-              <div className="flex items-center gap-2 text-slate-600">
-                <span>Days needed to send all gifts (10 gifts/day limit):</span>
-              </div>
-
-              <div className="flex items-center gap-2 tabular-nums">
-                <span className="text-slate-600 text-xs">
-                  ({totalGiftsCount} {totalGiftsCount === 1 ? 'gift' : 'gifts'}) &rarr;
-                </span>
-                <strong className="text-sm font-bold text-amber-600 tabular-nums">
-                  {daysNeeded} {daysNeeded === 1 ? 'day' : 'days'}
-                </strong>
-              </div>
-            </div>
-          </div>
+            {displayedGifts.length > 0 ? (
+              <BondGiftGrid gifts={displayedGifts} characterId={selectedChar.id} counts={giftCounts} onCountChange={updateGiftCount} />
+            ) : (
+              <p className="rounded-lg border border-border-subtle bg-surface-subtle p-3 text-xs text-slate-600">No favorite gifts listed. Choose All to browse other gifts.</p>
+            )}
+          </section>
         </div>
       </div>
+      {pickerOpen && (
+        <TrekkerPickerModal
+          isOpen={pickerOpen}
+          selectedId={selectedCharId}
+          subtitle="Choose the Trekker you’re planning gifts for."
+          onClose={() => setPickerOpen(false)}
+          onSelect={(id) => {
+            if (id !== selectedCharId) setCurrentExp('');
+            setSelectedCharId(id);
+            setPickerOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }

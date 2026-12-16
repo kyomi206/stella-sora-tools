@@ -1,0 +1,8 @@
+.bond-positive { color: #146c61; }
+.dark .bond-positive { color: #79dccb; }
+.bond-progress { appearance: none; border: 0; background: var(--color-surface-subtle); }
+.bond-progress::-webkit-progress-bar { background: var(--color-surface-subtle); }
+.bond-progress::-webkit-progress-value { border-radius: inherit; background: #348f82; }
+.bond-progress::-moz-progress-bar { border-radius: inherit; background: #348f82; }
+.dark .bond-progress::-webkit-progress-value { background: #51b5a6; }
+.dark .bond-progress::-moz-progress-bar { background: #51b5a6; }
