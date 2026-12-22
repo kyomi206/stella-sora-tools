@@ -191,7 +191,7 @@ function TopBarContent() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-border-subtle bg-surface-subtle px-3 sm:px-4 select-none transition-transform duration-200',
+        'sticky top-0 z-30 flex h-12 w-full items-center justify-between shell-topbar px-3 sm:px-4 select-none transition-transform duration-200',
         isMobileOpen ? 'z-50' : isHidden && '-translate-y-full pointer-events-none'
       )}
     >
@@ -199,10 +199,10 @@ function TopBarContent() {
         {/* Mobile Brand Avatar (< md screens) */}
         <Link
           href="/"
-          className="md:hidden flex items-center gap-2 shrink-0 press-feedback rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="md:hidden flex items-center gap-2 shrink-0 press-feedback rounded-md focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
           aria-label="Stella Sora Tools Home"
         >
-          <div className="size-7 rounded-md bg-surface-elevated border border-amber-500/30 flex items-center justify-center overflow-hidden shrink-0">
+          <div className="size-8 rounded-xl bg-surface-card flex items-center justify-center overflow-hidden shrink-0">
             <img src="/bastelina.png" alt="Bastelina" width={28} height={28} className="size-full object-contain" />
           </div>
         </Link>
@@ -214,7 +214,7 @@ function TopBarContent() {
             id="tools-navigation-toggle"
             aria-controls="tools-navigation"
             onClick={isMobile ? toggleMobileOpen : toggleCollapsed}
-            className="flex size-7 items-center justify-center rounded-md border border-border-hover bg-surface-hover text-slate-700 hover:text-slate-900 hover:border-amber-500/40 hover:bg-surface-elevated transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="shell-icon-action"
             aria-label={toggleLabel}
             aria-expanded={isMobile ? isMobileOpen : !isCollapsed}
           >
@@ -222,15 +222,10 @@ function TopBarContent() {
           </button>
 
           {/* Text bubble (custom tooltip) */}
-          <div aria-hidden="true" className="hidden md:block pointer-events-none absolute left-0 sm:left-full top-full sm:top-1/2 sm:-translate-y-1/2 mt-2 sm:mt-0 sm:ml-2.5 z-50 whitespace-nowrap rounded-md bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 border border-border-hover shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+          <div aria-hidden="true" className="kit-float hidden md:block pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 z-50 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-text opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
             {toggleLabel}
-            {/* Left triangle pointer for desktop */}
-            <div className="hidden sm:block absolute -left-1 top-1/2 -translate-y-1/2 size-2 rotate-45 border-l border-b border-border-hover bg-surface-elevated" />
           </div>
         </div>
-
-        {/* Vertical divider */}
-        <div className="h-4 w-px bg-border shrink-0" />
 
         {/* Breadcrumb Navigation - Clickable */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm min-w-0 truncate">
@@ -238,7 +233,7 @@ function TopBarContent() {
             <>
               <Link
                 href={currentBreadcrumb.categoryHref || '/'}
-                className="hidden sm:inline font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded shrink-0"
+                className="hidden sm:inline font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2 rounded shrink-0"
               >
                 {currentBreadcrumb.category}
               </Link>
@@ -251,7 +246,7 @@ function TopBarContent() {
             <div key={item.href} className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-1/2 sm:max-w-none">
               <Link
                 href={item.href}
-                className="font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded truncate"
+                className="font-medium text-slate-600 hover:text-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2 rounded truncate"
               >
                 {item.name}
               </Link>
@@ -271,7 +266,7 @@ function TopBarContent() {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex size-7 items-center justify-center rounded-md border border-border-hover bg-surface-hover text-slate-700 hover:text-slate-900 hover:border-amber-500/40 hover:bg-surface-elevated transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="shell-icon-action"
           aria-label="Toggle color theme"
           title="Toggle color theme"
         >
@@ -287,7 +282,7 @@ export function TopBar() {
   return (
     <Suspense
       fallback={
-        <header className="sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-border-subtle bg-surface-subtle px-3 sm:px-4 select-none">
+        <header className="sticky top-0 z-30 flex h-12 w-full items-center justify-between shell-topbar px-3 sm:px-4 select-none">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <span className="font-semibold text-slate-900 tracking-tight text-xs sm:text-sm">
               Stella Sora Tools
@@ -300,4 +295,3 @@ export function TopBar() {
     </Suspense>
   );
 }
-

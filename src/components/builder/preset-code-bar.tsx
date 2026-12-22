@@ -114,7 +114,7 @@ export function PresetCodeBar({
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-border bg-surface-card p-3 sm:px-4 sm:py-3">
+    <div className="kit-panel flex flex-col gap-2 p-4 sm:px-6">
       <form onSubmit={handleLoad} className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <label
@@ -138,13 +138,13 @@ export function PresetCodeBar({
             placeholder="Paste Stella Sora preset code…"
             aria-label="Stella Sora preset code"
             suppressHydrationWarning
-            className="flex-1 basis-52 min-w-0 w-full rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-field w-full min-w-0 flex-1 basis-52 px-3 py-2 font-mono text-xs sm:text-sm"
           />
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="submit"
-              className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs"
             >
               Load Preset
             </button>
@@ -159,7 +159,7 @@ export function PresetCodeBar({
                   ? `Copy in-game preset code (${generatedCode})`
                   : 'Assign all 3 Trekker slots to generate an in-game preset code'
               }
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-elevated hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-quiet text-xs"
             >
               {standardCopy.copied ? (
                 <>
@@ -198,7 +198,7 @@ export function PresetCodeBar({
           onClick={() => setIsAdvancedOpen((prev) => !prev)}
           aria-expanded={isAdvancedOpen}
           aria-controls="advanced-preset-code-panel"
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-white/65 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="kit-action kit-action-quiet text-xs"
         >
           <span>Advanced codes</span>
           <ChevronDown
@@ -212,7 +212,7 @@ export function PresetCodeBar({
         <form
           id="advanced-preset-code-panel"
           onSubmit={handleLoadAdvanced}
-          className="flex flex-col gap-2 rounded-lg border border-border/80 bg-base/60 p-3"
+          className="kit-well flex flex-col gap-3 p-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
@@ -244,13 +244,13 @@ export function PresetCodeBar({
               placeholder="Paste Advanced Preset Code…"
               aria-label="Advanced preset code"
               suppressHydrationWarning
-              className="flex-1 basis-52 min-w-0 w-full rounded-lg border border-border bg-base px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-field w-full min-w-0 flex-1 basis-52 px-3 py-2 font-mono text-xs sm:text-sm"
             />
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-900 dark:text-white transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="kit-action kit-action-secondary text-xs"
               >
                 Load Preset
               </button>
@@ -265,7 +265,7 @@ export function PresetCodeBar({
                     ? 'Copy Advanced Preset Code (Trekkers, Discs & Notes)'
                     : 'Assign at least one Trekker, Disc, or Musical Note to generate a code'
                 }
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-elevated hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="kit-action kit-action-quiet text-xs"
               >
                 {advancedCopy.copied ? (
                   <>

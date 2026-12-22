@@ -9,6 +9,7 @@ import { STELLA_SORA_GIFTS, GIFT_FAMILIES, getCharacterFavoriteFamilies, isGiftL
 import { TrekkerPortraitButton } from '@/components/calculator/trekker-selector';
 import { TrekkerPickerModal } from '@/components/builder/trekker-picker-modal';
 import { RarityStars } from '@/components/ui/rarity-stars';
+import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BondGiftGrid } from './bond-gift-grid';
 import './bond.css';
@@ -24,9 +25,9 @@ const FILTERS = [
   { value: 3, label: '3-Star Common Gift' },
 ] as const;
 
-const panelClass = 'min-w-0 rounded-2xl border border-border bg-surface-card p-3.5 sm:p-4';
-const fieldClass = 'mt-1 block min-h-10 w-full min-w-0 rounded-lg border border-border bg-surface-subtle px-2 text-sm text-foreground tabular-nums focus-visible:ring-2 focus-visible:ring-amber-400';
-const buttonClass = 'min-h-9 rounded-lg border border-border bg-surface-subtle px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400';
+const panelClass = 'kit-panel min-w-0 p-3.5 sm:p-5';
+const fieldClass = 'kit-field mt-1 block min-h-10 w-full min-w-0 px-2 text-sm tabular-nums';
+const buttonClass = 'kit-action kit-action-secondary text-xs';
 
 function BondQuerySync({
   characters,
@@ -142,18 +143,18 @@ export function BondClient() {
   const targetMet = remainingExp === 0;
 
   return (
-    <div data-bond-page className="mx-auto w-full max-w-7xl px-3.5 py-4 text-foreground sm:px-6 sm:py-6">
+    <div data-bond-page className="mx-auto w-full max-w-7xl px-3.5 py-4 text-text sm:px-6 sm:py-6">
       <Suspense fallback={null}>
         <BondQuerySync characters={characters} setSelectedCharId={setSelectedCharId} />
       </Suspense>
       <header className="mb-3.5 sm:mb-5">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Affinity Calculator</h1>
-        <p className="mt-1 text-xs text-slate-600 sm:text-sm">Plan the gifts you’ll send to reach your target.</p>
+        <p className="mt-1 text-xs text-text-muted sm:text-sm">Plan the gifts you’ll send to reach your target.</p>
       </header>
 
-      <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(15.5rem,1fr)_minmax(0,2fr)] lg:gap-4">
-        <div className="grid min-w-0 gap-3">
-          <section aria-label="Selected Trekker" className={cn(panelClass, 'flex min-w-0 items-center gap-2.5 p-2.5 lg:grid lg:grid-cols-[minmax(4rem,.8fr)_minmax(0,1fr)] lg:gap-3')}>
+      <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)] lg:gap-6">
+        <div className="grid min-w-0 gap-3 lg:gap-5">
+          <section aria-label="Selected Trekker" className={cn(panelClass, 'bond-trekker flex min-w-0 items-center gap-2.5 lg:grid lg:grid-cols-[minmax(4rem,.85fr)_minmax(0,1fr)] lg:gap-x-4 lg:gap-y-2')}>
             <TrekkerPortraitButton
               selectedId={String(selectedCharId)}
               onClick={() => setPickerOpen(true)}
@@ -162,12 +163,12 @@ export function BondClient() {
             <div className="min-w-0 flex-1 lg:self-end">
               <h2 className="text-base font-bold leading-tight lg:text-xl">{selectedChar.name.EN}</h2>
               {favoriteFamilies.length > 0 ? (
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-600 sm:text-xs">
+                <p className="mt-0.5 text-[11px] leading-snug text-text-muted sm:text-xs">
                   Loves {favoriteFamilies.join(' · ')}<br />
                   <strong className="bond-positive">+50% Affinity EXP</strong>
                 </p>
               ) : (
-                <p className="mt-0.5 text-xs text-slate-600">No favorite gifts listed.</p>
+                <p className="mt-0.5 text-xs text-text-muted">No favorite gifts listed.</p>
               )}
             </div>
             <button type="button" className={cn(buttonClass, 'shrink-0 lg:col-start-2 lg:self-start lg:justify-self-start')} onClick={() => setPickerOpen(true)}>
@@ -175,22 +176,22 @@ export function BondClient() {
             </button>
           </section>
 
-          <section aria-labelledby="bond-milestone" className={panelClass}>
+          <section aria-labelledby="bond-milestone" className={cn(panelClass, "bond-milestone")}>
             <h2 id="bond-milestone" className="text-sm font-bold">Affinity Milestone</h2>
             <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] gap-1.5 sm:gap-2">
-              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+              <label className="min-w-0 text-[11px] font-semibold text-text-muted">
                 Current level
                 <select aria-label="Current level" className={fieldClass} value={currentLevel} onChange={(event) => changeCurrentLevel(Number(event.target.value))}>
                   {LEVELS.slice(0, -1).map((level) => <option key={level} value={level}>{level}</option>)}
                 </select>
               </label>
-              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+              <label className="min-w-0 text-[11px] font-semibold text-text-muted">
                 Target level
                 <select aria-label="Target level" className={fieldClass} value={targetLevel} onChange={(event) => setTargetLevel(Number(event.target.value))}>
                   {LEVELS.slice(currentLevel).map((level) => <option key={level} value={level}>{level}</option>)}
                 </select>
               </label>
-              <label className="min-w-0 text-[11px] font-semibold text-slate-600">
+              <label className="min-w-0 text-[11px] font-semibold text-text-muted">
                 <span>EXP earned <span className="hidden min-[390px]:inline">at Lv. {currentLevel}</span></span>
                 <input
                   aria-label={`EXP earned at Lv. ${currentLevel}`}
@@ -209,28 +210,28 @@ export function BondClient() {
                 />
               </label>
             </div>
-            <div role="group" aria-label="Quick milestone targets" className="mt-2.5 flex flex-wrap gap-1">
+            <div role="group" aria-label="Quick milestone targets" className="bond-targets mt-2.5">
               {MILESTONES.map((level) => (
                 <button key={level} type="button" disabled={level <= currentLevel} aria-pressed={level === targetLevel}
                   onClick={() => setTargetLevel(level)}
-                  className={cn(buttonClass, 'min-h-7 px-1.5 py-1 disabled:opacity-40', level === targetLevel && 'border-amber-500/70 bg-amber-500/20')}
+                  className="kit-choice bond-choice min-h-8 px-2 text-xs tabular-nums"
                 >Lv. {level}</button>
               ))}
             </div>
           </section>
         </div>
 
-        <div className="grid min-w-0 gap-3">
-          <section aria-labelledby="bond-results" className={cn(panelClass, targetMet ? 'border-t-emerald-500/70 border-t-2' : 'border-t-teal-500/60 border-t-2')}>
+        <div className="grid min-w-0 gap-3 lg:gap-5">
+          <section aria-labelledby="bond-results" className={cn(panelClass, 'bond-result')}>
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <h2 id="bond-results" className="text-sm font-bold">Affinity EXP</h2>
-              {targetMet && <span role="status" className="rounded-full border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold bond-positive">Target Met</span>}
+              {targetMet && <span role="status" className="inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 text-xs font-semibold text-info"><Check aria-hidden="true" size={13} />Target Met</span>}
             </div>
             <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
               <strong className="text-2xl font-bold tracking-tight sm:text-3xl">{totalExpProvided.toLocaleString()}</strong>
-              <span className="text-xs text-slate-600">/ {neededExp.toLocaleString()} EXP</span>
+              <span className="text-xs text-text-muted">/ {neededExp.toLocaleString()} EXP</span>
             </p>
-            <div className="flex flex-wrap justify-between gap-x-2 text-xs text-slate-600 tabular-nums">
+            <div className="flex flex-wrap justify-between gap-x-2 text-xs text-text-muted tabular-nums">
               <span>Lv. {currentLevel} → Lv. {targetLevel}</span>
               <span>
                 {targetMet
@@ -246,9 +247,9 @@ export function BondClient() {
                 aria-disabled={!canFillFavorites}
                 aria-describedby="bond-gift-fill-help"
                 onClick={autoFillFavorites}
-                className="min-h-10 rounded-lg border border-amber-600 bg-amber-500 px-3 text-xs font-bold !text-[#1c1508] hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-amber-400 aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
+                className="kit-action kit-action-primary min-h-10 px-3 text-xs aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
               >Fill with Favorites</button>
-              <button type="button" onClick={() => setGiftCounts({})} disabled={totalGiftsCount === 0} className={cn(buttonClass, 'disabled:opacity-45')}>
+              <button type="button" onClick={() => setGiftCounts({})} disabled={totalGiftsCount === 0} className="kit-action kit-action-quiet text-xs disabled:opacity-45">
                 Clear gifts
               </button>
               <span id="bond-gift-fill-help" className="sr-only">
@@ -256,22 +257,22 @@ export function BondClient() {
               </span>
             </div>
 
-            <section aria-labelledby="bond-plan" className="border-t border-border-subtle pt-2">
+            <section aria-labelledby="bond-plan" className="kit-well mt-3 px-3 py-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <h3 id="bond-plan" className="text-sm font-bold">Gift plan</h3>
-                <p role="status" className="text-xs text-slate-600 tabular-nums">
+                <p role="status" className="text-xs text-text-muted tabular-nums">
                   {totalGiftsCount.toLocaleString()} {totalGiftsCount === 1 ? 'gift' : 'gifts'} · {daysNeeded.toLocaleString()} mail {daysNeeded === 1 ? 'day' : 'days'}
                 </p>
               </div>
               {selectedGifts.length === 0 ? (
-                <p className="mt-1 text-xs text-slate-600">Fill with Favorites or add gifts below.</p>
+                <p className="mt-1 text-xs text-text-muted">Fill with Favorites or add gifts below.</p>
               ) : (
                 <ul className="mt-1.5 space-y-1.5">
                   {selectedGifts.map((gift) => (
-                    <li key={gift.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-border-subtle bg-surface-subtle px-2 py-1">
+                    <li key={gift.id} className="flex min-w-0 items-center gap-2 py-1">
                       <img src={gift.imageUrl} alt="" width={32} height={32} className="size-8 shrink-0 object-contain" />
                       <span className="min-w-0 flex-1 text-xs font-semibold leading-tight">{gift.name}</span>
-                      <strong className="shrink-0 rounded-md border border-border bg-surface-elevated px-1.5 py-0.5 text-xs tabular-nums">×{giftCounts[gift.id].toLocaleString()}</strong>
+                      <strong className="shrink-0 px-1.5 py-0.5 text-xs tabular-nums">×{giftCounts[gift.id].toLocaleString()}</strong>
                     </li>
                   ))}
                 </ul>
@@ -281,20 +282,19 @@ export function BondClient() {
 
           <section aria-labelledby="bond-gifts" className={panelClass}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <h2 id="bond-gifts" className="text-sm font-bold">Browse gifts</h2>
-              <p className="text-xs text-slate-600">10 gifts per mail day</p>
+              <h2 id="bond-gifts" className="text-base font-bold">Browse gifts</h2>
+              <p className="text-xs text-text-muted">10 gifts per mail day</p>
             </div>
-            <div role="group" aria-label="Filter gifts" className="my-2 flex flex-wrap gap-1.5">
+            <div role="group" aria-label="Filter gifts" className="my-3 flex flex-wrap gap-1.5">
               {FILTERS.map(({ value, label }) => (
                 <button
                   key={value}
                   type="button"
                   aria-label={label}
+                  data-rarity={typeof value === "number" ? value : undefined}
                   aria-pressed={giftFilter === value}
                   onClick={() => setGiftFilter(value)}
-                  className={cn(buttonClass, 'inline-flex min-h-8 items-center px-2',
-                    value === 3 && 'bg-sky-100 dark:bg-sky-950',
-                    giftFilter === value && 'border-sky-500/70 ring-1 ring-sky-500/35')}
+                  className="kit-choice bond-filter inline-flex min-h-9 items-center gap-1 px-2 text-xs"
                 >
                   {typeof value === 'number' ? <RarityStars count={value} size="sm" /> : label}
                 </button>
@@ -303,7 +303,7 @@ export function BondClient() {
             {displayedGifts.length > 0 ? (
               <BondGiftGrid gifts={displayedGifts} characterId={selectedChar.id} counts={giftCounts} onCountChange={updateGiftCount} />
             ) : (
-              <p className="rounded-lg border border-border-subtle bg-surface-subtle p-3 text-xs text-slate-600">No favorite gifts listed. Choose All to browse other gifts.</p>
+              <p className="kit-well p-3 text-xs text-text-muted">No favorite gifts listed. Choose All to browse other gifts.</p>
             )}
           </section>
         </div>

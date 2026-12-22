@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   ChevronDown,
   Loader2,
@@ -162,7 +163,7 @@ export function FeedbackClient() {
         <FeedbackFromHydrator onResolved={handleFromResolved} />
       </Suspense>
 
-      <header className="space-y-1.5 border-b border-border-subtle pb-5">
+      <header className="space-y-2">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Send Feedback
         </h1>
@@ -171,7 +172,7 @@ export function FeedbackClient() {
         </p>
       </header>
 
-      <div className="game-card celestial-card p-5 sm:p-6">
+      <div className="kit-panel p-5 sm:p-7">
         {submittedNote ? (
           <div role="status" className="space-y-4 py-2">
             <div className="flex items-start gap-3">
@@ -202,7 +203,7 @@ export function FeedbackClient() {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
                 <Lock className="size-3.5" aria-hidden="true" />
                 <span>Private inbox only</span>
@@ -211,7 +212,7 @@ export function FeedbackClient() {
               <button
                 type="button"
                 onClick={handleResetAfterSubmit}
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-sm font-semibold text-slate-800 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="kit-action kit-action-secondary min-h-11"
               >
                 Send another note
               </button>
@@ -251,13 +252,9 @@ export function FeedbackClient() {
                         setCategory(item);
                         if (errorMsg) setErrorMsg(null);
                       }}
-                      className={cn(
-                        'min-h-10 px-3 py-2 rounded-lg border text-sm transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                        active
-                          ? 'bg-teal-500/15 border-teal-600/50 text-teal-800 font-semibold'
-                          : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-medium hover:bg-surface-hover hover:border-border-hover'
-                      )}
+                      className="kit-choice inline-flex min-h-11 items-center justify-center gap-1.5 px-2 text-sm"
                     >
+                      {active && <Check size={14} aria-hidden="true" />}
                       {FEEDBACK_CATEGORY_LABELS[item]}
                     </button>
                   );
@@ -282,7 +279,7 @@ export function FeedbackClient() {
                   name="section"
                   value={selectedSection}
                   onChange={(e) => handleSectionChange(e.target.value)}
-                  className="w-full h-10 appearance-none rounded-lg border border-border hover:border-border-hover bg-white dark:bg-base pl-3 pr-9 text-sm text-slate-900 dark:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="kit-field w-full min-h-11 appearance-none pl-3 pr-9 text-sm"
                 >
                   {FEEDBACK_SITE_SECTIONS.map((sec) => (
                     <option key={sec.value || 'general'} value={sec.value}>
@@ -298,7 +295,7 @@ export function FeedbackClient() {
 
               {showDeepPathChip && hydratedExactPath && (
                 <div className="flex items-center gap-2 pt-0.5">
-                  <span className="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-md border border-border bg-surface-subtle text-xs text-slate-700">
+                  <span className="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-md bg-surface-subtle text-xs text-slate-700">
                     <span className="shrink-0">Page:</span>
                     <code className="font-mono text-xs font-semibold text-slate-900 dark:text-white truncate">
                       {hydratedExactPath}
@@ -307,7 +304,7 @@ export function FeedbackClient() {
                       type="button"
                       onClick={() => setHydratedExactPath(null)}
                       aria-label="Clear exact page context"
-                      className="ml-0.5 rounded p-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="ml-0.5 rounded p-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                     >
                       <X className="size-3.5" aria-hidden="true" />
                     </button>
@@ -351,7 +348,7 @@ export function FeedbackClient() {
                 aria-invalid={Boolean(errorMsg && (trimmedLength < 10 || trimmedLength > 2000))}
                 aria-describedby={errorMsg ? 'feedback-form-error' : undefined}
                 placeholder={CATEGORY_PLACEHOLDERS[category]}
-                className="w-full rounded-lg border border-border hover:border-border-hover bg-white dark:bg-base px-3 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 resize-y"
+                className="kit-field w-full resize-y px-3 py-2.5 text-sm"
               />
             </div>
 
@@ -374,7 +371,7 @@ export function FeedbackClient() {
                 onChange={(e) => setContact(e.target.value)}
                 maxLength={120}
                 placeholder="Discord handle or email for follow-up"
-                className="w-full h-10 rounded-lg border border-border hover:border-border-hover bg-white dark:bg-base px-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="kit-field w-full min-h-11 px-3 text-sm"
               />
             </div>
 
@@ -393,7 +390,7 @@ export function FeedbackClient() {
             </div>
 
             {/* Submit Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-border-subtle">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
                 <Lock className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>Read only by the maintainer · no account needed</span>
@@ -402,7 +399,7 @@ export function FeedbackClient() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-600 text-sm font-semibold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
+                className="kit-action kit-action-primary min-h-11 shrink-0"
               >
                 {submitting ? (
                   <>

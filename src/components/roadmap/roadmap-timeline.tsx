@@ -16,9 +16,19 @@ import {
   ZoomIn,
   ZoomOut,
   Move,
+  List,
+  ChartNoAxesGantt,
+  LocateFixed,
+  Gamepad2,
+  BookOpen,
+  UsersRound,
+  Swords,
+  Ticket,
+  Shield,
   ExternalLink,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import './roadmap.css';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LANE_HEIGHT = 66;
@@ -40,8 +50,11 @@ function packIntoLanes(items: RoadmapItem[], isMainStory = false, dayWidth = 32)
   const lanes = new Map<string, number>();
   const laneIntervals: { start: number; end: number }[][] = [];
 
-  // Sort items chronologically by start date
+  // Give the main story event first choice of lane; side activities can still
+  // use that lane wherever it is empty. This never changes the date axis.
   const sorted = [...items].sort((a, b) => {
+    const priority = Number(!!b.headlineEvent) - Number(!!a.headlineEvent);
+    if (priority) return priority;
     const startA = new Date(a.startDate).getTime();
     const startB = new Date(b.startDate).getTime();
     if (startA !== startB) return startA - startB;
@@ -129,44 +142,12 @@ function wikiArtworkThumb(url: string, width = 320): string {
   return `${base}thumb/${a}/${ab}/${file}/${width}px-${file}`;
 }
 
-// Color theme classes (module scope so they are not re-allocated per item per render).
-const COLOR_STYLES: Record<string, { card: string; badge: string; badgeText: string }> = {
-  purple: {
-    card: 'border-teal-300 border-l-[3px] border-l-teal-500 bg-teal-50 text-teal-900 hover:border-teal-400',
-    badge: 'bg-teal-100 text-teal-800 border-teal-300',
-    badgeText: 'text-teal-700',
-  },
-  amber: {
-    card: 'border-amber-300 border-l-[3px] border-l-amber-500 bg-amber-50 text-amber-900 hover:border-amber-400',
-    badge: 'bg-amber-100 text-amber-800 border-amber-300',
-    badgeText: 'text-amber-700',
-  },
-  blue: {
-    card: 'border-sky-300 border-l-[3px] border-l-sky-500 bg-sky-50 text-sky-900 hover:border-sky-400',
-    badge: 'bg-sky-100 text-sky-800 border-sky-300',
-    badgeText: 'text-sky-700',
-  },
-  rose: {
-    card: 'border-rose-300 border-l-[3px] border-l-rose-500 bg-rose-50 text-rose-900 hover:border-rose-400',
-    badge: 'bg-rose-100 text-rose-700 border-rose-300',
-    badgeText: 'text-rose-600',
-  },
-  emerald: {
-    card: 'border-emerald-300 border-l-[3px] border-l-emerald-500 bg-emerald-50 text-emerald-900 hover:border-emerald-400',
-    badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-    badgeText: 'text-emerald-700',
-  },
-  orange: {
-    card: 'border-orange-300 border-l-[3px] border-l-orange-500 bg-orange-50 text-orange-900 hover:border-orange-400',
-    badge: 'bg-orange-100 text-orange-800 border-orange-300',
-    badgeText: 'text-orange-700',
-  },
-  indigo: {
-    card: 'border-slate-300 border-l-[3px] border-l-slate-500 bg-slate-100 text-slate-900 hover:border-slate-400',
-    badge: 'bg-slate-200 text-slate-800 border-slate-300',
-    badgeText: 'text-slate-700',
-  },
-};
+// The same category symbols appear in the filter and frozen axis. Dates remain spatial, not color-coded.
+const CATEGORY_ICONS = { playableEvents: Gamepad2, banners: UsersRound, bossBlitz: Swords, events: Ticket, mainStory: BookOpen, cataclysm: Shield } as const;
+function CategoryIcon({ category }: { category: RoadmapCategoryKey }) {
+  const Icon = CATEGORY_ICONS[category];
+  return <Icon aria-hidden="true" data-category={category} className="roadmap-category-icon" />;
+}
 
 interface TimelineCardProps {
   item: RoadmapItem;
@@ -189,12 +170,13 @@ const TimelineCard = memo(function TimelineCard({
   stickyInset,
   timezone,
 }: TimelineCardProps) {
-  const colorStyles = COLOR_STYLES[item.colorTheme];
 
   return (
     <div
       data-roadmap-item={item.id}
       data-ongoing={isOngoing || undefined}
+      data-selected={isSelected || undefined}
+      data-category={item.category}
       role="group"
       aria-label={`${item.title}${isOngoing ? ', active' : ''}`}
       tabIndex={0}
@@ -203,9 +185,7 @@ const TimelineCard = memo(function TimelineCard({
         // artwork exactly the same way but does not create a scroll container, so
         // the native `position: sticky` content below still tracks the timeline
         // scrollport instead of the card itself.
-        'absolute scroll-mt-20 rounded-xl border px-2.5 py-1 flex items-center overflow-clip group select-none transition-[border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500',
-        colorStyles.card,
-        isSelected ? 'ring-2 ring-amber-500 ring-inset' : isOngoing && 'ring-1 ring-slate-900/10 dark:ring-white/20'
+        'roadmap-duration absolute scroll-mt-20 flex items-center overflow-clip px-2.5 py-1 group select-none'
       )}
       style={{ left: `${left}px`, width: `${width}px`, top: `${top}px`, height: `${LANE_HEIGHT - 6}px` }}
     >
@@ -269,7 +249,7 @@ const TimelineCard = memo(function TimelineCard({
               )}
             </div>
           ) : (
-            <div className="relative size-10 rounded-lg overflow-hidden border border-white/20 bg-black/40 shrink-0 shadow">
+            <div className="relative size-10 rounded-lg overflow-hidden bg-surface-subtle shrink-0">
               <img
                 src={item.imageUrl}
                 alt={item.characterName || item.discName || item.title}
@@ -303,18 +283,13 @@ const TimelineCard = memo(function TimelineCard({
           <div className="flex items-center gap-1.5 flex-nowrap">
             {item.badge && (item.badge !== 'New' || isOngoing) && (
               <span
-                className={cn(
-                  'text-[11px] font-bold shrink-0',
-                  item.category === 'bossBlitz' || item.category === 'events' || item.category === 'cataclysm'
-                    ? colorStyles.badgeText
-                    : cn('px-1.5 py-0.2 rounded border', colorStyles.badge)
-                )}
+                className="text-[11px] font-semibold text-text-muted shrink-0"
               >
                 {item.badge}
               </span>
             )}
             {isOngoing && (
-              <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] font-semibold text-info">Active</span>
             )}
             {item.bossWeakness && item.bossWeakness.length > 0 && width > 180 && (
               <div className="hidden sm:flex items-center gap-1 shrink-0 ml-0.5">
@@ -338,7 +313,7 @@ const TimelineCard = memo(function TimelineCard({
           </span>
 
           {/* Date range subtitle */}
-          <span className="text-[11px] opacity-80 tabular-nums truncate mt-0.5">
+          <span className="text-[11px] text-text-muted tabular-nums truncate mt-0.5">
             {formatDateRangeShort(item.startDate, item.endDate, timezone)}
           </span>
         </div>
@@ -363,23 +338,23 @@ const MainStoryPin = memo(function MainStoryPin({ item, left, top, timezone, isS
       aria-label={item.title}
       tabIndex={0}
       className={cn(
-        'absolute scroll-mt-20 flex items-start gap-2.5 select-none transition-colors duration-150 z-10 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500',
-        isSelected && 'rounded-sm ring-2 ring-amber-500'
+        'absolute scroll-mt-20 flex items-start gap-2.5 select-none transition-colors duration-150 z-10 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+        isSelected && 'rounded-sm ring-2 ring-focus'
       )}
       style={{ left: `${left}px`, top: `${top}px` }}
     >
       {/* Circle dot marker */}
       <div className="relative mt-0.5 shrink-0">
-        <span className="block size-2.5 rounded-full bg-sky-600 dark:bg-sky-400 transition-transform group-hover:scale-125" />
+        <span className="block size-2.5 rounded-full bg-info" />
       </div>
 
       {/* Stacked text */}
       <div className="flex flex-col min-w-0">
-        <span className="text-[11px] font-semibold text-sky-700 dark:text-sky-400 leading-none">
+        <span className="text-[11px] font-semibold text-info leading-none">
           Story release
         </span>
         <div className="flex items-center gap-1.5 mt-1">
-          <span className="text-xs font-bold text-slate-900 whitespace-nowrap leading-snug group-hover:text-sky-800 transition-colors">
+          <span className="text-xs font-bold text-text whitespace-nowrap leading-snug">
             {item.title}
           </span>
           {item.wikiUrl && (
@@ -395,7 +370,7 @@ const MainStoryPin = memo(function MainStoryPin({ item, left, top, timezone, isS
             </a>
           )}
         </div>
-        <span className="text-[11px] text-sky-700/90 tabular-nums whitespace-nowrap leading-none mt-1">
+        <span className="text-[11px] text-text-muted tabular-nums whitespace-nowrap leading-none mt-1">
           {formatMilestoneDate(item.startDate, timezone)}
         </span>
       </div>
@@ -704,6 +679,9 @@ export function RoadmapTimeline() {
   };
 
   const handleJumpToResult = (item: RoadmapItem) => {
+    // An exchange deadline links to its playable parent, not a shop-only bar.
+    const owner = item.shopFor && byPopupId.get(item.shopFor);
+    if (owner) setHiddenCategories((hidden) => hidden.filter((key) => key !== owner.category));
     setPreferredView('timeline');
     setJumpRequest({ kind: 'result', item });
   };
@@ -853,13 +831,14 @@ export function RoadmapTimeline() {
       return {
         category: cat,
         entries,
-        count: filteredItems.filter((item) => item.category === cat.key).length,
+        // Count both entries on paired banners, but not a shop-only cutoff.
+        count: entries.reduce((n, entry) => n + (entry.companion ? 2 : 1), 0),
         lanes,
         rowHeight,
         isMainStory,
       };
     });
-  }, [timelineEntries, filteredItems, hiddenCategories, dayWidth]);
+  }, [timelineEntries, hiddenCategories, dayWidth]);
 
   const selectedEntry = useMemo(() => timelineEntries.find(({ item, companion, shop }) =>
     item.id === jumpedItemId || companion?.id === jumpedItemId || shop?.id === jumpedItemId,
@@ -905,10 +884,10 @@ export function RoadmapTimeline() {
   const timelineDisplay = view === 'timeline' ? 'flex' : view === null ? 'hidden md:flex' : 'hidden';
 
   return (
-    <div className="flex flex-col gap-5 w-full">
+    <div className="flex min-w-0 w-full flex-col gap-4 sm:gap-5">
       {/* Top Toolbar: Filters, Search, Zoom, Jump Buttons */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl border border-border bg-surface-card">
-        <div className="flex min-w-0 items-center gap-2.5 flex-1 max-w-xl">
+      <div className="roadmap-tools kit-panel">
+        <div className="roadmap-find flex min-w-0 flex-1 items-center gap-2">
           {/* Categories Dropdown Menu (matching exam.png) */}
           <div
             ref={categoryMenuRef}
@@ -934,7 +913,7 @@ export function RoadmapTimeline() {
               aria-expanded={isCategoryMenuOpen}
               aria-haspopup="menu"
               aria-controls={isCategoryMenuOpen ? categoryMenuId : undefined}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border border-border bg-base text-slate-900 hover:bg-surface-hover hover:border-border-hover"
+              className="kit-action kit-action-secondary roadmap-control"
             >
               <Filter className="size-3.5 text-slate-700" aria-hidden="true" />
               <span>Categories</span>
@@ -962,7 +941,7 @@ export function RoadmapTimeline() {
                   e.preventDefault();
                   options[next]?.focus();
                 }}
-                className="absolute left-0 top-full mt-1.5 z-50 min-w-[230px] rounded-xl border border-border bg-surface-card p-1.5 shadow-2xl flex flex-col gap-0.5"
+                className="kit-float absolute left-0 top-full z-50 mt-2 flex min-w-[230px] flex-col gap-0.5 p-2"
               >
                 {ROADMAP_CATEGORIES.map((cat) => {
                   const isChecked = !hiddenCategories.includes(cat.key);
@@ -974,12 +953,12 @@ export function RoadmapTimeline() {
                       aria-checked={isChecked}
                       tabIndex={-1}
                       onClick={() => toggleCategoryVisibility(cat.key)}
-                      className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-900 hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400 transition-colors cursor-pointer text-left"
+                      className="flex items-center gap-2.5 w-full min-h-9 px-2.5 py-2 rounded-lg text-sm font-medium text-text hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus transition-colors cursor-pointer text-left"
                     >
                       <span className="size-4 flex items-center justify-center shrink-0">
                         {isChecked && <Check className="size-3.5 text-slate-900 stroke-[2.5]" aria-hidden="true" />}
                       </span>
-                      <span className={cn('size-2.5 rounded-full shrink-0', cat.dotColor)} />
+                      <CategoryIcon category={cat.key} />
                       <span className="truncate">{categoryLabel(cat)}</span>
                     </button>
                   );
@@ -990,7 +969,7 @@ export function RoadmapTimeline() {
 
           {/* Search Input */}
           <div className="relative min-w-0 flex-1">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-slate-600" aria-hidden="true" />
+            <Search className="absolute pointer-events-none left-3 top-1/2 -translate-y-1/2 size-4 text-text-muted" aria-hidden="true" />
             <input
               type="text"
               placeholder="Search schedule"
@@ -1001,43 +980,35 @@ export function RoadmapTimeline() {
                 setSearchQuery(e.target.value);
                 setJumpRequest(null);
               }}
-              className="w-full bg-base border border-border rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-amber-400 focus:outline-none transition-colors"
+              className="kit-field roadmap-search w-full"
             />
           </div>
         </div>
 
         {/* Right Toolbar Controls */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <div role="group" aria-label="Schedule view" className="flex items-center rounded-md border border-border bg-base p-0.5">
+        <div className="roadmap-settings flex flex-wrap items-center gap-3">
+          <div role="group" aria-label="Schedule view" className="roadmap-switch kit-well">
             {(['agenda', 'timeline'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 aria-pressed={view === mode}
                 onClick={() => setPreferredView(mode)}
-                className={cn(
-                  'rounded px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-400',
-                  view === mode ? 'bg-amber-500 text-slate-950' : 'text-slate-600 hover:text-slate-900',
-                  view === null && (mode === 'agenda' ? 'bg-amber-500 text-slate-950 md:bg-transparent md:text-slate-600' : 'md:bg-amber-500 md:text-slate-950'),
-                )}
+                className="kit-choice roadmap-choice"
               >
+                {mode === 'agenda' ? <List aria-hidden="true" size={14} /> : <ChartNoAxesGantt aria-hidden="true" size={14} />}
                 {mode === 'agenda' ? 'Agenda' : 'Timeline'}
               </button>
             ))}
           </div>
 
           {/* Timezone Switch: UTC-7 (Server) vs Local */}
-          <div role="group" aria-label="Schedule time zone" className="flex items-center rounded-md border border-border bg-base p-[2px] text-[11px]">
+          <div role="group" aria-label="Schedule time zone" className="roadmap-switch kit-well">
             <button
               type="button"
               onClick={() => handleTimezoneChange('server')}
               aria-pressed={timezone === 'server'}
-              className={cn(
-                'px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer leading-tight',
-                timezone === 'server'
-                  ? 'bg-amber-500 text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              )}
+              className="kit-choice roadmap-choice"
               title="Game Server Time (UTC-7)"
             >
               UTC-7
@@ -1046,77 +1017,18 @@ export function RoadmapTimeline() {
               type="button"
               onClick={() => handleTimezoneChange('local')}
               aria-pressed={timezone === 'local'}
-              className={cn(
-                'px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer leading-tight',
-                timezone === 'local'
-                  ? 'bg-amber-500 text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              )}
+              className="kit-choice roadmap-choice"
               title="Your Device Local Time"
             >
               Local
             </button>
           </div>
 
-          <div className={cn('min-w-0 flex-wrap items-center gap-2', timelineDisplay)}>
-          {/* Drag Hint */}
-          <span className="hidden xl:inline-flex items-center gap-1.5 text-xs text-slate-500 select-none">
-            <Move className="size-3 shrink-0" aria-hidden="true" />
-            <span>Drag to pan</span>
-          </span>
-
-          {/* Zoom controls */}
-          <div className="flex items-center rounded-lg border border-border bg-base p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => handleZoom(-6)}
-              disabled={dayWidth <= 18}
-              aria-label="Zoom Out"
-              className="p-1.5 rounded text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-              title="Zoom Out"
-            >
-              <ZoomOut className="size-3.5" aria-hidden="true" />
-            </button>
-            <span className="px-2 tabular-nums text-xs font-semibold text-slate-600">
-              {dayWidth}px
-            </span>
-            <button
-              type="button"
-              onClick={() => handleZoom(6)}
-              disabled={dayWidth >= 60}
-              aria-label="Zoom In"
-              className="p-1.5 rounded text-slate-600 hover:text-slate-900 disabled:opacity-40 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-              title="Zoom In"
-            >
-              <ZoomIn className="size-3.5" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Jump to Launch (Chitose Debut) */}
-          <button
-            type="button"
-            onClick={handleJumpToLaunch}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-base text-amber-700 border border-amber-500/30 hover:bg-surface-hover text-xs font-semibold transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            title="Jump to Game Launch (Oct 19, 2025)"
-          >
-            <span>Launch (Oct '25)</span>
-          </button>
-
-          {/* Jump to Active / Today */}
-          <button
-            type="button"
-            onClick={handleJumpToToday}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 border border-amber-600 hover:bg-amber-600 text-xs font-semibold transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            title="Jump to Today"
-          >
-            <span>Jump to Active</span>
-          </button>
-          </div>
         </div>
       </div>
 
       {isSearching ? (
-        <section aria-label="Schedule search results" className="rounded-xl border border-border bg-surface-card p-3">
+        <section aria-label="Schedule search results" className="kit-panel p-4 sm:p-5">
           <p role="status" className="text-sm font-medium">
             {filteredItems.length === 0
               ? 'No matching events in the selected categories.'
@@ -1131,14 +1043,16 @@ export function RoadmapTimeline() {
                     aria-current={jumpedItemId === item.id ? 'true' : undefined}
                     onClick={() => handleJumpToResult(item)}
                     className={cn(
-                      'flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-sm px-2 py-2 text-left text-xs hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400',
-                      jumpedItemId === item.id && 'bg-amber-500/10',
+                      'flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-sm px-2 py-2 text-left text-xs hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus',
+                      jumpedItemId === item.id && 'bg-info-soft font-bold',
                     )}
                   >
                     <span className="font-semibold">{item.title}</span>
                     <span className="text-slate-600">
                       {resultDateFormatter.formatRange(new Date(item.startDate), new Date(item.endDate))}
-                      <span className="ml-3 font-medium text-amber-700">Jump to date</span>
+                      <span className="ml-3 inline-flex items-center gap-1 font-semibold text-info">
+                        {jumpedItemId === item.id ? <><Check aria-hidden="true" size={12} />On timeline</> : 'Jump to date'}
+                      </span>
                     </span>
                   </button>
                 </li>
@@ -1147,7 +1061,7 @@ export function RoadmapTimeline() {
           )}
         </section>
       ) : view === 'timeline' && now && (lastScheduledEnd === null || nowMs > lastScheduledEnd) && (
-        <p className="rounded-lg border border-border bg-surface-card p-3 text-sm text-slate-600">
+        <p className="kit-well px-4 py-3 text-sm text-text-muted">
           No current or upcoming events are in the roadmap data yet. Past events are still searchable.
         </p>
       )}
@@ -1162,7 +1076,65 @@ export function RoadmapTimeline() {
       )}
 
       {/* Main Timeline Viewport Container */}
-      <div className={cn('relative isolate z-10 rounded-xl border border-border bg-base overflow-hidden flex-col', timelineDisplay)}>
+      <div className={cn('kit-panel roadmap-chart relative isolate z-10 min-w-0 overflow-hidden flex-col', timelineDisplay)}>
+        <header className="roadmap-chart-tools">
+          <div className="flex items-center gap-3">
+            <h2 className="text-base font-bold text-text">Timeline</h2>
+            {/* Drag Hint */}
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-xs text-text-muted select-none">
+              <Move className="size-3 shrink-0" aria-hidden="true" />
+              <span>Drag to pan</span>
+            </span>
+          </div>
+          <div className="roadmap-chart-actions">
+            {/* Zoom controls */}
+            <div className="roadmap-zoom kit-well">
+              <button
+                type="button"
+                onClick={() => handleZoom(-6)}
+                disabled={dayWidth <= 18}
+                aria-label="Zoom Out"
+                className="kit-action kit-action-quiet roadmap-zoom-step"
+                title="Zoom Out"
+              >
+                <ZoomOut className="size-3.5" aria-hidden="true" />
+              </button>
+              <span className="roadmap-scale">
+                {Math.round(dayWidth / 32 * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => handleZoom(6)}
+                disabled={dayWidth >= 60}
+                aria-label="Zoom In"
+                className="kit-action kit-action-quiet roadmap-zoom-step"
+                title="Zoom In"
+              >
+                <ZoomIn className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Jump to Launch (Chitose Debut) */}
+            <button
+              type="button"
+              onClick={handleJumpToLaunch}
+              className="kit-action kit-action-quiet roadmap-control"
+              title="Jump to Game Launch (Oct 19, 2025)"
+            >
+              <span>Launch (Oct '25)</span>
+            </button>
+
+            {/* Jump to Active / Today */}
+            <button
+              type="button"
+              onClick={handleJumpToToday}
+              className="kit-action kit-action-primary roadmap-control"
+              title="Jump to Today"
+            >
+              <LocateFixed aria-hidden="true" size={15} /><span>Jump to Active</span>
+            </button>
+          </div>
+        </header>
         {/* Scrollable Container with Pointer Drag Panning */}
         <div
           ref={scrollContainerRef}
@@ -1199,7 +1171,7 @@ export function RoadmapTimeline() {
           onPointerCancel={finishPointerDrag}
           onLostPointerCapture={finishPointerDrag}
           onDragStart={(e) => e.preventDefault()}
-          className="relative overflow-x-auto overflow-y-hidden [overflow-anchor:none] select-none touch-pan-y overscroll-x-contain scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400"
+          className="relative overflow-x-auto overflow-y-hidden [overflow-anchor:none] select-none touch-pan-y overscroll-x-contain scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
           style={{ minHeight: '480px' }}
         >
           <div
@@ -1208,22 +1180,17 @@ export function RoadmapTimeline() {
           >
             {/* Sticky Left Sidebar with Category Labels */}
             <div
-              className="sticky left-0 top-0 bottom-0 z-30 w-44 shrink-0 bg-surface-subtle border-r border-border flex flex-col"
+              className="sticky left-0 top-0 bottom-0 z-30 w-44 shrink-0 bg-surface-subtle flex flex-col"
               style={{ width: sidebarWidth }}
             >
               {/* Top Corner Box (Timezone indicator) */}
               <div
-                className="flex items-center justify-between px-2 sm:px-3 border-b border-border bg-surface-card text-xs font-semibold text-slate-600 shrink-0"
+                className="flex items-center justify-between px-2 sm:px-3 border-b border-border bg-surface-subtle text-xs font-semibold text-text-muted shrink-0"
                 style={{ height: HEADER_HEIGHT }}
               >
                 <span>Category</span>
                 <span
-                  className={cn(
-                    'tabular-nums text-[11px] font-bold px-1.5 py-0.5 rounded border',
-                    timezone === 'server'
-                      ? 'text-amber-700 bg-amber-500/10 border-amber-500/30'
-                      : 'text-emerald-700 bg-emerald-500/10 border-emerald-500/30'
-                  )}
+                  className="tabular-nums text-[11px] font-medium text-text-muted"
                   title={
                     timezone === 'server'
                       ? 'Displaying in Stella Sora Server Time (UTC-7)'
@@ -1238,16 +1205,16 @@ export function RoadmapTimeline() {
               {categoryRows.map(({ category, rowHeight, count }) => (
                 <div
                   key={category.key}
-                  className="flex flex-col justify-start px-2 py-3 sm:px-3 border-b border-border shrink-0 bg-surface-subtle"
+                  className="flex flex-col justify-start px-2 py-3 sm:px-3 border-b border-border-subtle shrink-0 bg-surface-subtle"
                   style={{ height: rowHeight }}
                 >
                   <div className="flex items-center gap-2">
-                    <span className={cn('size-2.5 rounded-full shrink-0', category.dotColor)} />
-                    <span className="text-xs font-bold text-foreground truncate">
+                    <CategoryIcon category={category.key} />
+                    <span className="min-w-0 text-xs font-bold leading-tight text-text">
                       {categoryLabel(category)}
                     </span>
                   </div>
-                  <span className="text-[11px] text-muted-foreground mt-1 tabular-nums">
+                  <span className="text-[11px] text-text-muted mt-1 ms-6 tabular-nums">
                     {count} {count === 1 ? 'entry' : 'entries'}
                   </span>
                 </div>
@@ -1281,8 +1248,8 @@ export function RoadmapTimeline() {
                     </div>
                   ))}
                   {todayX !== null && (
-                    <div className="pointer-events-none absolute inset-y-0 z-10 flex items-center border-l border-rose-500" style={{ left: todayX }}>
-                      <span className="ml-1 rounded-sm bg-rose-600 px-1.5 py-0.5 text-[11px] leading-none font-bold text-white">Today</span>
+                    <div className="pointer-events-none absolute inset-y-0 z-10 flex items-center border-l border-info" style={{ left: todayX }}>
+                      <span className="ml-1 rounded-sm bg-info-soft px-1.5 py-0.5 text-[11px] leading-none font-bold text-info">Today</span>
                     </div>
                   )}
                 </div>
@@ -1295,7 +1262,7 @@ export function RoadmapTimeline() {
                       className={cn(
                         'absolute top-0 bottom-0 flex items-center justify-center tabular-nums text-[11px] border-r border-border/20',
                         d.isWeekend
-                          ? 'bg-sky-500/[0.08] text-sky-700 font-semibold'
+                          ? 'bg-info-soft text-info font-semibold'
                           : 'text-muted-foreground'
                       )}
                       style={{ left: d.x, width: dayWidth }}
@@ -1304,7 +1271,7 @@ export function RoadmapTimeline() {
                     </div>
                   ))}
                   {todayX !== null && (
-                    <div className="pointer-events-none absolute inset-y-0 border-l border-rose-500/45" style={{ left: todayX }} />
+                    <div className="pointer-events-none absolute inset-y-0 border-l border-info/60" style={{ left: todayX }} />
                   )}
                 </div>
               </div>
@@ -1314,7 +1281,7 @@ export function RoadmapTimeline() {
                 className="absolute inset-0 top-[44px] pointer-events-none"
                 style={{
                   backgroundImage:
-                    'linear-gradient(to right, rgba(15, 23, 42, 0.10) 1px, transparent 1px)',
+                    'linear-gradient(to right, var(--color-border-subtle) 1px, transparent 1px)',
                   backgroundSize: `${dayWidth}px 100%`,
                 }}
               >
@@ -1322,7 +1289,7 @@ export function RoadmapTimeline() {
                   d.isWeekend ? (
                     <div
                       key={d.x}
-                      className="absolute top-0 bottom-0 bg-sky-500/[0.04]"
+                      className="absolute top-0 bottom-0 bg-info/[0.045]"
                       style={{ left: d.x, width: dayWidth }}
                     />
                   ) : null
@@ -1335,7 +1302,7 @@ export function RoadmapTimeline() {
                   m.left > 0 ? (
                     <div
                       key={m.key}
-                      className="absolute inset-y-0 border-l border-sky-400/45"
+                      className="absolute inset-y-0 border-l border-border"
                       style={{ left: m.left }}
                     />
                   ) : null
@@ -1344,7 +1311,7 @@ export function RoadmapTimeline() {
 
               {todayX !== null && (
                 <div
-                  className="pointer-events-none absolute inset-y-0 w-px bg-rose-500/25"
+                  className="pointer-events-none absolute inset-y-0 w-px bg-info/55"
                   style={{ left: todayX }}
                 />
               )}
@@ -1353,7 +1320,7 @@ export function RoadmapTimeline() {
               {categoryRows.map(({ category, entries, lanes, rowHeight, isMainStory }) => (
                 <div
                   key={category.key}
-                  className="relative border-b border-slate-200"
+                  className="relative border-b border-border-subtle"
                   style={{ height: rowHeight }}
                 >
                   {entries.map((entry) => {
@@ -1388,12 +1355,11 @@ export function RoadmapTimeline() {
                     const isOngoing = now !== null && nowMs >= Date.parse(item.startDate) && nowMs <= Date.parse(item.endDate);
                     const stickyInset = sidebarWidth + 10;
 
-                    if (item.category === 'banners' || entry.shop) {
+                    if (item.category === 'banners' || item.category === 'events' || item.category === 'playableEvents') {
                       return (
                         <RoadmapFeaturedCard
                           key={item.id}
                           entry={entry}
-                          eventCardClass={item.category === 'events' ? COLOR_STYLES[item.colorTheme].card : undefined}
                           left={left}
                           width={width}
                           top={top}

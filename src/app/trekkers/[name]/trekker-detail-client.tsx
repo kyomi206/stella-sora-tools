@@ -150,22 +150,9 @@ function ProfileBox({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        'relative rounded-lg bg-surface-elevated/70 dark:bg-[#111927] border border-border-subtle dark:border-[#1e3458] overflow-hidden flex flex-col justify-between min-h-[84px] shadow-xs',
-        className
-      )}
-    >
-      <div className="flex items-center">
-        <div className="bg-[#2e4b84] px-3.5 py-1 text-xs font-bold text-white tracking-wide [clip-path:polygon(0_0,100%_0,calc(100%-12px)_100%,0_100%)] pr-5 select-none">
-          {label}
-        </div>
-      </div>
-      <div className="px-3.5 pt-2 pb-3 flex-1 flex flex-col justify-start">
-        {children}
-      </div>
-      <div className="absolute bottom-0 inset-x-0 h-0.5 border-b border-dashed border-[#2e4b84]/50 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 h-[3px] w-12 bg-[#2e4b84] [clip-path:polygon(0_0,calc(100%-6px)_0,100%_100%,0_100%)] pointer-events-none" />
+    <div className={cn('kit-well min-w-0 px-3.5 py-3', className)}>
+      <div className="text-xs font-medium leading-snug text-text-muted">{label}</div>
+      <div className="mt-1">{children}</div>
     </div>
   );
 }
@@ -414,20 +401,9 @@ export default function TrekkerDetailClient({
     : 'Portrait';
 
   // Dock navigation cycle helper
-  const cycleTab = (direction: 'prev' | 'next') => {
-    const currentIndex = DOCK_TABS.findIndex((t) => t.key === activeTab);
-    if (direction === 'prev') {
-      const nextIdx = (currentIndex - 1 + DOCK_TABS.length) % DOCK_TABS.length;
-      setActiveTab(DOCK_TABS[nextIdx].key);
-    } else {
-      const nextIdx = (currentIndex + 1) % DOCK_TABS.length;
-      setActiveTab(DOCK_TABS[nextIdx].key);
-    }
-  };
-
   const fullIllustrationAside = (
-    <aside className="lg:sticky lg:top-16">
-      <div className="game-card celestial-card overflow-hidden">
+    <aside className="min-w-0 lg:sticky lg:top-32 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+      <div className="kit-panel overflow-hidden">
         {/* Top Rarity Accent Strip */}
         <div
           className={cn(
@@ -439,7 +415,7 @@ export default function TrekkerDetailClient({
         />
 
         {/* Full Illustration Viewport */}
-        <div className="relative aspect-[3/4.3] min-h-[480px] bg-surface-subtle dark:bg-[#090d16] flex items-center justify-center p-4 overflow-hidden select-none">
+        <div className="relative h-[clamp(14rem,42svh,23rem)] lg:h-auto lg:aspect-[3/4.3] bg-surface-subtle flex items-center justify-center p-4 overflow-hidden select-none">
           {/* Top-right floating controls (1/N counter + open full image) */}
           <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
             {illustrations.length > 0 && (
@@ -514,30 +490,51 @@ export default function TrekkerDetailClient({
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6 space-y-6 flex flex-col justify-between min-h-[700px]">
-      <div className="space-y-6 pb-24 scroll-pb-24 [&_a]:scroll-mb-24 [&_button]:scroll-mb-24 [&_input]:scroll-mb-24">
-        <h1 className="sr-only">{character.name.EN}</h1>
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-5 sm:px-6 sm:py-8">
+      <div className="space-y-5 sm:space-y-6 [&_a]:scroll-mt-32 [&_button]:scroll-mt-32 [&_input]:scroll-mt-32">
+        <h1 className={cn('text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl', activeTab === 'details' && 'sr-only')}>{character.name.EN}</h1>
+        <nav aria-label="Trekker sections" className="sticky top-12 z-20 mx-auto w-full rounded-2xl bg-surface-elevated p-1 shadow-sm">
+          <div role="tablist" aria-label="Trekker details" className="grid grid-cols-5 gap-0.5 sm:gap-1">
+            {DOCK_TABS.map(({ key, label, icon: Icon }, index) => (
+              <button key={key} id={'trekker-tab-' + key} role="tab" type="button"
+                aria-selected={activeTab === key} aria-controls={'trekker-panel-' + key}
+                tabIndex={activeTab === key ? 0 : -1} onClick={() => setActiveTab(key)}
+                onKeyDown={e => {
+                  const last = DOCK_TABS.length - 1;
+                  const i = e.key === 'ArrowRight' ? (index + 1) % DOCK_TABS.length
+                    : e.key === 'ArrowLeft' ? (index + last) % DOCK_TABS.length
+                    : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
+                  if (i < 0) return;
+                  e.preventDefault();
+                  const next = DOCK_TABS[i].key;
+                  setActiveTab(next);
+                  document.getElementById('trekker-tab-' + next)?.focus();
+                }}
+                className="kit-choice relative flex min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[11px] font-semibold leading-tight sm:flex-row sm:gap-2 sm:px-2 sm:text-sm">
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span>{label}</span>
+                {activeTab === key && <span aria-hidden="true" className="absolute inset-x-1/3 bottom-0 h-0.5 rounded-full bg-info" />}
+              </button>
+            ))}
+          </div>
+        </nav>
 
         {/* ==================================================================== */}
         {/* TAB 1: DETAILS (FULL ILLUSTRATION ON LEFT + HEADER & TELEMETRY RIGHT) */}
         {/* ==================================================================== */}
         <section
-          role="tabpanel"
+          role="tabpanel" id="trekker-panel-details" aria-labelledby="trekker-tab-details" tabIndex={0}
           hidden={activeTab !== 'details'}
           className={cn(
             activeTab === 'details'
-              ? 'grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[410px_1fr] gap-6 items-start'
+              ? 'grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]'
               : 'hidden'
           )}
         >
-          {activeTab === 'details' && fullIllustrationAside}
-
-            {/* Right Column: SchaleDB-Style Identity Header + Profile + Combat Telemetry */}
-            <div className="space-y-5">
-              {/* Identity Header (image.png layout, open without outer card) */}
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 px-1">
+          {/* Identity precedes artwork on narrow viewports. */}
+            <div className="min-w-0 space-y-1.5 lg:col-start-2 lg:row-start-1">
                 {/* Left: Stars + Name + Faction + Badges + Actions */}
-                <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                       {/* Star Rating */}
                       <RarityStars count={character.star} size="md" />
 
@@ -564,7 +561,7 @@ export default function TrekkerDetailClient({
 
                       {/* Canonical Badges */}
                       <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
-                        <span className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-surface-elevated border border-border-subtle font-semibold text-slate-800 dark:text-white">
+                        <span className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-surface-subtle font-semibold text-slate-800 dark:text-white">
                           <img
                             src={`/ss-element/${character.element}.webp`}
                             alt={character.element}
@@ -576,11 +573,11 @@ export default function TrekkerDetailClient({
                           {character.element}
                         </span>
 
-                        <span className="inline-flex items-center py-1 px-2.5 rounded-full bg-surface-elevated border border-border-subtle font-semibold text-slate-800 dark:text-white">
+                        <span className="inline-flex items-center py-1 px-2.5 rounded-full bg-surface-subtle font-semibold text-slate-800 dark:text-white">
                           {character.class}
                         </span>
 
-                        <span className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-surface-elevated border border-border-subtle font-semibold text-slate-800 dark:text-white">
+                        <span className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-surface-subtle font-semibold text-slate-800 dark:text-white">
                           <img
                             src={`/ss-class/${character.attackType}.png`}
                             alt=""
@@ -598,7 +595,7 @@ export default function TrekkerDetailClient({
                       <div className="flex flex-wrap items-center gap-2 pt-1.5">
                         <Link
                           href={`/builder?char=${character.id}`}
-                          className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs transition-colors press-feedback cursor-pointer"
+                          className="kit-action kit-action-primary gap-1.5 text-xs"
                         >
                           <Layers className="size-3.5" aria-hidden="true" />
                           <span>Load in Preset Visualizer</span>
@@ -606,7 +603,7 @@ export default function TrekkerDetailClient({
 
                         <Link
                           href={`/bond?char=${character.id}`}
-                          className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg border border-border-subtle bg-surface-elevated hover:bg-surface-hover text-slate-700 dark:text-white text-xs font-medium transition-colors"
+                          className="kit-action kit-action-secondary gap-1.5 text-xs"
                         >
                           <Gift className="size-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                           <span>Affinity Calc</span>
@@ -616,42 +613,26 @@ export default function TrekkerDetailClient({
                           href={`https://stellasora.miraheze.org/wiki/${encodeURIComponent(character.name.EN.replace(/ /g, '_'))}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1 h-8 px-2 text-xs text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors"
+                          className="kit-action kit-action-quiet gap-1 text-xs"
                         >
                           <span>Open Wiki Entry</span>
                           <ExternalLink className="size-3" aria-hidden="true" />
                         </a>
                       </div>
                     </div>
-
-                  {/* Right: Square Portrait Thumbnail (image.png top-right) */}
-                  <div className="hidden sm:block shrink-0">
-                    <div className="size-24 rounded-xl overflow-hidden border border-border-subtle bg-slate-900">
-                      <img
-                        src={headUrl}
-                        alt={`${character.name.EN} Portrait`}
-                        className="w-full h-full object-cover object-top"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          if (!target.dataset.fallbackApplied) {
-                            target.dataset.fallbackApplied = '1';
-                            target.src = '/bastelina.png';
-                          }
-                        }}
-                      />
-                    </div>
-                  </div>
-              </div>
+            </div>
+            {activeTab === 'details' && fullIllustrationAside}
+            <div className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-2">
 
               {/* Profile Card Window */}
-              <div className="game-card celestial-card p-5 sm:p-6 space-y-4">
+              <div className="kit-panel p-5 sm:p-6 space-y-4">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                   Profile
                 </h2>
 
                 {/* Profile Description / Story Box */}
                 {lore?.profile && (
-                  <div className="rounded-xl bg-surface-elevated/70 dark:bg-[#111927] border border-border-subtle dark:border-[#1e3458] p-4 sm:p-5 text-sm text-slate-800 dark:text-white/90 leading-relaxed space-y-3 font-normal">
+                  <div className="max-w-prose space-y-3 text-sm leading-relaxed text-text">
                     {lore.profile
                       .replace(/^"+|"+$/g, '')
                       .split(/\n\s*\n/)
@@ -664,19 +645,19 @@ export default function TrekkerDetailClient({
                 {/* 3-Column Metadata Grid (Experience, Birthday, Faction) */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <ProfileBox label="Experience">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.experience || '—'}
                     </span>
                   </ProfileBox>
 
                   <ProfileBox label="Birthday">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.birthday || '—'}
                     </span>
                   </ProfileBox>
 
                   <ProfileBox label="Faction">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.faction || '—'}
                     </span>
                   </ProfileBox>
@@ -694,19 +675,19 @@ export default function TrekkerDetailClient({
                 {/* Tactical & Lore Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <ProfileBox label="Weapon">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.weapon || '—'}
                     </span>
                   </ProfileBox>
 
                   <ProfileBox label="Style">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.style || '—'}
                     </span>
                   </ProfileBox>
 
                   <ProfileBox label="Address">
-                    <span className="text-sm sm:text-base font-bold text-[#0e7490] dark:text-[#22d3ee] leading-snug block break-words">
+                    <span className="text-sm sm:text-base font-bold text-info leading-snug block break-words">
                       {lore?.address || '—'}
                     </span>
                   </ProfileBox>
@@ -741,7 +722,7 @@ export default function TrekkerDetailClient({
               </div>
 
               {/* Base Attributes */}
-              <div className="game-card celestial-card p-5 sm:p-6 space-y-5">
+              <div className="kit-panel p-5 sm:p-6 space-y-5">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                   Base Attributes
                 </h2>
@@ -752,7 +733,7 @@ export default function TrekkerDetailClient({
                     <span className="font-medium text-slate-700 dark:text-white">
                       Selected Level
                     </span>
-                    <span className="tabular-nums text-sm font-bold text-amber-700 dark:text-amber-400">
+                    <span className="tabular-nums text-sm font-bold text-info">
                       Lv. {statLevel} <span className="text-xs text-slate-600 dark:text-white/75 font-normal">/ 90</span>
                     </span>
                   </div>
@@ -769,8 +750,8 @@ export default function TrekkerDetailClient({
                 </div>
 
                 {/* Clean 4-Cell Divided Stat Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 border border-border-subtle rounded-xl bg-surface-elevated/60 overflow-hidden max-sm:[&>*:not(:first-child)]:border-t sm:[&>*:nth-child(2n)]:border-l sm:[&>*:nth-child(n+3)]:border-t border-border-subtle">
-                  <div className="px-4 py-3 flex items-baseline justify-between gap-3 border-border-subtle">
+                <div className="kit-well grid grid-cols-1 gap-x-3 py-1 sm:grid-cols-2">
+                  <div className="flex items-baseline gap-3 px-4 py-2">
                     <span className="text-xs font-semibold text-slate-700 dark:text-white">
                       HP{' '}
                       <span className="font-normal text-slate-500 dark:text-slate-400">
@@ -782,7 +763,7 @@ export default function TrekkerDetailClient({
                     </span>
                   </div>
 
-                  <div className="px-4 py-3 flex items-baseline justify-between gap-3 border-border-subtle">
+                  <div className="flex items-baseline gap-3 px-4 py-2">
                     <span className="text-xs font-semibold text-slate-700 dark:text-white">
                       ATK{' '}
                       <span className="font-normal text-slate-500 dark:text-slate-400">
@@ -794,7 +775,7 @@ export default function TrekkerDetailClient({
                     </span>
                   </div>
 
-                  <div className="px-4 py-3 flex items-baseline justify-between gap-3 border-border-subtle">
+                  <div className="flex items-baseline gap-3 px-4 py-2">
                     <span className="text-xs font-semibold text-slate-700 dark:text-white">
                       DEF{' '}
                       <span className="font-normal text-slate-500 dark:text-slate-400">
@@ -806,7 +787,7 @@ export default function TrekkerDetailClient({
                     </span>
                   </div>
 
-                  <div className="px-4 py-3 flex items-baseline justify-between gap-3 border-border-subtle">
+                  <div className="flex items-baseline gap-3 px-4 py-2">
                     <span className="text-xs font-semibold text-slate-700 dark:text-white">
                       VUL{' '}
                       <span className="font-normal text-slate-500 dark:text-slate-400">
@@ -832,9 +813,9 @@ export default function TrekkerDetailClient({
                 const discElementLabel = discElement === 'None' ? 'Neutral' : discElement;
 
                 return (
-                  <div className="game-card celestial-card p-5 sm:p-6 space-y-4">
+                  <div className="kit-panel p-5 sm:p-6 space-y-4">
                     <div className="flex items-center gap-2">
-                      <Disc className="size-5 text-[#0e7490] dark:text-[#22d3ee]" aria-hidden="true" />
+                      <Disc className="size-5 text-info" aria-hidden="true" />
                       <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                         Featured Runic Disc
                       </h2>
@@ -842,7 +823,7 @@ export default function TrekkerDetailClient({
 
                     <Link
                       href={`/discs/${discSlug}`}
-                      className="group w-full rounded-xl bg-surface-elevated/70 border border-border-subtle hover:border-border-hover hover:bg-surface-hover p-3.5 flex items-center gap-4 transition-colors press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="kit-well group flex w-full items-center gap-4 p-3.5 text-left hover:bg-surface-hover"
                     >
                       <div className="relative size-16 rounded-lg overflow-hidden shrink-0 border border-border-subtle bg-base">
                         <img
@@ -891,23 +872,23 @@ export default function TrekkerDetailClient({
           {/* TAB 2: COMBAT SKILLS (VERTICAL SELECTOR RAIL & CORNER BRACKETS)     */}
           {/* ==================================================================== */}
           <section
-            role="tabpanel"
+            role="tabpanel" id="trekker-panel-skills" aria-labelledby="trekker-tab-skills" tabIndex={0}
             hidden={activeTab !== 'skills'}
             className={cn(
               activeTab === 'skills'
-                ? 'grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[410px_1fr] gap-6 items-start'
+                ? 'mx-auto w-full max-w-5xl'
                 : 'hidden'
             )}
           >
-            {activeTab === 'skills' && fullIllustrationAside}
+
             <div className="min-w-0 space-y-4">
-              <div className="game-card celestial-card p-5 space-y-4">
+              <div className="kit-panel p-5 space-y-4">
                 {/* Level Controls Header */}
-                <div className="border-b border-border-subtle pb-3">
+                <div className="pb-1">
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">
                     Combat Skills
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-white/80">
+                  <p className="text-sm leading-snug text-text-muted">
                     Select a skill to inspect level scaling.
                   </p>
                 </div>
@@ -918,7 +899,7 @@ export default function TrekkerDetailClient({
                     <span className="text-slate-600 dark:text-white">
                       Skill Level Scaling (Lv 1–13)
                     </span>
-                    <span className="tabular-nums text-sm font-bold text-amber-700 dark:text-amber-400">
+                    <span className="tabular-nums text-sm font-bold text-info">
                       Lv. {skillLevel} <span className="text-xs text-slate-600 dark:text-white/75 font-normal">/ 13</span>
                     </span>
                   </div>
@@ -937,7 +918,7 @@ export default function TrekkerDetailClient({
                 {/* Vertical Rail + Ability Details Display */}
                 <div className="flex flex-col md:flex-row gap-4 pt-2">
                   {/* Left Rail: Vertical Ability Selector with Target Corner Brackets */}
-                  <div className="flex flex-row flex-wrap md:flex-nowrap md:flex-col gap-2 shrink-0 md:w-52 pb-1 md:pb-0">
+                  <div className="grid min-w-0 grid-cols-2 gap-2 md:flex md:w-52 md:shrink-0 md:flex-col">
                     {[
                       { key: 'normalAtk', label: 'Normal Attack' },
                       { key: 'skill', label: 'Combat Skill' },
@@ -953,24 +934,12 @@ export default function TrekkerDetailClient({
                           aria-pressed={isActive}
                           onClick={() => setActiveSkillKey(tab.key as any)}
                           className={cn(
-                            'relative p-2.5 rounded-xl border text-left transition-colors press-feedback cursor-pointer flex items-center gap-2.5 shrink-0 md:w-full',
-                            isActive
-                              ? 'bg-[#0abec5]/10 border-teal-600 dark:border-teal-400'
-                              : 'bg-surface-elevated/80 border-border-subtle hover:bg-surface-hover text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white'
+                            'kit-choice relative flex w-full items-center justify-start gap-2 p-2 text-left', isActive && 'font-bold'
                           )}
                         >
-                          {/* Target Corner Brackets on Active Ability */}
-                          {isActive && (
-                            <>
-                              <span className="absolute top-0 left-0 size-2 border-t-2 border-l-2 border-teal-600 dark:border-teal-400 pointer-events-none" />
-                              <span className="absolute top-0 right-0 size-2 border-t-2 border-r-2 border-teal-600 dark:border-teal-400 pointer-events-none" />
-                              <span className="absolute bottom-0 left-0 size-2 border-b-2 border-l-2 border-teal-600 dark:border-teal-400 pointer-events-none" />
-                              <span className="absolute bottom-0 right-0 size-2 border-b-2 border-r-2 border-teal-600 dark:border-teal-400 pointer-events-none" />
-                            </>
-                          )}
 
                           <div className={cn(
-                            'size-9 rounded-lg border overflow-hidden shrink-0 flex items-center justify-center p-1 transition-colors',
+                            'size-7 shrink-0 overflow-hidden rounded-lg border p-0.5 transition-colors md:size-9 md:p-1',
                             isActive
                               ? 'bg-gradient-to-b from-[#1b5b9c] to-[#0f345c] border-cyan-400'
                               : 'bg-gradient-to-b from-[#163a63] to-[#0d223a] border-cyan-500/40'
@@ -996,10 +965,10 @@ export default function TrekkerDetailClient({
                           </div>
 
                           <div className="min-w-0">
-                            <span className="block text-xs font-bold leading-tight truncate text-slate-900 dark:text-white">
-                              {tab.label}
+                            <span className="block text-xs font-bold leading-snug text-text">
+                              {isActive && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-info" />}{tab.label}
                             </span>
-                            <span className="block text-[11px] text-slate-600 dark:text-white/75 truncate">
+                            <span className="mt-0.5 block text-[11px] leading-snug text-text-muted">
                               {abilityData?.name || 'Standard'}
                             </span>
                           </div>
@@ -1020,7 +989,7 @@ export default function TrekkerDetailClient({
                           className={cn(!isActiveSkill && 'hidden')}
                         >
                           {skillItem ? (
-                            <div className="p-4 rounded-xl bg-surface-elevated/60 border border-border-subtle space-y-3.5">
+                            <div className="p-4 rounded-xl bg-surface-subtle space-y-3.5">
                               <div className="flex items-start justify-between gap-3 flex-wrap">
                                 <div className="flex items-center gap-3">
                                   <div className="size-14 rounded-xl bg-gradient-to-b from-[#1b5b9c] to-[#0f345c] border-2 border-cyan-600 dark:border-cyan-400 overflow-hidden shrink-0 flex items-center justify-center p-1.5">
@@ -1059,7 +1028,7 @@ export default function TrekkerDetailClient({
                                       <span>•</span>
                                       <span>
                                         Energy:{' '}
-                                        <strong className={skillItem.energy ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-700 dark:text-white'}>
+                                        <strong className={skillItem.energy ? 'text-info font-bold' : 'text-slate-700 dark:text-white'}>
                                           {skillItem.energy ? `${skillItem.energy}` : '—'}
                                         </strong>
                                       </span>
@@ -1073,7 +1042,7 @@ export default function TrekkerDetailClient({
                               </div>
 
                               {/* Skill Description */}
-                              <div className="p-4 rounded-xl bg-surface-elevated border border-border-subtle text-xs sm:text-sm text-slate-700 dark:text-white leading-relaxed whitespace-pre-line font-normal">
+                              <div className="pt-2 text-sm text-slate-700 dark:text-white leading-relaxed whitespace-pre-line font-normal">
                                 <div className="max-w-[70ch]">
                                   <PotentialDesc
                                     descTemplate={formatSkillDesc(skillItem.desc, skillItem.params, skillLevel)}
@@ -1102,14 +1071,14 @@ export default function TrekkerDetailClient({
           {/* TAB 3: POTENTIALS (AUTHENTIC WHOLE-IMAGE CARDS & SPEECH BUBBLE)     */}
           {/* ==================================================================== */}
           <section
-            role="tabpanel"
+            role="tabpanel" id="trekker-panel-potentials" aria-labelledby="trekker-tab-potentials" tabIndex={0}
             hidden={activeTab !== 'potentials'}
             className={cn(activeTab === 'potentials' ? 'space-y-4' : 'hidden')}
           >
               {/* Top Navigation Bar: Segmented [ Main ] / [ Support ] + Level Slider + Preset Link */}
-              <div className="game-card celestial-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="kit-panel p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <div className="inline-flex p-1 rounded-full bg-surface-elevated border border-border-subtle shadow-xs">
+                  <div className="inline-flex p-1 rounded-full bg-surface-subtle shadow-xs">
                     <button
                       type="button"
                       aria-pressed={potentialSlotMode === 'main'}
@@ -1117,7 +1086,7 @@ export default function TrekkerDetailClient({
                       className={cn(
                         'px-6 py-1.5 rounded-full text-xs font-bold transition-colors press-feedback cursor-pointer',
                         potentialSlotMode === 'main'
-                          ? 'bg-[#1e325c] text-white shadow-xs'
+                          ? 'bg-info-soft text-info underline decoration-2 underline-offset-4'
                           : 'text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white'
                       )}
                     >
@@ -1130,7 +1099,7 @@ export default function TrekkerDetailClient({
                       className={cn(
                         'px-6 py-1.5 rounded-full text-xs font-bold transition-colors press-feedback cursor-pointer',
                         potentialSlotMode === 'support'
-                          ? 'bg-[#1e325c] text-white shadow-xs'
+                          ? 'bg-info-soft text-info underline decoration-2 underline-offset-4'
                           : 'text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white'
                       )}
                     >
@@ -1141,9 +1110,9 @@ export default function TrekkerDetailClient({
 
                 <div className="flex items-center gap-3 ml-auto">
                   {/* Compact Level Scaling Control */}
-                  <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-elevated border border-border-subtle text-xs">
+                  <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-subtle text-xs">
                     <span className="text-slate-700 dark:text-white/85 font-medium whitespace-nowrap tabular-nums">
-                      Lv. <strong className="font-mono text-amber-700 dark:text-amber-400">{potentialLevel}</strong>/9
+                      Lv. <strong className="font-mono text-info">{potentialLevel}</strong>/9
                     </span>
                     <input
                       type="range"
@@ -1159,7 +1128,7 @@ export default function TrekkerDetailClient({
 
                   <Link
                     href={`/builder?char=${character.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-elevated hover:bg-surface-hover border border-border text-slate-800 dark:text-white text-xs font-bold transition-colors press-feedback shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-subtle hover:bg-surface-hover text-slate-800 dark:text-white text-xs font-bold transition-colors press-feedback shadow-xs"
                   >
                     <span>System Preset</span>
                   </Link>
@@ -1440,7 +1409,7 @@ export default function TrekkerDetailClient({
                         </div>
                       );
                     })() : (
-                      <div className="p-8 text-center text-xs text-slate-600 dark:text-white/75 rounded-2xl bg-surface-elevated border border-border-subtle">
+                      <div className="p-8 text-center text-xs text-slate-600 dark:text-white/75 rounded-2xl bg-surface-subtle">
                         Select a potential to inspect.
                       </div>
                     )}
@@ -1456,7 +1425,7 @@ export default function TrekkerDetailClient({
                       {/* Cyan Ribbon Header */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h2 className="bg-[#0e7490] text-white px-3 py-1 font-bold text-xs tracking-wide inline-flex items-center rounded-sm [clip-path:polygon(0_0,calc(100%-8px)_0,100%_100%,0_100%)]">
+                          <h2 className="text-base font-bold text-text">
                             {build.title}
                           </h2>
                           {build.description && (
@@ -1487,7 +1456,7 @@ export default function TrekkerDetailClient({
                                 'group relative aspect-[3/3.8] rounded-lg overflow-hidden border cursor-pointer transition-transform transition-colors duration-150 press-feedback text-left bg-[#0f172a]',
                                 isSelected
                                   ? 'ring-2 ring-[#8ecb70] border-[#8ecb70] -translate-y-0.5'
-                                  : 'border-border-subtle hover:-translate-y-0.5 hover:shadow-md'
+                                  : 'border-transparent hover:border-[var(--color-info)]'
                               )}
                             >
                               {/* Target Corner Brackets on Active / Hovered Card */}
@@ -1536,17 +1505,17 @@ export default function TrekkerDetailClient({
           {/* TAB 4: TALENTS (T1–T5)                                               */}
           {/* ==================================================================== */}
           <section
-            role="tabpanel"
+            role="tabpanel" id="trekker-panel-talents" aria-labelledby="trekker-tab-talents" tabIndex={0}
             hidden={activeTab !== 'talents'}
             className={cn(
               activeTab === 'talents'
-                ? 'grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[410px_1fr] gap-6 items-start'
+                ? 'mx-auto w-full max-w-5xl'
                 : 'hidden'
             )}
           >
-            {activeTab === 'talents' && fullIllustrationAside}
+
             <div className="min-w-0 space-y-5">
-              <div className="game-card celestial-card p-5 sm:p-6 space-y-6">
+              <div className="kit-panel p-5 sm:p-6 space-y-6">
                 {exactTalents.map((tierData) => (
                   <div key={tierData.tier} className="space-y-1.5">
                     <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
@@ -1570,19 +1539,19 @@ export default function TrekkerDetailClient({
           {/* TAB 5: AFFINITY & LOVED GIFTS MATRIX                                 */}
           {/* ==================================================================== */}
           <section
-            role="tabpanel"
+            role="tabpanel" id="trekker-panel-affinity" aria-labelledby="trekker-tab-affinity" tabIndex={0}
             hidden={activeTab !== 'affinity'}
             className={cn(
               activeTab === 'affinity'
-                ? 'grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[410px_1fr] gap-6 items-start'
+                ? 'mx-auto w-full max-w-5xl'
                 : 'hidden'
             )}
           >
-            {activeTab === 'affinity' && fullIllustrationAside}
+
             <div className="min-w-0 space-y-6">
               {/* Loved Gifts Showcase Card */}
-              <div className="game-card celestial-card p-5 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border-subtle pb-3">
+              <div className="kit-panel p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
                   <div className="space-y-1">
                     <h2 className="text-base font-bold text-slate-900 dark:text-white">
                       Loved Gifts Collection ({lovedGifts.length})
@@ -1604,7 +1573,7 @@ export default function TrekkerDetailClient({
 
                   <Link
                     href={`/bond?char=${character.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs transition-colors press-feedback shrink-0"
+                    className="kit-action kit-action-primary gap-1.5 text-xs"
                   >
                     <Gift className="size-3.5" aria-hidden="true" />
                     <span>Calculate in Affinity Tool</span>
@@ -1626,10 +1595,10 @@ export default function TrekkerDetailClient({
                         {gifts.map((gift) => (
                           <div
                             key={gift.id}
-                            className="p-3.5 rounded-xl border border-border-subtle bg-surface-elevated flex"
+                            className="p-3.5 rounded-xl bg-surface-subtle flex"
                           >
                             <div className="flex items-start gap-3 w-full">
-                              <div className="size-12 rounded-lg bg-surface-elevated border border-border overflow-hidden shrink-0 flex items-center justify-center p-1">
+                              <div className="size-12 rounded-lg bg-surface-subtle overflow-hidden shrink-0 flex items-center justify-center p-1">
                                 <img
                                   src={gift.imageUrl}
                                   alt={gift.name}
@@ -1670,72 +1639,6 @@ export default function TrekkerDetailClient({
             </section>
         </div>
 
-        {/* ==================================================================== */}
-        {/* AUTHENTIC IN-GAME BOTTOM DOCK NAVIGATION BAR                        */}
-        {/* ==================================================================== */}
-        <div className="sticky bottom-3 z-30 w-full pt-2 pointer-events-none">
-          <div className="pointer-events-auto w-full max-w-2xl mx-auto p-1 rounded-xl bg-surface-card dark:bg-[#0d1f38] border border-border dark:border-[#1a3250] shadow-md flex items-center justify-between gap-1">
-            <button
-              type="button"
-              aria-label="Previous section"
-              onClick={() => cycleTab('prev')}
-              className="p-1.5 rounded-lg bg-surface-elevated/80 hover:bg-surface-hover text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </button>
-
-            <div className="flex-1 grid grid-cols-5 gap-1">
-              {DOCK_TABS.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() => setActiveTab(tab.key)}
-                    className={cn(
-                      'group relative px-2 py-2 text-xs font-semibold tracking-wide transition-colors press-feedback cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                      isActive
-                        ? 'bg-[#132c4a] dark:bg-[#16365c] text-white border-b-2 border-[#0e7490] dark:border-[#0abec5] sm:[clip-path:polygon(7px_0%,100%_0%,calc(100%-7px)_100%,0%_100%)]'
-                        : 'bg-surface-elevated/70 dark:bg-[#0e2138]/60 hover:bg-surface-hover dark:hover:bg-[#163050] text-slate-700 dark:text-white/85 hover:text-slate-900 dark:hover:text-white border border-border-subtle/50 dark:border-[#1b3455]/50'
-                    )}
-                  >
-                    <Icon
-                      className={cn(
-                        'size-3.5 shrink-0 transition-colors',
-                        isActive
-                          ? 'text-white'
-                          : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={cn(
-                        'font-bold tracking-wide whitespace-nowrap text-xs',
-                        isActive
-                          ? 'text-white'
-                          : 'text-slate-700 dark:text-white/85 group-hover:text-slate-900 dark:group-hover:text-white'
-                      )}
-                    >
-                      {tab.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              aria-label="Next section"
-              onClick={() => cycleTab('next')}
-              className="p-1.5 rounded-lg bg-surface-elevated/80 hover:bg-surface-hover text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
       {/* ==================================================================== */}
       {/* TAROT INSPECT MODAL: ARCHED PRESENTATION                              */}
       {/* ==================================================================== */}
@@ -1753,7 +1656,7 @@ export default function TrekkerDetailClient({
           <div
             ref={modalDialogRef}
             className={cn(
-              'w-full max-w-lg max-h-[90vh] overflow-y-auto game-card celestial-card rounded-3xl border-2 border-pink-500/50 p-5 sm:p-6 space-y-4 shadow-xl relative bg-surface-card',
+              'kit-float relative max-h-[90dvh] w-full max-w-lg space-y-4 overflow-y-auto p-5 sm:p-6',
               isPotentialModalClosing ? 'modal-exit' : 'modal-entrance'
             )}
             onClick={(e) => e.stopPropagation()}
@@ -1808,7 +1711,7 @@ export default function TrekkerDetailClient({
                   'px-2 py-0.5 rounded font-semibold capitalize',
                   inspectedPotential.isCore
                     ? 'bg-[#be185d] text-white font-bold'
-                    : 'bg-surface-elevated border border-border-subtle text-slate-700 dark:text-white'
+                    : 'bg-surface-subtle text-slate-700 dark:text-white'
                 )}
               >
                 {inspectedPotential.rarity || (inspectedPotential.isCore ? 'Core' : 'Standard')}
@@ -1818,12 +1721,12 @@ export default function TrekkerDetailClient({
                 Slot: {inspectedPotential.slot}
               </span>
 
-              <span className="px-2 py-0.5 rounded bg-surface-elevated border border-border-subtle text-slate-600 dark:text-white/80 tabular-nums">
+              <span className="px-2 py-0.5 rounded bg-surface-subtle text-slate-600 dark:text-white/80 tabular-nums">
                 Max Lv: {inspectedPotential.maxLevel}
               </span>
 
               {inspectedPotential.energyLimit !== undefined && (
-                <span className="px-2 py-0.5 rounded bg-surface-elevated border border-border-subtle text-slate-600 dark:text-white/80 tabular-nums">
+                <span className="px-2 py-0.5 rounded bg-surface-subtle text-slate-600 dark:text-white/80 tabular-nums">
                   Energy Limit: {inspectedPotential.energyLimit}
                 </span>
               )}
@@ -1870,7 +1773,7 @@ export default function TrekkerDetailClient({
                   {inspectedPotential.effectType.map((eff, i) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 rounded bg-surface-elevated border border-border-subtle text-slate-600 dark:text-white/80 text-[11px]"
+                      className="px-2 py-0.5 rounded bg-surface-subtle text-slate-600 dark:text-white/80 text-[11px]"
                     >
                       {eff}
                     </span>
@@ -1884,7 +1787,7 @@ export default function TrekkerDetailClient({
               <button
                 type="button"
                 onClick={() => requestClosePotentialModal()}
-                className="px-4 py-1.5 rounded-md bg-surface-elevated border border-border-subtle hover:bg-surface-hover text-slate-700 dark:text-white text-xs font-semibold transition-colors press-feedback cursor-pointer"
+                className="px-4 py-1.5 rounded-md bg-surface-subtle hover:bg-surface-hover text-slate-700 dark:text-white text-xs font-semibold transition-colors press-feedback cursor-pointer"
               >
                 Close Inspector
               </button>

@@ -7,6 +7,7 @@ const INTERACTION_MOTIONS = ['ChatA', 'ChatB', 'ChatC', 'ChatD', 'ChatE'];
 
 export function BastelinaLive2D() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const figureRef = useRef<HTMLButtonElement | null>(null);
   const l2dInstanceRef = useRef<any>(null);
 
   const [isLoaded, setIsLoaded] = useState(false);
@@ -19,19 +20,25 @@ export function BastelinaLive2D() {
 
   // Match lg:block so the hidden phone layout never loads or runs WebGL.
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('sstt_bastelina_minimized');
-      if (saved === 'true') {
-        setIsMinimized(true);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotionChoice = () => {
+      try {
+        const saved = localStorage.getItem('sstt_bastelina_minimized');
+        setIsMinimized(saved === null ? reducedMotion.matches : saved === 'true');
+      } catch {
+        setIsMinimized(reducedMotion.matches);
       }
-    } catch {
-      // localStorage may fail in private mode
-    }
+    };
+    syncMotionChoice();
+    reducedMotion.addEventListener('change', syncMotionChoice);
     const desktop = window.matchMedia('(min-width: 64rem)');
     const syncViewport = () => setIsDesktop(desktop.matches);
     syncViewport();
     desktop.addEventListener('change', syncViewport);
-    return () => desktop.removeEventListener('change', syncViewport);
+    return () => {
+      desktop.removeEventListener('change', syncViewport);
+      reducedMotion.removeEventListener('change', syncMotionChoice);
+    };
   }, []);
 
   // Trigger a random interaction motion (ChatA..ChatE)
@@ -97,6 +104,23 @@ export function BastelinaLive2D() {
       window.removeEventListener('focus', handleFocus);
     };
   }, [isLoaded, isMinimized]);
+
+  // The figure can overlap tool cards again. Only empty space under her responds
+  // to a pointer tap; links, text selection and the scroll gesture keep precedence.
+  useEffect(() => {
+    if (!isLoaded || isMinimized || !isDesktop) return;
+    const greetOnEmptySpace = (event: MouseEvent) => {
+      const rect = figureRef.current?.getBoundingClientRect();
+      if (!rect || !event.isTrusted || event.detail === 0 || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.getSelection()?.toString()) return;
+      if (!(event.target instanceof Element) ||
+          event.target.closest('a, button, input, select, textarea, summary, label, [role="button"], [contenteditable]')) return;
+      if (event.clientX >= rect.left && event.clientX <= rect.right &&
+          event.clientY >= rect.top && event.clientY <= rect.bottom) playRandomInteraction(600);
+    };
+    document.addEventListener('click', greetOnEmptySpace);
+    return () => document.removeEventListener('click', greetOnEmptySpace);
+  }, [isLoaded, isMinimized, isDesktop, playRandomInteraction]);
 
   // Load Live2D Model
   useEffect(() => {
@@ -238,8 +262,8 @@ export function BastelinaLive2D() {
       aria-label="Bastelina Mascot"
       data-home-mascot={isMinimized ? 'minimized' : 'open'}
       className={isMinimized
-        ? 'pointer-events-none fixed bottom-4 right-4 z-10 hidden lg:block'
-        : 'sstt-home-mascot group pointer-events-none fixed bottom-0 z-10 hidden select-none lg:block'}
+        ? 'pointer-events-none fixed bottom-4 right-4 z-20 hidden lg:block'
+        : 'sstt-home-mascot group pointer-events-none fixed bottom-0 z-20 hidden select-none lg:block'}
     >
       {/* Keep a single toggle mounted so keyboard focus survives both actions. */}
       <button
@@ -248,9 +272,7 @@ export function BastelinaLive2D() {
         aria-label={toggleLabel}
         aria-expanded={!isMinimized}
         title={toggleLabel}
-        className={`flex items-center gap-2 rounded-full bg-surface-card border border-border hover:border-border-hover text-xs font-medium text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-          isMinimized ? 'pointer-events-auto px-3 py-1.5' : 'pointer-events-auto absolute top-[13%] right-8 z-10 p-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100'
-        }`}
+        className={`home-mascot-toggle pointer-events-auto ${isMinimized ? 'is-restored' : 'is-open'}`}
       >
         {isMinimized ? (
           <>
@@ -260,15 +282,16 @@ export function BastelinaLive2D() {
         ) : <X className="size-3.5" aria-hidden="true" />}
       </button>
       {!isMinimized && (
-        <div className={`relative aspect-[7/12] transition-opacity motion-reduce:transition-none ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-          <canvas ref={canvasRef} aria-hidden="true" className="block size-full" />
+        <div className={`relative h-full transition-opacity motion-reduce:transition-none ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none block size-full" />
           <button
             type="button"
+            ref={figureRef}
             disabled={!isLoaded}
             onClick={() => playRandomInteraction(600)}
             aria-label="Interact with Bastelina"
             title="Click to interact with Bastelina"
-            className="absolute top-[24%] right-[15%] bottom-[10%] w-[35%] rounded-full enabled:pointer-events-auto enabled:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="home-mascot-figure pointer-events-none absolute rounded-t-full focus-visible:outline-2 focus-visible:outline-info"
           />
         </div>
       )}

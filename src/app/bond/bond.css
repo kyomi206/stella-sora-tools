@@ -1,8 +1,17 @@
-.bond-positive { color: #146c61; }
-.dark .bond-positive { color: #79dccb; }
+.bond-positive { color: var(--color-info); }
 .bond-progress { appearance: none; border: 0; background: var(--color-surface-subtle); }
 .bond-progress::-webkit-progress-bar { background: var(--color-surface-subtle); }
-.bond-progress::-webkit-progress-value { border-radius: inherit; background: #348f82; }
-.bond-progress::-moz-progress-bar { border-radius: inherit; background: #348f82; }
-.dark .bond-progress::-webkit-progress-value { background: #51b5a6; }
-.dark .bond-progress::-moz-progress-bar { background: #51b5a6; }
+.bond-progress::-webkit-progress-value { border-radius: inherit; background: var(--color-info); }
+.bond-progress::-moz-progress-bar { border-radius: inherit; background: var(--color-info); }
+
+.bond-filter[data-rarity="3"]:not([aria-pressed="true"]) { background-color: #deeffb; }
+.dark .bond-filter[data-rarity="3"]:not([aria-pressed="true"]) { background-color: #233d58; }
+@media (max-width: 35rem) { .bond-trekker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .85rem; } .bond-trekker > :first-child { grid-row: span 2; } .bond-trekker > div { align-self: end; } .bond-trekker > :last-child { align-self: start; justify-self: start; } }
+
+@media (pointer: coarse) { [data-bond-page] :is(.kit-action,.kit-field,.kit-choice), .bond-gift-details-close { min-height: 44px; } .bond-gift-details-close { min-width: 44px; } .bond-gift-details-header { grid-template-columns: 2.75rem minmax(0, 1fr) 44px; } }
+
+/* Keep quick targets in one line when they fit, or two balanced rows rather than an orphan. */
+.bond-milestone { container-type: inline-size; }
+.bond-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+.bond-targets .bond-choice { padding-inline: .15rem; }
+@container (min-width: 20.75rem) { .bond-targets { grid-template-columns: repeat(7, minmax(0, 1fr)); } }

@@ -544,7 +544,7 @@ export function SavedPresetsControl({
                 : 'Save current squad to local bookmarks'
               : 'Assign at least one Trekker or Runic Disc before saving'
           }
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-600 bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback disabled:border-border disabled:bg-surface-card disabled:text-slate-500 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-400"
+          className={cn("kit-action text-xs", hasCurrentContent ? "kit-action-primary" : "kit-action-quiet")}
         >
           {quickSaved ? (
             <>
@@ -568,11 +568,11 @@ export function SavedPresetsControl({
             setFeedback(null);
             setIsOpen(true);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated hover:border-border-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="kit-action kit-action-secondary text-xs"
         >
           <Bookmark className="size-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
           <span>Saved Squads</span>
-          <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-surface-elevated border border-border-subtle text-[11px] font-mono font-mono tabular-nums font-bold text-slate-700 dark:text-white/90">
+          <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-surface-card text-[11px] font-mono tabular-nums font-bold text-slate-700 dark:text-white/90">
             {presets.length}
           </span>
         </button>
@@ -594,7 +594,7 @@ export function SavedPresetsControl({
             ref={dialogRef}
             tabIndex={-1}
             className={cn(
-              'relative w-full max-w-4xl max-h-[88vh] rounded-2xl border border-border-subtle bg-surface-card text-slate-900 flex flex-col shadow-2xl overflow-hidden modal-entrance overscroll-contain focus:outline-none',
+              'relative w-full max-w-4xl max-h-[88vh] kit-float flex flex-col text-text overflow-hidden modal-entrance overscroll-contain focus:outline-none',
               isClosing && 'modal-exit'
             )}
             onClick={(e) => e.stopPropagation()}
@@ -618,7 +618,7 @@ export function SavedPresetsControl({
                   <Link
                     href="/builds"
                     onClick={requestClose}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   >
                     <Layers className="size-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
                     <span>Community Builds</span>
@@ -630,7 +630,7 @@ export function SavedPresetsControl({
                   type="button"
                   onClick={requestClose}
                   aria-label="Close saved squads modal"
-                  className="size-8 rounded-lg border border-border flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white hover:bg-surface-hover transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="size-8 rounded-lg border border-border flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white hover:bg-surface-hover transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -646,7 +646,7 @@ export function SavedPresetsControl({
                       <button
                         type="button"
                         onClick={() => handleSaveBuild(false)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         <BookmarkPlus className="size-3.5" aria-hidden="true" />
                         <span>Update Active</span>
@@ -654,7 +654,7 @@ export function SavedPresetsControl({
                       <button
                         type="button"
                         onClick={() => handleSaveBuild(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         <Copy className="size-3.5" aria-hidden="true" />
                         <span>Save as New</span>
@@ -665,7 +665,7 @@ export function SavedPresetsControl({
                       type="button"
                       onClick={() => handleSaveBuild(true)}
                       disabled={!hasCurrentContent}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     >
                       <BookmarkPlus className="size-3.5" aria-hidden="true" />
                       <span>Save Current Squad</span>
@@ -679,7 +679,7 @@ export function SavedPresetsControl({
                       type="button"
                       data-testid="toggle-select-all-squads-btn"
                       onClick={handleToggleSelectAll}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     >
                       <Check
                         className={cn(
@@ -714,7 +714,7 @@ export function SavedPresetsControl({
                         <button
                           type="button"
                           onClick={() => setConfirmBatchDelete(false)}
-                          className="px-2 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-medium text-slate-600 dark:text-white/80 transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                          className="px-2 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-medium text-slate-600 dark:text-white/80 transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                         >
                           Cancel
                         </button>
@@ -736,7 +736,7 @@ export function SavedPresetsControl({
                     type="button"
                     onClick={handleExportJson}
                     disabled={presets.length === 0}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   >
                     <Download className="size-3.5" aria-hidden="true" />
                     <span>{selectedCount > 0 ? `Export Selected (${selectedCount})` : 'Export JSON'}</span>
@@ -745,7 +745,7 @@ export function SavedPresetsControl({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   >
                     <Upload className="size-3.5" aria-hidden="true" />
                     <span>Import JSON</span>
@@ -775,14 +775,14 @@ export function SavedPresetsControl({
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter by squad name, Trekker, or Runic Disc…"
                     aria-label="Filter saved squads"
-                    className="w-full rounded-lg border border-border bg-base pl-9 pr-9 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-white/60 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="w-full rounded-lg border border-border bg-base pl-9 pr-9 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-white/60 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   />
                   {search && (
                     <button
                       type="button"
                       onClick={() => setSearch('')}
                       aria-label="Clear search filter"
-                      className="absolute right-1.5 top-1/2 -translate-y-1/2 size-6 flex items-center justify-center text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white cursor-pointer rounded focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 size-6 flex items-center justify-center text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white cursor-pointer rounded focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     >
                       <X className="size-3.5" aria-hidden="true" />
                     </button>
@@ -822,7 +822,7 @@ export function SavedPresetsControl({
                       <Link
                         href="/builds"
                         onClick={requestClose}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         <Layers className="size-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
                         <span>Browse Community Builds</span>
@@ -867,7 +867,7 @@ export function SavedPresetsControl({
                             data-testid="select-saved-squad-checkbox"
                             onClick={(e) => toggleSelectedId(record.id, e.shiftKey)}
                             className={cn(
-                              'size-6 rounded border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                              'size-6 rounded border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                               isSelected
                                 ? 'bg-teal-500 border-teal-500 text-slate-950'
                                 : 'bg-surface-card border-border hover:border-teal-500/60 hover:bg-teal-500/10'
@@ -891,18 +891,18 @@ export function SavedPresetsControl({
                                 maxLength={MAX_PRESET_NAME_LENGTH}
                                 aria-label="New squad name"
                                 autoFocus
-                                className="flex-1 rounded-md border border-border bg-base px-2.5 py-1 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                className="flex-1 rounded-md border border-border bg-base px-2.5 py-1 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                               />
                               <button
                                 type="submit"
-                                className="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                className="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                               >
                                 Save
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setRenamingId(null)}
-                                className="px-2 py-1 rounded-md border border-border text-xs text-slate-600 dark:text-white/80 cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                className="px-2 py-1 rounded-md border border-border text-xs text-slate-600 dark:text-white/80 cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                               >
                                 Cancel
                               </button>
@@ -933,7 +933,7 @@ export function SavedPresetsControl({
                             onClick={() => handleStartRename(record)}
                             aria-label={`Rename ${record.name}`}
                             title="Rename squad"
-                            className="size-8 rounded-md border border-border bg-surface-card hover:bg-surface-hover flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="size-8 rounded-md border border-border bg-surface-card hover:bg-surface-hover flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                           >
                             <Edit3 className="size-3.5" aria-hidden="true" />
                           </button>
@@ -943,7 +943,7 @@ export function SavedPresetsControl({
                             onClick={() => handleDuplicate(record.id)}
                             aria-label={`Duplicate ${record.name}`}
                             title="Duplicate squad"
-                            className="size-8 rounded-md border border-border bg-surface-card hover:bg-surface-hover flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="size-8 rounded-md border border-border bg-surface-card hover:bg-surface-hover flex items-center justify-center text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                           >
                             <Copy className="size-3.5" aria-hidden="true" />
                           </button>
@@ -960,7 +960,7 @@ export function SavedPresetsControl({
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="px-2 py-1 rounded-md border border-border text-[11px] text-slate-600 dark:text-white/80 cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                className="px-2 py-1 rounded-md border border-border text-[11px] text-slate-600 dark:text-white/80 cursor-pointer focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                               >
                                 Cancel
                               </button>
@@ -1131,7 +1131,7 @@ export function SavedPresetsControl({
                               });
                               requestClose();
                             }}
-                            className="disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                           >
                             <span>Load Squad</span>
                           </button>
@@ -1139,7 +1139,7 @@ export function SavedPresetsControl({
                           <Link
                             href={`/builds/local?id=${encodeURIComponent(record.id)}&tab=math`}
                             onClick={requestClose}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                           >
                             <span>Investment Math</span>
                           </Link>
@@ -1148,7 +1148,7 @@ export function SavedPresetsControl({
                             <Link
                               href={`/builder/advanced?saved=${encodeURIComponent(record.id)}`}
                               onClick={requestClose}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                             >
                               <span>Open in Advanced</span>
                               <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -1160,7 +1160,7 @@ export function SavedPresetsControl({
                           <button
                             type="button"
                             onClick={() => handleCopyInGameCode(record)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                           >
                             {copiedId === record.id && codeCopy.copied ? (
                               <>

@@ -325,9 +325,9 @@ export function DiscPickerModal({
       aria-modal="true"
       aria-label="Select Runic Disc"
     >
-      <div className={cn('bg-surface border border-border rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden modal-entrance', isClosing && 'modal-exit')}>
+      <div className={cn('kit-float flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden overscroll-contain modal-entrance [@media(max-height:600px)]:block [@media(max-height:600px)]:overflow-y-auto', isClosing && 'modal-exit')}>
         {/* Header */}
-        <div className="flex flex-col gap-3 p-4 border-b border-border bg-surface-subtle">
+        <div className="flex flex-col gap-3 bg-surface-subtle p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Disc className="size-5 text-amber-500" aria-hidden="true" />
@@ -364,14 +364,8 @@ export function DiscPickerModal({
                   key={`${tab.ref.kind}-${tab.ref.index}`}
                   type="button"
                   onClick={() => onSwitchSlot(tab.ref)}
-                  className={cn(
-                    'px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-1.5',
-                    isActive
-                      ? tab.ref.kind === 'main'
-                        ? 'bg-amber-500 text-slate-950 border-amber-600'
-                        : 'bg-indigo-600 text-white border-indigo-500'
-                      : 'bg-surface-card text-slate-600 dark:text-white/80 border-border hover:text-slate-900 dark:hover:text-white hover:border-border-hover'
-                  )}
+                  aria-pressed={isActive}
+                  className="kit-choice min-h-8 px-2.5 py-1 text-xs"
                 >
                   <span>{tab.label}</span>
                   {slotDisc && (
@@ -394,7 +388,7 @@ export function DiscPickerModal({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search disc name, tag, or trekker…"
                 aria-label="Search discs"
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-base border border-border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-amber-400 focus:outline-none"
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-base border border-border text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-focus focus:outline-none"
               />
             </div>
 
@@ -404,12 +398,8 @@ export function DiscPickerModal({
                   key={String(r)}
                   type="button"
                   onClick={() => setRarityFilter(r)}
-                  className={cn(
-                    'px-2 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer',
-                    rarityFilter === r
-                      ? 'bg-amber-500 text-slate-950 border-amber-600'
-                      : 'bg-surface-card text-slate-600 dark:text-white/80 border-border hover:text-slate-900 dark:hover:text-white'
-                  )}
+                  aria-pressed={rarityFilter === r}
+                  className="kit-choice min-h-8 px-2 py-1 text-xs"
                 >
                   {r === 'All' ? 'All ★' : `${r}★`}
                 </button>
@@ -423,12 +413,8 @@ export function DiscPickerModal({
                 key={el}
                 type="button"
                 onClick={() => setElementFilter(el)}
-                className={cn(
-                  'px-2 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-1',
-                  elementFilter === el
-                    ? 'bg-amber-500 text-slate-950 border-amber-600'
-                    : 'bg-surface-card text-slate-600 dark:text-white/80 border-border hover:text-slate-900 dark:hover:text-white'
-                )}
+                aria-pressed={elementFilter === el}
+                className="kit-choice min-h-8 px-2 py-1 text-xs"
               >
                 {el !== 'All' && el !== 'None' && (
                   <img
@@ -446,7 +432,7 @@ export function DiscPickerModal({
         {/* Disc Grid */}
         <div
           onScroll={() => setHoveredDisc(null)}
-          className="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"
+          className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-4 sm:grid-cols-2 [@media(max-height:600px)]:overflow-visible"
         >
           {filteredDiscs.map((disc) => (
             <DiscGridCard

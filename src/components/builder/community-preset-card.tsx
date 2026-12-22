@@ -55,9 +55,28 @@ export function CommunityPresetCard({
   const voted = metrics?.voted ?? false;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface-card hover:border-border-hover hover:bg-surface-elevated/60 transition-colors">
+    <article className="kit-panel group relative flex min-w-0 flex-col overflow-hidden">
       {/* Main Clickable Area — stretched link opens /builds/[id] */}
-      <div className="flex-1 p-3.5 pb-3 space-y-3">
+      <div className="flex-1 space-y-3 p-4">
+        {/* Title Row */}
+        <div className="flex min-w-0 items-start gap-2">
+          <img
+            src={`/ss-element/${preset.element}.webp`}
+            alt={preset.element}
+            width={16}
+            height={16}
+            className="size-4 mt-0.5 object-contain shrink-0"
+          />
+          <h3 className="min-w-0 break-words text-base font-bold leading-snug text-text line-clamp-2">
+            <Link
+              href={`/builds/${encodeURIComponent(preset.id)}`}
+              className="after:absolute after:inset-0 after:content-[''] group-hover:text-info transition-colors focus-visible:underline focus-visible:underline-offset-4"
+            >
+              {preset.title}
+            </Link>
+          </h3>
+        </div>
+
         {/* Squad Portraits (larger Main + 2 Supports) & All 3 Names */}
         <div className="flex items-start gap-3">
           {mainChar ? (
@@ -111,8 +130,8 @@ export function CommunityPresetCard({
                   className={cn(
                     'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[11px] font-semibold whitespace-nowrap shrink-0',
                     isVerified
-                      ? 'border-teal-500/35 bg-teal-500/10 text-teal-700'
-                      : 'border-border bg-surface-subtle text-slate-600 dark:text-slate-400'
+                      ? 'border-transparent bg-info-soft text-info'
+                      : 'border-transparent bg-surface-subtle text-text-muted'
                   )}
                 >
                   {isVerified && <BadgeCheck className="size-3 shrink-0" aria-hidden="true" />}
@@ -136,34 +155,17 @@ export function CommunityPresetCard({
           </div>
         </div>
 
-        {/* Title Row */}
-        <div className="pt-2.5 border-t border-border-subtle flex items-start gap-1.5 min-w-0">
-          <img
-            src={`/ss-element/${preset.element}.webp`}
-            alt={preset.element}
-            width={16}
-            height={16}
-            className="size-4 mt-0.5 object-contain shrink-0"
-          />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 break-words min-w-0">
-            <Link
-              href={`/builds/${encodeURIComponent(preset.id)}`}
-              className="after:absolute after:inset-0 after:content-[''] group-hover:text-teal-700 transition-colors focus:outline-none focus-visible:underline"
-            >
-              {preset.title}
-            </Link>
-          </h3>
-        </div>
+
       </div>
 
       {/* Footer: Author, Live Metrics & Code */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-t border-border-subtle bg-surface-subtle/50">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 bg-surface-subtle/70 px-4 py-2">
         {primarySource?.url ? (
           <a
             href={primarySource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 min-w-0 text-xs font-semibold text-slate-600 dark:text-white/70 hover:text-sky-700 dark:hover:text-sky-400 hover:underline truncate rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="inline-flex items-center gap-1 min-w-0 text-xs font-semibold text-slate-600 dark:text-white/70 hover:text-sky-700 dark:hover:text-sky-400 hover:underline truncate rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <span className="truncate">{primarySource.author}</span>
             <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
@@ -190,7 +192,7 @@ export function CommunityPresetCard({
             <button
               type="button"
               onClick={() => onLoadIntoBuilder(preset)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <span>Load</span>
             </button>
@@ -200,7 +202,7 @@ export function CommunityPresetCard({
             <button
               type="button"
               onClick={() => handleCopyCode(preset.inGameCode!)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border bg-surface-card hover:bg-surface-hover text-xs font-bold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border bg-surface-card hover:bg-surface-hover text-xs font-bold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {copiedCode ? (
                 <>

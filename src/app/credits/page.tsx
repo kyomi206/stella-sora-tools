@@ -100,7 +100,7 @@ export default function CreditsPage() {
         ])}
       />
       {/* Header */}
-      <div className="flex flex-col gap-2 border-b border-border-subtle pb-6">
+      <div className="flex flex-col gap-2">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
           Credits
         </h1>
@@ -112,14 +112,14 @@ export default function CreditsPage() {
           Assets &amp; Community Data
         </h2>
 
-        <div className="rounded-xl border border-border bg-surface-card celestial-card divide-y divide-border-subtle overflow-hidden">
+        <div className="kit-panel grid gap-0.5 p-1.5">
           {assetCredits.map((item) => (
             <a
               key={item.title}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-3 flex items-center justify-between gap-4 hover:bg-surface-elevated transition-colors group press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3 py-3 flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 rounded-xl hover:bg-surface-subtle transition-colors group focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               <span className="font-medium text-sm text-slate-900 group-hover:text-slate-900 transition-colors">
                 {item.title}
@@ -138,14 +138,14 @@ export default function CreditsPage() {
           Tech Stack &amp; Frameworks
         </h2>
 
-        <div className="rounded-xl border border-border bg-surface-card celestial-card divide-y divide-border-subtle overflow-hidden">
+        <div className="kit-panel grid gap-0.5 p-1.5">
           {techStack.map((tech) => (
             <a
               key={tech.name}
               href={tech.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 hover:bg-surface-elevated transition-colors group press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 rounded-xl hover:bg-surface-subtle transition-colors group focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               <span className="font-medium text-sm text-slate-900 shrink-0">
                 {tech.name}
@@ -159,10 +159,10 @@ export default function CreditsPage() {
       </section>
 
       {/* 3. Disclaimer & Notice */}
-      <section className="p-4 rounded-xl border border-border-subtle bg-base text-xs text-slate-600 leading-relaxed space-y-2">
-        <h3 className="font-semibold text-slate-900 text-xs sm:text-sm">
+      <section className="p-4 kit-well text-xs text-slate-600 leading-relaxed space-y-2">
+        <h2 className="font-semibold text-text text-sm">
           Disclaimer &amp; Fair Use Notice
-        </h3>
+        </h2>
         <p>
           Stella Sora Tools is an unofficial fan-created platform. It is not affiliated with, endorsed, sponsored, or specifically approved by Yostar, Inc. All game content, artwork, characters, audio, trademarks, and intellectual property remain the sole property of their respective owners.
         </p>

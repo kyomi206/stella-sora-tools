@@ -50,16 +50,16 @@ export default function EventsRoadmapPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full px-4 sm:px-6 md:px-8 py-6">
+    <div className="mx-auto flex w-full min-w-0 max-w-[104rem] flex-col gap-6 px-4 py-6 sm:px-6 md:gap-7 md:px-8 md:py-8">
       <JsonLd data={jsonLd} />
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border-subtle pb-5">
+      <div className="min-w-0">
         <div className="flex flex-col gap-2">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-text">
             Events Roadmap
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-3xl">
-            Track ongoing and upcoming Stella Sora character recruitment pools, companion Runic Discs, Boss Blitz raids, main story releases, and Cataclysm Survivor seasons powered by datamined game client schedules.
+          <p className="max-w-[64ch] text-sm leading-relaxed text-text-muted">
+            Find banner cutoffs, event dates, and story releases in the game schedule.
           </p>
         </div>
       </div>

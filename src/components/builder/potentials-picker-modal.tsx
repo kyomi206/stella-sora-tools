@@ -289,7 +289,7 @@ export function PotentialsPickerModal({
     >
       <div
         className={cn(
-          'relative w-full max-w-5xl h-[92vh] max-h-[880px] rounded-2xl border border-border/70 bg-surface-card text-foreground flex flex-col shadow-2xl overflow-hidden modal-entrance overscroll-contain',
+          'relative w-full max-w-5xl h-[92vh] max-h-[880px] kit-float flex flex-col text-text overflow-hidden modal-entrance overscroll-contain',
           isClosing && 'modal-exit'
         )}
         onClick={(e) => e.stopPropagation()}
@@ -311,7 +311,7 @@ export function PotentialsPickerModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="size-8 rounded-lg border border-border/60 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer focus-visible:ring-1 focus-visible:ring-amber-400"
+            className="size-8 rounded-lg border border-border/60 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer focus-visible:ring-1 focus-visible:ring-focus"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -721,7 +721,7 @@ export function PotentialsPickerModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="px-6 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             Done
           </button>

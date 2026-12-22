@@ -100,7 +100,7 @@ function SourceSwitcher({
           aria-pressed={value === src.id}
           onClick={() => onChange(src.id)}
           className={cn(
-            'px-2 py-0.5 rounded-md text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+            'px-2 py-0.5 rounded-md text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
             value === src.id
               ? 'bg-surface-card text-slate-900 dark:text-white'
               : 'text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white'
@@ -144,7 +144,7 @@ function SegmentedGroup<T extends string>({
               title={opt.title}
               onClick={() => onChange(opt.id)}
               className={cn(
-                'px-2 py-1 rounded-md border text-[11px] font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                'px-2 py-1 rounded-md border text-[11px] font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                 active
                   ? 'bg-amber-500 border-amber-600 text-slate-950 font-bold'
                   : 'bg-surface-card border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -206,7 +206,7 @@ function DiscRankingTable({
   return (
     <div className="rounded-xl border border-border bg-surface-card overflow-hidden">
       <div
-        className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         tabIndex={0}
         role="region"
         aria-label={`${title} rankings table`}
@@ -283,7 +283,7 @@ function DiscRankingTable({
                         {row.discId ? (
                           <Link
                             href={`/discs/${getDiscSlug(row.name)}`}
-                            className="truncate hover:underline text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+                            className="truncate hover:underline text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded"
                           >
                             {row.name}
                           </Link>
@@ -333,7 +333,7 @@ function DiscRankingTable({
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-slate-700 dark:text-white/85 hover:text-slate-900 dark:hover:text-white hover:bg-surface-hover transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-slate-700 dark:text-white/85 hover:text-slate-900 dark:hover:text-white hover:bg-surface-hover transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <span>
               {expanded ? 'Show less' : `Show more (${rows.length - INITIAL_DISC_ROWS})`}
@@ -844,10 +844,10 @@ export function BuildAnalyticsSection({
   return (
     <section
       aria-labelledby="theorycraft-breakdown-heading"
-      className="game-card celestial-card p-4 sm:p-6 space-y-5"
+      className="kit-panel min-w-0 space-y-6 p-4 sm:p-6"
     >
       {/* Header & Segmented Tab Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-border pb-3.5">
+      <div className="flex flex-col flex-wrap justify-between gap-3 lg:flex-row lg:items-center">
         <div className="flex items-center gap-2">
           <h2
             id="theorycraft-breakdown-heading"
@@ -856,11 +856,11 @@ export function BuildAnalyticsSection({
             Theorycraft Breakdown
           </h2>
           {anySheetVisible ? (
-            <span className="px-2 py-0.5 rounded-full border border-teal-500/35 bg-teal-500/10 text-xs font-semibold text-teal-700 dark:text-teal-400">
+            <span className="rounded-full bg-info-soft px-2 py-0.5 text-xs font-semibold text-info">
               {anyEstimatedVisible ? 'ZiLenTz + estimates' : 'ZiLenTz'}
             </span>
           ) : (
-            <span className="px-2 py-0.5 rounded-full border border-amber-500/35 bg-amber-500/10 text-xs font-semibold text-amber-800 dark:text-amber-300">
+            <span className="rounded-full bg-surface-subtle px-2 py-0.5 text-xs font-semibold text-warning">
               Estimated
             </span>
           )}
@@ -871,7 +871,7 @@ export function BuildAnalyticsSection({
             role="tablist"
             aria-label="Theorycraft sections"
             onKeyDown={handleTabKeyDown}
-            className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-border bg-surface-subtle/90 shrink-0"
+            className="kit-well flex max-w-full flex-wrap items-center gap-1 p-1"
           >
             {availableTabs.map((tab) => {
               const isSelected = effectiveTab === tab.id;
@@ -885,12 +885,7 @@ export function BuildAnalyticsSection({
                   aria-controls={`analytics-panel-${tab.id}`}
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
-                  className={cn(
-                    'px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                    isSelected
-                      ? 'bg-surface-card text-slate-900 dark:text-white border-b-2 border-amber-500'
-                      : 'text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white hover:bg-surface-hover border-b-2 border-transparent'
-                  )}
+                  className="kit-choice text-xs"
                 >
                   {tab.label}
                 </button>
@@ -904,13 +899,13 @@ export function BuildAnalyticsSection({
       {effectiveContext && (
         <div className="space-y-2.5">
           {effectiveContext.profileSummary && (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-surface-subtle/70 px-3 py-2 text-xs">
+            <div className="kit-well flex flex-wrap items-center gap-2 px-3 py-2 text-xs">
               <span
                 className={cn(
                   'px-2 py-0.5 rounded-full border text-xs font-semibold',
                   hasActiveRotationEntries(activeRotation)
-                    ? 'border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                    : 'border-teal-500/35 bg-teal-500/10 text-teal-800 dark:text-teal-300'
+                    ? 'border-transparent bg-surface-card text-warning'
+                    : 'border-transparent bg-info-soft text-info'
                 )}
               >
                 {hasActiveRotationEntries(activeRotation) ? 'Custom rotation' : 'Auto-estimated'}
@@ -964,7 +959,7 @@ export function BuildAnalyticsSection({
                       }))
                     }
                     className={cn(
-                      'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                      'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                       assumptions.fightMode === mode.id
                         ? 'bg-amber-500 border-amber-600 text-slate-950'
                         : 'bg-surface-subtle border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -981,7 +976,7 @@ export function BuildAnalyticsSection({
                 aria-controls="shared-assumptions-panel"
                 onClick={() => setAssumptionsOpen((v) => !v)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                  'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                   assumptionsOpen
                     ? 'bg-surface-elevated border-border-hover text-slate-900 dark:text-white'
                     : 'bg-surface-subtle border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -1007,7 +1002,7 @@ export function BuildAnalyticsSection({
                 <button
                   type="button"
                   onClick={() => setAssumptions(DEFAULT_DISC_RANKING_ASSUMPTIONS)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-border bg-surface-subtle hover:bg-surface-hover text-[11px] font-semibold text-slate-700 dark:text-white/85 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-border bg-surface-subtle hover:bg-surface-hover text-[11px] font-semibold text-slate-700 dark:text-white/85 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
                   <RotateCcw className="size-3 shrink-0" aria-hidden="true" />
                   <span>Reset</span>
@@ -1201,7 +1196,7 @@ export function BuildAnalyticsSection({
                     aria-pressed={dupeFilter === pill.id}
                     onClick={() => setDupeFilter(pill.id)}
                     className={cn(
-                      'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                      'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                       dupeFilter === pill.id
                         ? 'bg-amber-500 border-amber-600 text-slate-950'
                         : 'bg-surface-subtle border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -1250,7 +1245,7 @@ export function BuildAnalyticsSection({
                   {activeSkillPlus3Variants.map((variant, vIdx) => (
                     <div
                       key={`${variant.label}-${vIdx}`}
-                      className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       tabIndex={0}
                       role="region"
                       aria-label={`Skill +3 matrix (${variant.label})`}
@@ -1344,7 +1339,7 @@ export function BuildAnalyticsSection({
                         aria-pressed={selectedTrekkerSlot === 'all'}
                         onClick={() => setSelectedTrekkerSlot('all')}
                         className={cn(
-                          'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                          'px-2.5 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                           selectedTrekkerSlot === 'all'
                             ? 'bg-amber-500 border-amber-600 text-slate-950'
                             : 'bg-surface-subtle border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -1366,7 +1361,7 @@ export function BuildAnalyticsSection({
                             }
                             style={active ? getSlotRoleTintStyle(entry.slot) : undefined}
                             className={cn(
-                              'inline-flex items-center gap-1.5 px-2 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                              'inline-flex items-center gap-1.5 px-2 py-1 rounded-md border text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                               active
                                 ? 'border-amber-500 text-slate-900 dark:text-white'
                                 : 'bg-surface-subtle border-border text-slate-700 dark:text-white/85 hover:bg-surface-hover'
@@ -1402,7 +1397,7 @@ export function BuildAnalyticsSection({
                   {potRankRows.length > 0 && (
                     <div
                       className={cn(
-                        'overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                        'overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                         potPlus3Rows.length > 0 ? 'lg:col-span-5' : ''
                       )}
                       tabIndex={0}
@@ -1477,7 +1472,7 @@ export function BuildAnalyticsSection({
                                               row.baseLevel ?? 6, e.currentTarget, 'rank'
                                             )
                                           }
-                                          className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                          className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                                         >
                                           {row.name}
                                         </button>
@@ -1514,7 +1509,7 @@ export function BuildAnalyticsSection({
                   {potPlus3Rows.length > 0 && (
                     <div
                       className={cn(
-                        'overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                        'overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                         potRankRows.length > 0 ? 'lg:col-span-7' : ''
                       )}
                       tabIndex={0}
@@ -1604,7 +1599,7 @@ export function BuildAnalyticsSection({
                                               e.currentTarget, 'upgrade'
                                             )
                                           }
-                                          className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                          className="truncate text-left hover:underline cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                                         >
                                           {row.name}
                                         </button>
@@ -1700,7 +1695,7 @@ export function BuildAnalyticsSection({
                 return (
                   <div
                     key={`${col.trekkerId}-${col.label}`}
-                    className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     tabIndex={0}
                     role="region"
                     aria-label={`${col.label} emblem stat priority`}
@@ -1807,7 +1802,7 @@ export function BuildAnalyticsSection({
                 return (
                   <div
                     key={table.trekkerId}
-                    className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="overflow-x-auto rounded-xl border border-border bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                     tabIndex={0}
                     role="region"
                     aria-label={`Talent scaling table for ${table.label}`}

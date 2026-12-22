@@ -1,5 +1,4 @@
 .roadmap-featured {
-  --roadmap-accent: #487caa;
   position: absolute;
   display: flex;
   height: 60px;
@@ -7,33 +6,13 @@
   outline: none;
 }
 
-.roadmap-featured[data-theme="rose"] { --roadmap-accent: #b84962; }
-.roadmap-featured[data-theme="orange"] { --roadmap-accent: #b47032; }
-.roadmap-featured[data-theme="amber"] { --roadmap-accent: #ad822f; }
-.roadmap-featured[data-theme="emerald"] { --roadmap-accent: #43875b; }
-.roadmap-featured[data-theme="purple"] { --roadmap-accent: #6876ab; }
-
 .roadmap-featured-segment {
   display: flex;
   align-items: center;
   min-width: 0;
   overflow: clip;
   container-type: inline-size;
-  border: 1px solid var(--color-border-hover);
-  border-inline-start: 3px solid var(--roadmap-accent);
   border-radius: inherit;
-  background: var(--color-surface-card);
-}
-
-.roadmap-featured[data-ongoing] .roadmap-featured-segment {
-  border-block-color: color-mix(in srgb, var(--roadmap-accent), var(--color-border) 64%);
-}
-
-.roadmap-featured:focus-within,
-.roadmap-featured[data-selected] {
-  z-index: 1;
-  outline: 2px solid var(--color-amber-700);
-  outline-offset: -2px;
 }
 
 .roadmap-featured-body {
@@ -66,7 +45,7 @@ a.roadmap-featured-target:focus-visible {
 }
 
 a.roadmap-featured-target:focus-visible {
-  outline: 2px solid var(--color-amber-700);
+  outline: 2px solid var(--color-focus);
   outline-offset: -2px;
 }
 
@@ -112,13 +91,10 @@ a.roadmap-featured-target:focus-visible {
 }
 
 .roadmap-featured-kind {
-  padding: 1px 9px 1px 4px;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
-  background: var(--color-navy);
-  color: white;
-  font-size: 9px;
-  font-weight: 650;
-  line-height: 1.2;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
@@ -147,7 +123,7 @@ a.roadmap-featured-target:focus-visible {
   align-items: flex-start;
   border-inline-start: 1px solid var(--color-border);
   padding-inline: 0.5rem 0.15rem;
-  color: var(--color-amber-700);
+  color: var(--color-text-muted);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
@@ -216,7 +192,7 @@ a.roadmap-featured-target:focus-visible {
 
 
 /* Event bars share the normal timeline card theme. */
-.roadmap-featured-event { border-radius: 0.75rem; overflow: clip; transition: border-color 150ms; }
+.roadmap-featured-event { overflow: clip; }
 .roadmap-featured-event .roadmap-featured-segment { border: 0; border-radius: 0; background: transparent; }
 .roadmap-featured-event .roadmap-featured-body { padding-inline: 0.625rem; }
 
@@ -231,11 +207,10 @@ a.roadmap-featured-target:focus-visible {
 }
 
 .roadmap-event-date {
-  color: inherit;
+  white-space: nowrap;
+  color: var(--color-text-muted);
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
-
-.roadmap-event-date { white-space: nowrap; opacity: 0.85; }

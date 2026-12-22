@@ -1,37 +1,24 @@
 .roadmap-popup {
-  --popup-border: #d5dde8;
   position: fixed;
   z-index: 60;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.25rem;
   width: max-content;
   max-width: min(24rem, calc(100vw - 16px));
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--popup-border);
-  border-radius: 0.5rem;
-  background: #f5f7fa;
-  color: #172235;
-  box-shadow: 0 2px 6px #0003;
+  padding: 0.65rem 0.85rem;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
-  line-height: 1.15;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
-.roadmap-popup strong { font-size: 0.75rem; }
-.roadmap-popup-kind {
-  color: #475569;
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  font-weight: 650;
-}
-.roadmap-popup-shop { margin-top: 0.15rem; }
+.roadmap-popup strong { color: var(--color-text); font-size: 0.8125rem; line-height: 1.25; }
+.roadmap-popup-kind { color: var(--color-info); font-size: 0.6875rem; font-weight: 650; }
+.roadmap-popup-shop { margin-block-start: 0.125rem; }
 .roadmap-popup-arrow {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  bottom: -5px;
-  rotate: 45deg;
-  translate: -50% 0;
+  width: 8px; height: 8px;
+  bottom: -4px; rotate: 45deg; translate: -50% 0;
   background: inherit;
-  border-right: 1px solid var(--popup-border);
-  border-bottom: 1px solid var(--popup-border);
 }
-.roadmap-popup[data-below] .roadmap-popup-arrow { bottom: auto; top: -5px; rotate: 225deg; }
+.roadmap-popup[data-below] .roadmap-popup-arrow { bottom: auto; top: -4px; }

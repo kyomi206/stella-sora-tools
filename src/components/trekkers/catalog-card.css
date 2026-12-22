@@ -1,0 +1,59 @@
+.catalog-card-art {
+  --rarity-stripe: linear-gradient(90deg, #add3e9, #8cbedb);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--color-surface-subtle);
+}
+
+.catalog-card-art[data-rarity='4'] {
+  --rarity-stripe: linear-gradient(90deg, #f2e1ae, #e7c887);
+}
+
+.catalog-card-art[data-rarity='5'] {
+  --rarity-stripe: linear-gradient(90deg, #c59bea, #a0a5e5 58%, #8fc9e4);
+}
+
+/* Use two horizontal cues, never a coloured frame around the art. */
+.catalog-card-art::before,
+.catalog-card-art::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: var(--rarity-stripe);
+}
+.catalog-card-art::before { top: 0; height: 2px; }
+.catalog-card-art::after { bottom: 0; height: 4px; }
+
+/* Every 304 × 404 Trekker asset pads its 286 × 368 artwork by 9px left / 12px top. */
+.catalog-card-art[data-art='trekker'] { aspect-ratio: 4 / 4.5; }
+.catalog-card-portrait {
+  position: absolute;
+  left: calc(-100% * 9 / 286);
+  top: 0;
+  transform: translateY(calc(-100% * 12 / 404));
+  width: calc(100% * 304 / 286);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Literal inks on art: theme-inverted pastel utility shades wash out the white type. */
+.catalog-card-role {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.625rem 0.5rem;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%);
+  background: #455367;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.catalog-card-role[data-role='Vanguard'] { background: #714855; }
+.catalog-card-role[data-role='Versatile'] { background: #504d76; }
+.catalog-card-role[data-role='Support'] { background: #3c5e54; }

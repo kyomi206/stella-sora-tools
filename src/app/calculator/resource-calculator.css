@@ -14,10 +14,10 @@
   width: 100%;
   max-width: none;
   max-height: min(88dvh, 45rem);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem 1rem 0 0;
-  background: var(--color-surface-card);
-  color: var(--color-foreground);
+  border: 0;
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
   padding: 0;
   overflow: hidden;
 }
@@ -39,10 +39,9 @@ body:has(.resource-bill-sheet[open]) { overflow: hidden; }
     --resource-plan-columns: minmax(0, 1fr) var(--resource-rank-column) var(--resource-rank-column);
     --resource-plan-column-gap: .75rem;
     container-name: resource-plan;
-    gap: .625rem;
-    padding: .75rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: .75rem;
+    gap: .875rem;
+    padding: 1rem;
+    border-radius: 1.2rem;
     background: var(--color-surface-card);
   }
 
@@ -50,11 +49,9 @@ body:has(.resource-bill-sheet[open]) { overflow: hidden; }
     display: block;
     width: max-content;
     justify-self: start;
-    padding: .25rem 1.125rem .25rem .625rem;
-    background: var(--color-navy);
-    color: white;
-    clip-path: polygon(0 0, 100% 0, calc(100% - .5rem) 100%, 0 100%);
-    font-size: .875rem;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    letter-spacing: -.02em;
     font-weight: 700;
     line-height: 1.25rem;
   }
@@ -160,7 +157,7 @@ body:has(.resource-bill-sheet[open]) { overflow: hidden; }
   .resource-config .resource-skills {
     gap: .375rem;
     padding-block-start: .625rem;
-    border-top: 1px solid var(--color-border);
+    border-top: 0;
   }
 
   .resource-skills-header {
@@ -168,30 +165,24 @@ body:has(.resource-bill-sheet[open]) { overflow: hidden; }
     border: 0;
   }
 
-  .resource-skills-max {
-    border-color: var(--color-border);
-    background: var(--color-surface-elevated);
-    color: var(--color-foreground);
-  }
-
-  .resource-skills-max:hover { background: var(--color-surface-hover); }
 
   .resource-skill-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
-  .resource-skill-columns { padding-block: .125rem .375rem; }
+  .resource-skill-columns { padding: .125rem .35rem .375rem; }
+  .resource-skill-row:nth-of-type(odd) { background: var(--color-surface-subtle); }
+  .resource-skill-list { gap: .15rem; }
   .resource-skill-columns > :not(:first-child) { text-align: center; }
 
   .resource-skill-row {
     grid-template-rows: auto .75rem;
     row-gap: .125rem;
     min-block-size: 3.25rem;
-    padding: .25rem 0;
+    padding: .25rem .35rem;
     border: 0;
-    border-top: 1px solid var(--color-border-subtle);
-    border-radius: 0;
+    border-radius: .65rem;
     background: transparent;
   }
 
@@ -240,3 +231,17 @@ body:has(.resource-bill-sheet[open]) { overflow: hidden; }
 @media (min-width: 64rem) and (pointer: coarse) {
   .resource-config { --resource-rank-column: 7.5rem; }
 }
+
+/* A shared pill is one adjustment, not two separately framed buttons. */
+.resource-stepper { background: var(--color-surface-subtle); border-radius: .65rem; }
+.resource-skill-row:nth-of-type(odd) .resource-stepper { background: var(--color-surface-card); }
+.resource-step { color: var(--color-info); background: transparent; }
+.resource-step:enabled:hover { background: var(--color-info-soft); }
+.resource-step:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.resource-preset { padding-inline: .125rem; }
+.resource-bill-sum { background: var(--color-info-soft); }
+.resource-dorra-dock { box-shadow: 0 -5px 20px rgb(14 31 47 / .13); }
+@media (pointer: coarse) { .resource-calculator .kit-action { min-height: 44px; } }
+@media (min-width: 64rem) and (min-height: 50rem) { .resource-config { padding-block: 1.25rem; gap: 1.25rem; } }
+
+@media (forced-colors: active) { .resource-stepper, .resource-bill-sheet { border: 1px solid ButtonText; } }

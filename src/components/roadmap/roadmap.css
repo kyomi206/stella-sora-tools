@@ -1,0 +1,116 @@
+/* An event schedule is a measuring instrument: keep its day grid, not an outline on every object. */
+.roadmap-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.875rem 1rem;
+}
+.roadmap-find { flex-basis: 18rem; max-width: 39rem; }
+.roadmap-settings { justify-content: flex-end; }
+.roadmap-switch, .roadmap-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border-radius: 0.8rem;
+}
+.roadmap-switch .roadmap-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.125rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8125rem;
+}
+.roadmap-choice[aria-pressed="true"] { font-weight: 750; }
+.roadmap-tools .roadmap-control, .roadmap-chart .roadmap-control { min-height: 2.375rem; font-size: 0.8125rem; }
+.roadmap-tools .roadmap-search { min-height: 2.375rem; padding-inline: 2.25rem 0.625rem; font-size: 0.875rem; }
+.roadmap-chart-tools, .roadmap-chart-actions { display: flex; flex-wrap: wrap; align-items: center; }
+.roadmap-chart-tools { justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; }
+.roadmap-chart-actions { gap: 0.375rem; }
+.roadmap-zoom .roadmap-zoom-step { width: 2.125rem; min-width: 0; min-height: 2.125rem; padding: 0; }
+.roadmap-scale { min-width: 3.5ch; text-align: center; color: var(--color-text-muted); font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+
+/* The bar conveys duration, so its entire perimeter must remain discernible even
+   when panning hides the starting cap. Category also has a labeled, icon-keyed lane. */
+.roadmap-tools, .roadmap-chart {
+  --recruit-fill: #91b8bf; --recruit-edge: #3e6872;
+  --blitz-fill: #d1a198; --blitz-edge: #8a5046;
+  --other-event-fill: #aab9a9; --other-event-edge: #506852;
+  --event-fill: #b9a7cd; --event-edge: #69557e;
+  --siege-fill: #c7af78; --siege-edge: #705a2b;
+  --story-edge: #506791;
+  --lane-ink: #172b3b; --lane-secondary: #263f4e; --lane-active: #053f41;
+  --lane-hover-mix: #ffffff;
+}
+.dark :is(.roadmap-tools, .roadmap-chart) {
+  --recruit-fill: #386974; --recruit-edge: #8cbcc4;
+  --blitz-fill: #7b5150; --blitz-edge: #d8a59c;
+  --other-event-fill: #506550; --other-event-edge: #b2c6b4;
+  --event-fill: #63597f; --event-edge: #c0afd8;
+  --siege-fill: #73663e; --siege-edge: #d2bc83;
+  --story-edge: #a2b9e0;
+  --lane-ink: #fbfcfc; --lane-secondary: #e5edf0; --lane-active: #cbfff3;
+  --lane-hover-mix: #152132;
+}
+:is(.roadmap-duration, .roadmap-category-icon)[data-category="banners"] { --lane-fill: var(--recruit-fill); --lane-edge: var(--recruit-edge); }
+:is(.roadmap-duration, .roadmap-category-icon)[data-category="bossBlitz"] { --lane-fill: var(--blitz-fill); --lane-edge: var(--blitz-edge); }
+:is(.roadmap-duration, .roadmap-category-icon)[data-category="playableEvents"] { --lane-fill: var(--event-fill); --lane-edge: var(--event-edge); }
+:is(.roadmap-duration, .roadmap-category-icon)[data-category="events"] { --lane-fill: var(--other-event-fill); --lane-edge: var(--other-event-edge); }
+:is(.roadmap-duration, .roadmap-category-icon)[data-category="cataclysm"] { --lane-fill: var(--siege-fill); --lane-edge: var(--siege-edge); }
+.roadmap-category-icon[data-category="mainStory"] { --lane-edge: var(--story-edge); }
+.roadmap-category-icon {
+  flex: none; width: 1rem; height: 1rem;
+  color: var(--lane-edge);
+}
+.roadmap-duration {
+  /* Labels on tinted bars need a different ink pair than labels on paper. */
+  --color-text: var(--lane-ink);
+  --color-text-muted: var(--lane-secondary);
+  --color-info: var(--lane-active);
+  --color-focus: var(--lane-ink);
+  border-radius: 0.75rem;
+  border: 1px solid var(--lane-edge);
+  border-inline-start-width: 3px;
+  background-color: var(--lane-fill);
+  color: var(--color-text);
+  transition: background-color 140ms ease-out;
+}
+@media (hover: hover) {
+  .roadmap-duration:hover { background-color: color-mix(in srgb, var(--lane-fill) 94%, var(--lane-hover-mix)); }
+}
+.roadmap-duration:focus-visible, .roadmap-duration[data-selected] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+a.roadmap-event-title:hover, a.roadmap-event-title:focus-visible {
+  text-decoration: underline; text-underline-offset: 2px;
+}
+@media (max-width: 54rem) {
+  .roadmap-find { flex-basis: 100%; max-width: none; }
+  .roadmap-settings { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 36rem) {
+  .roadmap-tools, .roadmap-chart-tools { padding: 0.75rem; }
+  .roadmap-chart-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+  .roadmap-chart-actions { display: contents; }
+  .roadmap-chart-tools :is(.roadmap-zoom, .kit-action-primary) { justify-self: end; }
+  .roadmap-chart-actions > .kit-action-quiet { justify-self: start; }
+  .roadmap-zoom .roadmap-zoom-step { width: 2.5rem; min-height: 2.5rem; }
+  .roadmap-chart .roadmap-control { padding-inline: 0.5rem; }
+  .roadmap-switch .roadmap-choice { min-height: 2.5rem; padding-inline: 0.5rem; }
+}
+@media (max-width: 22.5rem) {
+  .roadmap-settings { gap: 0.375rem; }
+  .roadmap-switch svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-duration { transition: none; }
+}
+@media (forced-colors: active) {
+  .roadmap-duration { border: 1px solid CanvasText; }
+  .roadmap-duration:focus-visible, .roadmap-duration[data-selected] { outline: 2px solid Highlight; }
+}

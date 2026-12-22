@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Check, ChevronDown, Disc, Search, X } from 'lucide-react';
+import { ChevronRight, Disc, Search, X } from 'lucide-react';
 import { MUSICAL_NOTES, getDiscOutfitIconUrl, getNoteIconUrl } from '@/data/notes';
 import {
   getAllDiscTags,
@@ -11,136 +11,10 @@ import {
   getDiscSlug,
   getDiscSupportNotesAtPhase,
 } from '@/lib/discs';
-import { cn } from '@/lib/utils';
+import '@/components/trekkers/catalog-card.css';
 import { RarityStars } from '@/components/ui/rarity-stars';
 
-interface FilterOption {
-  value: string;
-  label: string;
-  icon?: string;
-  customContent?: React.ReactNode;
-}
-
-interface FilterDropdownProps {
-  label: string;
-  options: FilterOption[];
-  selected: string[];
-  isOpen: boolean;
-  onOpenToggle: () => void;
-  onToggle: (value: string) => void;
-  onClear: () => void;
-  activeClass: string;
-  inactiveClass: string;
-}
-
-function FilterDropdown({
-  label,
-  options,
-  selected,
-  isOpen,
-  onOpenToggle,
-  onToggle,
-  onClear,
-  activeClass,
-  inactiveClass,
-}: FilterDropdownProps) {
-  const hasSelection = selected.length > 0;
-  const selectedText =
-    selected.length === 1
-      ? (options.find((o) => o.value === selected[0])?.label ?? selected[0])
-      : `${selected.length}`;
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={onOpenToggle}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        className={cn(
-          'px-2.5 py-1.5 rounded-md border flex items-center gap-1.5 transition-colors cursor-pointer text-xs font-medium press-feedback focus-visible:ring-2 focus-visible:ring-amber-400',
-          hasSelection ? activeClass : inactiveClass
-        )}
-      >
-        <span>
-          {hasSelection
-            ? selected.length === 1
-              ? `${label}: ${selectedText}`
-              : `${label} (${selectedText})`
-            : label}
-        </span>
-        <ChevronDown
-          className={cn('size-3.5 transition-transform duration-150', isOpen && 'rotate-180')}
-          aria-hidden="true"
-        />
-      </button>
-
-      {isOpen && (
-        <div
-          role="listbox"
-          aria-multiselectable="true"
-          aria-label={label}
-          className="absolute left-0 top-full mt-1.5 z-40 min-w-[205px] max-h-64 overflow-y-auto rounded-lg border border-border-subtle bg-white dark:bg-[#0f172a] shadow-lg p-1.5 space-y-0.5"
-        >
-          {options.map((opt) => {
-            const checked = selected.includes(opt.value);
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                role="option"
-                aria-selected={checked}
-                onClick={() => onToggle(opt.value)}
-                className={cn(
-                  'w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-xs text-left transition-colors cursor-pointer',
-                  checked
-                    ? 'bg-amber-500/15 text-slate-900 dark:text-white font-semibold'
-                    : 'text-slate-700 dark:text-white/90 hover:bg-slate-100 dark:hover:bg-[#1e293b]'
-                )}
-              >
-                <span
-                  className={cn(
-                    'size-3.5 rounded border flex items-center justify-center shrink-0 transition-colors',
-                    checked
-                      ? 'bg-amber-500 border-amber-600 text-slate-950'
-                      : 'border-slate-300 dark:border-slate-600 bg-transparent'
-                  )}
-                >
-                  {checked && <Check className="size-2.5 stroke-[3]" />}
-                </span>
-                {opt.icon && (
-                  <img
-                    src={opt.icon}
-                    alt=""
-                    aria-hidden="true"
-                    className="size-3.5 object-contain shrink-0"
-                  />
-                )}
-                {opt.customContent ?? <span className="truncate">{opt.label}</span>}
-              </button>
-            );
-          })}
-          <div className="border-t border-border-subtle pt-1 mt-1">
-            <button
-              type="button"
-              onClick={onClear}
-              disabled={!hasSelection}
-              className={cn(
-                'w-full flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-medium transition-colors',
-                hasSelection
-                  ? 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer'
-                  : 'text-slate-400 dark:text-white/35 cursor-not-allowed'
-              )}
-            >
-              <X className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>Clear Filters</span>
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+import { DirectoryFilter as FilterDropdown, type DirectoryFilterOption as FilterOption } from '@/components/trekkers/directory-filter';
 
 type DiscSortKey = 'rarity' | 'atk' | 'name';
 
@@ -332,11 +206,6 @@ export function DiscsClient() {
     selectedNeedsNotes,
   ]);
 
-  const ACTIVE_CHIP_STYLE =
-    'bg-amber-500 text-slate-950 border-amber-600 font-semibold shadow-xs';
-  const INACTIVE_CHIP_STYLE =
-    'bg-base text-slate-600 dark:text-white/90 border-border-subtle hover:text-slate-900 dark:hover:text-white hover:border-border-hover';
-
   const hasActiveFilters =
     Boolean(search) ||
     selectedElements.length > 0 ||
@@ -352,24 +221,23 @@ export function DiscsClient() {
     setSelectedTags([]);
     setSelectedGivesNotes([]);
     setSelectedNeedsNotes([]);
-    setSortBy('rarity');
     setOpenDropdown(null);
   };
 
   return (
-    <div className="flex flex-col gap-3 max-w-5xl mx-auto px-4 py-4">
-      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border">
-        <h1 className="bg-[var(--color-navy)] py-2 pl-3 pr-7 text-base font-bold text-white sm:text-xl [clip-path:polygon(0_0,100%_0,calc(100%-10px)_100%,0_100%)]">
+    <div className="mx-auto flex w-full max-w-5xl min-w-0 flex-col gap-5 px-4 py-5 sm:gap-6 sm:py-8">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h1 className="text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl">
           Runic Disc Encyclopedia
         </h1>
-        <output className="text-xs text-slate-700 tabular-nums">
-          <strong className="text-slate-900">{filteredDiscs.length}</strong>
+        <output aria-live="polite" className="text-sm font-medium text-text-muted tabular-nums">
+          <strong className="text-text">{filteredDiscs.length}</strong>
           {filteredDiscs.length !== allDiscs.length && ` of ${allDiscs.length}`} discs
         </output>
       </header>
 
       {/* Filter, Search, and Sort Bar */}
-      <div className="relative z-30 p-2.5 rounded-lg celestial-card overflow-visible flex flex-col gap-2">
+      <div className="kit-panel relative z-20 flex flex-col gap-3 p-3 sm:p-4">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search
@@ -383,7 +251,7 @@ export function DiscsClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               suppressHydrationWarning
-              className="w-full pl-9 pr-9 py-2 rounded-lg bg-base border border-border-subtle text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-white/45 focus-visible:ring-2 focus-visible:ring-amber-400 focus:outline-none transition-colors"
+              className="kit-field w-full py-2.5 pl-10 pr-9 text-sm"
             />
             {search && (
               <button
@@ -400,7 +268,7 @@ export function DiscsClient() {
           <div className="flex items-center gap-2 shrink-0">
             <label
               htmlFor="disc-sort-select"
-              className="text-xs font-medium text-slate-600 dark:text-white/75"
+              className="text-xs font-semibold text-text-muted"
             >
               Sort
             </label>
@@ -408,7 +276,7 @@ export function DiscsClient() {
               id="disc-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as DiscSortKey)}
-              className="px-2.5 py-2 rounded-lg bg-base dark:bg-[#0f172a] border border-border-subtle text-xs font-medium text-slate-900 dark:text-white/90 focus-visible:ring-2 focus-visible:ring-amber-400 focus:outline-none cursor-pointer"
+              className="kit-field py-2.5 pr-2 pl-3 text-sm"
             >
               <option value="rarity">Rarity (5-Star to 3-Star)</option>
               <option value="atk">Max ATK (Lv.90)</option>
@@ -430,15 +298,14 @@ export function DiscsClient() {
               }
               onToggle={(val) => toggleItem(cfg.setter, val)}
               onClear={() => cfg.setter([])}
-              activeClass={ACTIVE_CHIP_STYLE}
-              inactiveClass={INACTIVE_CHIP_STYLE}
+            onClose={() => setOpenDropdown(null)}
             />
           ))}
           {hasActiveFilters && (
             <button
               type="button"
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border-subtle bg-base text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white hover:border-border-hover text-xs font-medium transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-quiet gap-1.5 px-3 text-xs"
             >
               <X className="size-3.5" aria-hidden="true" />
               <span>Clear Filters</span>
@@ -449,58 +316,36 @@ export function DiscsClient() {
 
       {/* Discs Grid or Empty State */}
       {filteredDiscs.length === 0 ? (
-        <div className="py-16 text-center flex flex-col items-center justify-center gap-3 game-card celestial-card p-8">
-          <div className="size-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
+        <div className="kit-panel flex flex-col items-center justify-center gap-3 px-6 py-14 text-center">
+          <div className="flex size-12 items-center justify-center rounded-full bg-surface-subtle text-info">
             <Search className="size-6" aria-hidden="true" />
           </div>
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h3 className="text-base font-semibold text-text">
             No Runic Discs Found
           </h3>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-white/75 max-w-sm">
+          <p className="max-w-sm text-sm text-text-muted">
             No Runic Discs match the current filters. Try adjusting or resetting your search criteria.
           </p>
           <button
             type="button"
             onClick={handleClearFilters}
-            className="mt-2 px-3.5 py-1.5 rounded-md bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs transition-colors cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-primary mt-2 text-sm"
           >
             Clear all filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {filteredDiscs.map((disc, index) => {
-            const isFiveStar = disc.star >= 5;
-            const isFourStar = disc.star === 4;
-
             return (
               <Link
                 key={disc.id}
                 href={`/discs/${getDiscSlug(disc.name)}`}
                 title={`View ${disc.name} details`}
                 aria-label={`${disc.name}, ${disc.star}-Star ${disc.element === 'None' ? 'Neutral' : disc.element} Runic Disc`}
-                className={cn(
-                  'group flex min-w-0 flex-col rounded-lg overflow-hidden bg-surface-card select-none transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg press-feedback focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer hover:border-border-hover',
-                  isFiveStar
-                    ? 'border-2 border-purple-400/45 shadow-md shadow-purple-500/10'
-                    : isFourStar
-                    ? 'border-2 border-amber-400/45 shadow-sm'
-                    : 'border-2 border-sky-400/40 shadow-sm'
-                )}
+                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl bg-surface-card text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
               >
-                <div className="relative isolate aspect-square overflow-hidden bg-surface-subtle">
-                  {/* Top Rarity Bar */}
-                  <div
-                    className={cn(
-                      'absolute inset-x-0 top-0 h-0.5 z-20',
-                      isFiveStar
-                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
-                        : isFourStar
-                        ? 'bg-[#fde047]'
-                        : 'bg-[#7dd3fc]'
-                    )}
-                  />
-
+                <div className="catalog-card-art" data-rarity={disc.star} data-art="disc">
                   {/* Top Dark Gradient Overlay */}
                   <div className="absolute inset-x-0 top-0 h-11 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none z-10" />
 
@@ -538,22 +383,14 @@ export function DiscsClient() {
                   <div className="absolute bottom-2 left-2 z-20 pointer-events-none drop-shadow-sm">
                     <RarityStars count={disc.star} size="sm" />
                   </div>
-
-                  {/* Bottom Rarity Bar */}
-                  <div
-                    className={cn(
-                      'absolute inset-x-0 bottom-0 h-1.5 z-20',
-                      isFiveStar
-                        ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
-                        : isFourStar
-                        ? 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
-                        : 'bg-gradient-to-r from-[#7dd3fc] via-[#38bdf8] to-[#0ea5e9] border-t border-sky-200/50'
-                    )}
-                  />
                 </div>
-                <span className="flex flex-1 items-center justify-center px-2.5 py-2 text-center text-sm font-bold leading-tight text-slate-900 wrap-anywhere">
-                  {disc.name}
-                </span>
+                <div className="flex flex-1 items-start justify-between gap-1.5 px-2.5 py-1.5">
+                  <div className="min-w-0">
+                    <span className="block text-[1rem] sm:text-[1.0625rem] font-bold leading-tight wrap-anywhere group-hover:underline group-hover:decoration-[var(--color-info)] group-hover:underline-offset-2">{disc.name}</span>
+                    {sortBy === 'atk' && <span className="mt-0.5 block text-xs leading-snug text-text-muted">{disc.stats?.lv90?.ATK ?? 0} ATK</span>}
+                  </div>
+                  <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-text-muted group-hover:text-info" aria-hidden="true" />
+                </div>
               </Link>
             );
           })}

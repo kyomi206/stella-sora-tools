@@ -247,6 +247,7 @@ export function BuildsClient({
   }, [savedRecords, savedSearch, characters]);
 
   const pickerRef = useRef<HTMLDivElement | null>(null);
+  const pickerTrigger = useRef<HTMLButtonElement | null>(null);
   const analyticsSet = useMemo(() => new Set(analyticsPresetIds), [analyticsPresetIds]);
 
   useEffect(() => {
@@ -257,7 +258,9 @@ export function BuildsClient({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setTrekkerPickerOpen(false);
+      if (e.key !== 'Escape') return;
+      setTrekkerPickerOpen(false);
+      pickerTrigger.current?.focus({ preventScroll: true });
     };
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('keydown', onKeyDown);
@@ -376,17 +379,18 @@ export function BuildsClient({
     return base;
   }, [presetsMatchingSearchAndTrekker, elementFilter, sortBy, liveMetrics]);
 
+  const pickerTabStop = Math.max(0, filteredPickerTrekkers.findIndex(({ char }) => char.id === trekkerFilter));
   const selectedTrekker = trekkerFilter !== null ? characters[String(trekkerFilter)] || null : null;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <Suspense fallback={null}>
         <BuildsQuerySync onTabSync={setActiveHubTab} />
       </Suspense>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <div className="flex min-w-0 flex-col items-start gap-3">
+          <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
             Community Builds
           </h1>
 
@@ -404,7 +408,7 @@ export function BuildsClient({
               setHubTab(next);
               document.getElementById(`builds-tab-${next}`)?.focus();
             }}
-            className="inline-flex items-center p-1 rounded-xl border border-border bg-surface-subtle"
+            className="kit-well inline-flex items-center gap-1 p-1"
           >
             <button
               type="button"
@@ -413,12 +417,7 @@ export function BuildsClient({
               tabIndex={activeHubTab === 'public' ? 0 : -1}
               aria-selected={activeHubTab === 'public'}
               onClick={() => setHubTab('public')}
-              className={cn(
-                'px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                activeHubTab === 'public'
-                  ? 'bg-surface-card text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white'
-              )}
+              className="kit-choice text-xs"
             >
               Public ({presets.length})
             </button>
@@ -429,12 +428,7 @@ export function BuildsClient({
               tabIndex={activeHubTab === 'saved' ? 0 : -1}
               aria-selected={activeHubTab === 'saved'}
               onClick={() => setHubTab('saved')}
-              className={cn(
-                'px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                activeHubTab === 'saved'
-                  ? 'bg-surface-card text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white'
-              )}
+              className="kit-choice text-xs"
             >
               My Saved ({savedRecords.length})
             </button>
@@ -443,7 +437,7 @@ export function BuildsClient({
 
         <Link
           href="/builder/advanced"
-          className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="kit-action kit-action-primary text-sm"
         >
           Open Builder
         </Link>
@@ -455,7 +449,7 @@ export function BuildsClient({
 
       {activeHubTab === 'saved' ? (
         savedRecords.length === 0 && storageError ? null : savedRecords.length === 0 ? (
-          <div className="game-card celestial-card p-10 text-center space-y-3">
+          <div className="kit-panel space-y-3 px-4 py-10 text-center">
             <Bookmark className="size-8 mx-auto text-slate-400" aria-hidden="true" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               No Saved Builds Yet
@@ -482,7 +476,7 @@ export function BuildsClient({
           </div>
         ) : (
           <div className="space-y-3.5">
-            <div className="game-card celestial-card p-3 sm:p-3.5">
+            <div className="kit-panel p-4 sm:p-5">
               <div className="relative">
                 <Search
                   className="size-3.5 text-slate-600 dark:text-white/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -494,7 +488,7 @@ export function BuildsClient({
                   onChange={(e) => setSavedSearch(e.target.value)}
                   placeholder="Search saved builds or Trekker…"
                   aria-label="Search saved builds"
-                  className="w-full rounded-lg border border-border bg-base pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-white/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="kit-field w-full py-2 pl-9 pr-8 text-sm"
                 />
                 {savedSearch && (
                   <button
@@ -510,7 +504,7 @@ export function BuildsClient({
             </div>
 
             {filteredSavedRecords.length === 0 ? (
-              <div className="game-card celestial-card p-8 text-center space-y-2">
+              <div className="kit-panel space-y-2 p-8 text-center">
                 <p className="text-sm font-bold text-slate-900 dark:text-white">
                   No saved builds match &ldquo;{savedSearch}&rdquo;
                 </p>
@@ -523,7 +517,7 @@ export function BuildsClient({
                 </button>
               </div>
             ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {filteredSavedRecords.map((record) => {
               const unpacked = unpackAdvancedPresetCode(record.advCode);
               const slotIds = (['vanguard', 'versatile', 'support'] as const)
@@ -534,7 +528,7 @@ export function BuildsClient({
               return (
                 <article
                   key={record.id}
-                  className="game-card celestial-card p-4 flex flex-col justify-between gap-3"
+                  className="kit-panel flex min-w-0 flex-col justify-between gap-4 p-4"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -649,11 +643,11 @@ export function BuildsClient({
       {/* Compact Single Filter Bar */}
       <section
         aria-label="Filter community builds"
-        className="game-card celestial-card p-3 sm:p-3.5 space-y-2.5"
+        className="kit-panel p-4 sm:p-5 space-y-4"
       >
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex flex-wrap items-center gap-2">
           {/* Search Input */}
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative min-w-0 basis-full sm:flex-1 sm:min-w-44">
             <Search
               className="size-3.5 text-slate-600 dark:text-white/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -664,14 +658,14 @@ export function BuildsClient({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search build or Trekker…"
               aria-label="Search community builds"
-              className="w-full rounded-lg border border-border bg-base pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-white/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-field w-full py-2 pl-9 pr-8 text-sm"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Clear build search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 size-6 flex items-center justify-center rounded text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 size-6 flex items-center justify-center rounded text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 <X className="size-3.5" aria-hidden="true" />
               </button>
@@ -679,14 +673,17 @@ export function BuildsClient({
           </div>
 
           {/* Trekker Picker Dropdown */}
-          <div ref={pickerRef} className="relative">
+          <div ref={pickerRef} className="sm:relative">
             {selectedTrekker ? (
-              <div className="inline-flex items-center gap-1.5 pl-1.5 pr-1 py-1 rounded-lg border border-amber-500/60 bg-amber-500/12 text-xs font-semibold text-slate-900 dark:text-white">
+              <div className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-info-soft py-1 pl-1.5 pr-1 text-xs font-semibold text-info">
                 <button
                   type="button"
                   onClick={() => setTrekkerPickerOpen((v) => !v)}
+                  ref={pickerTrigger}
+                  aria-controls={trekkerPickerOpen ? "community-trekker-filter" : undefined}
                   aria-expanded={trekkerPickerOpen}
-                  className="inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+                  aria-haspopup="dialog"
+                  className="inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded"
                 >
                   <img
                     src={getTrekkerImageUrl(selectedTrekker.id)}
@@ -704,7 +701,7 @@ export function BuildsClient({
                     setTrekkerPickerOpen(false);
                   }}
                   aria-label={`Clear ${selectedTrekker.name.EN} filter`}
-                  className="size-5 inline-flex items-center justify-center rounded hover:bg-surface-hover text-slate-600 dark:text-white/75 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="size-5 inline-flex items-center justify-center rounded hover:bg-surface-hover text-slate-600 dark:text-white/75 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
                   <X className="size-3" aria-hidden="true" />
                 </button>
@@ -713,9 +710,11 @@ export function BuildsClient({
               <button
                 type="button"
                 onClick={() => setTrekkerPickerOpen((v) => !v)}
+                ref={pickerTrigger}
+                aria-controls={trekkerPickerOpen ? "community-trekker-filter" : undefined}
                 aria-expanded={trekkerPickerOpen}
-                aria-haspopup="listbox"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                aria-haspopup="dialog"
+                className="kit-action kit-action-secondary text-xs"
               >
                 <UserPlus className="size-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
                 <span>Trekker</span>
@@ -726,8 +725,9 @@ export function BuildsClient({
             {trekkerPickerOpen && (
               <div
                 role="dialog"
+                id="community-trekker-filter"
                 aria-label="Filter by Trekker"
-                className="absolute right-0 sm:left-0 sm:right-auto top-full mt-1.5 z-40 w-64 rounded-xl border border-border bg-surface-card shadow-2xl p-2 space-y-2"
+                className="kit-float absolute inset-x-0 top-full z-40 mt-1.5 space-y-2 p-3 sm:inset-x-auto sm:left-0 sm:w-64"
               >
                 <div className="relative">
                   <Search
@@ -741,13 +741,27 @@ export function BuildsClient({
                     placeholder="Find Trekker…"
                     aria-label="Filter Trekkers list"
                     autoFocus
-                    className="w-full rounded-lg border border-border bg-base pl-8 pr-2.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    onKeyDown={(event) => {
+                      if (event.key !== "ArrowDown") return;
+                      const first = pickerRef.current?.querySelector<HTMLButtonElement>('[role="option"]');
+                      if (first) { event.preventDefault(); first.focus(); }
+                    }}
+                    className="kit-field w-full py-2 pl-8 pr-2.5 text-sm"
                   />
                 </div>
 
                 <div
                   role="listbox"
                   aria-label="Trekkers"
+                  onKeyDown={(event) => {
+                    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+                    const index = options.indexOf(document.activeElement as HTMLButtonElement);
+                    if (index < 0) return;
+                    const next = event.key === "Home" ? 0 : event.key === "End" ? options.length - 1
+                      : event.key === "ArrowDown" ? Math.min(index + 1, options.length - 1)
+                      : event.key === "ArrowUp" ? Math.max(index - 1, 0) : -1;
+                    if (next >= 0) { event.preventDefault(); options[next].focus(); }
+                  }}
                   className="scrollbar-thin max-h-60 overflow-y-auto overscroll-contain space-y-0.5"
                 >
                   {filteredPickerTrekkers.length === 0 ? (
@@ -755,18 +769,20 @@ export function BuildsClient({
                       No matching Trekkers
                     </div>
                   ) : (
-                    filteredPickerTrekkers.map(({ char, count }) => {
+                    filteredPickerTrekkers.map(({ char, count }, index) => {
                       const isSelected = trekkerFilter === char.id;
                       return (
                         <button
                           key={char.id}
                           type="button"
                           role="option"
+                          tabIndex={index === pickerTabStop ? 0 : -1}
                           aria-selected={isSelected}
                           onClick={() => {
                             setTrekkerFilter(isSelected ? null : char.id);
                             setTrekkerPickerOpen(false);
                             setTrekkerSearch('');
+                            requestAnimationFrame(() => pickerTrigger.current?.focus({ preventScroll: true }));
                           }}
                           className={cn(
                             'w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-left',
@@ -805,7 +821,7 @@ export function BuildsClient({
             aria-label="Filter by game mode"
             value={modeFilter}
             onChange={(e) => setModeFilter(e.target.value as ModeFilter)}
-            className="rounded-lg border border-border bg-surface-card px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+            className="kit-field min-h-9 max-w-full px-2.5 py-1.5 text-xs font-semibold"
           >
             {MODE_FILTERS.map((mf) => (
               <option key={mf.value} value={mf.value}>
@@ -826,7 +842,7 @@ export function BuildsClient({
               id="builds-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-lg border border-border bg-surface-card px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+              className="kit-field min-h-9 max-w-full px-2.5 py-1.5 text-xs font-semibold"
             >
               <option value="featured">Featured</option>
               <option value="upvoted">Most Upvoted</option>
@@ -839,7 +855,7 @@ export function BuildsClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -849,7 +865,7 @@ export function BuildsClient({
           {/* Build Count */}
           <span
             data-testid="builds-count-badge"
-            className="ml-auto shrink-0 px-2.5 py-1 rounded-md border border-border-subtle bg-surface-subtle text-xs tabular-nums font-semibold text-slate-600 dark:text-slate-400"
+            className="ml-auto shrink-0 px-1 py-1 text-xs font-semibold tabular-nums text-text-muted"
           >
             {hasActiveFilters
               ? `${filteredPresets.length} / ${presets.length}`
@@ -858,12 +874,13 @@ export function BuildsClient({
         </div>
 
         {/* Keep each filter group discoverable on narrow screens. */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
           <div
             className="flex flex-wrap items-center gap-1"
             role="group"
             aria-label="Filter by build source"
           >
+            <span className="mr-1 text-xs font-semibold text-text-muted">Source</span>
             {SOURCE_FILTERS.map((sf) => {
               const active = sourceFilter === sf.value;
               return (
@@ -872,29 +889,21 @@ export function BuildsClient({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSourceFilter(sf.value)}
-                  className={cn(
-                    'px-2.5 py-1 rounded-lg border text-xs whitespace-nowrap transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                    active
-                      ? 'border-teal-500/60 bg-teal-500/15 text-teal-700 font-bold'
-                      : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
-                  )}
+                  className="kit-choice text-xs"
                 >
-                  {sf.label}
+                  {active && <span aria-hidden="true">&#10003; </span>}{sf.label}
                 </button>
               );
             })}
           </div>
 
-          <span
-            aria-hidden="true"
-            className="hidden xl:block h-4 w-px bg-border shrink-0"
-          />
 
           <div
             className="flex flex-wrap items-center gap-1.5"
             role="group"
             aria-label="Filter by element"
           >
+            <span className="mr-1 text-xs font-semibold text-text-muted">Element</span>
             {ELEMENT_FILTERS.map((el) => {
               const count = elementCounts[el] || 0;
               const active = elementFilter === el;
@@ -904,15 +913,9 @@ export function BuildsClient({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setElementFilter(el)}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs whitespace-nowrap transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                    active
-                      ? 'border-teal-500/60 bg-teal-500/15 text-teal-700 font-bold'
-                      : count === 0
-                        ? 'bg-surface-subtle border-border-subtle text-slate-500 dark:text-white/45 font-medium hover:bg-surface-hover'
-                        : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
-                  )}
+                  className="kit-choice inline-flex items-center gap-1 text-xs"
                 >
+                  {active && <span aria-hidden="true">&#10003;</span>}
                   {el !== 'all' && (
                     <img
                       src={`/ss-element/${el}.webp`}
@@ -926,7 +929,7 @@ export function BuildsClient({
                   <span
                     className={cn(
                       'text-[11px] tabular-nums',
-                      active ? 'text-teal-700/80' : 'text-slate-500 dark:text-white/55'
+                      active ? 'text-info' : 'text-text-muted'
                     )}
                   >
                     {count}
@@ -940,7 +943,7 @@ export function BuildsClient({
 
       {/* 3-Column Visual Card Grid or Empty State */}
       {filteredPresets.length === 0 ? (
-        <div className="game-card celestial-card p-10 text-center space-y-3">
+        <div className="kit-panel space-y-3 px-4 py-10 text-center">
           <Layers className="size-7 mx-auto text-slate-500 dark:text-white/55" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             {presets.length === 0 ? 'No public builds available' : 'No matching builds'}
@@ -949,7 +952,7 @@ export function BuildsClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               <span>Show All {presets.length}</span>
@@ -957,7 +960,7 @@ export function BuildsClient({
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredPresets.map((preset) => (
             <CommunityPresetCard
               key={preset.id}

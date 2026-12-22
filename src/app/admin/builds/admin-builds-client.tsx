@@ -461,7 +461,7 @@ export function AdminBuildsClient() {
   if (authLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <div className="game-card celestial-card p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           <span>Checking admin session…</span>
         </div>
@@ -472,7 +472,7 @@ export function AdminBuildsClient() {
   if (!authenticated) {
     return (
       <div className="max-w-md mx-auto px-4 py-12">
-        <div className="game-card celestial-card p-6 space-y-4">
+        <div className="kit-panel p-6 space-y-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Lock className="size-4.5 text-slate-600 dark:text-slate-400 shrink-0" aria-hidden="true" />
@@ -524,14 +524,14 @@ export function AdminBuildsClient() {
                   }}
                   autoComplete="current-password"
                   placeholder="Enter ADMIN_SECRET"
-                  className="w-full h-10 rounded-lg border border-border bg-base pl-3 pr-10 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="w-full h-10 rounded-lg border border-border bg-base pl-3 pr-10 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
                 />
                 <button
                   type="button"
                   aria-pressed={showPassword}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 size-7 flex items-center justify-center rounded-md text-slate-500 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 size-7 flex items-center justify-center rounded-md text-slate-500 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                 >
                   {showPassword ? (
                     <EyeOff className="size-4" aria-hidden="true" />
@@ -545,7 +545,7 @@ export function AdminBuildsClient() {
             <button
               type="submit"
               disabled={loginBusy || !authConfigured}
-              className="w-full h-10 inline-flex items-center justify-center gap-2 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 border border-amber-600 text-sm font-semibold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-primary w-full min-h-11"
             >
               {loginBusy ? (
                 <>
@@ -575,18 +575,18 @@ export function AdminBuildsClient() {
         <div className="flex flex-wrap items-center gap-2">
           <nav
             aria-label="Admin sections"
-            className="inline-flex items-center gap-1 p-1 rounded-xl border border-border bg-surface-subtle"
+            className="kit-well inline-flex items-center gap-1 p-1 rounded-xl"
           >
             <Link
               href="/admin/builds"
               aria-current="page"
-              className="px-3 py-1 rounded-lg border border-border-subtle bg-surface-card text-xs font-bold text-slate-900 dark:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3 py-1.5 rounded-lg bg-info-soft text-xs font-bold text-info whitespace-nowrap focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               Builds
             </Link>
             <Link
               href="/admin/feedback"
-              className="px-3 py-1 rounded-lg border border-transparent text-xs font-semibold text-slate-700 dark:text-white/80 hover:bg-surface-hover transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3 py-1 rounded-lg border border-transparent text-xs font-semibold text-slate-700 dark:text-white/80 hover:bg-surface-hover transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               Feedback
             </Link>
@@ -596,7 +596,7 @@ export function AdminBuildsClient() {
             type="button"
             onClick={() => void loadBuilds()}
             disabled={buildsLoading}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-secondary px-3 text-xs"
           >
             <RefreshCw className={cn('size-3.5', buildsLoading && 'animate-spin')} aria-hidden="true" />
             <span>Refresh</span>
@@ -605,7 +605,7 @@ export function AdminBuildsClient() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-secondary px-3 text-xs"
           >
             <LogOut className="size-3.5" aria-hidden="true" />
             <span>Sign Out</span>
@@ -637,7 +637,7 @@ export function AdminBuildsClient() {
         <div
           role="tablist"
           aria-label="Filter submissions by review status"
-          className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-border bg-surface-subtle w-fit"
+          className="kit-well flex flex-wrap items-center gap-1 p-1 rounded-xl w-fit"
         >
           {FILTER_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -650,7 +650,7 @@ export function AdminBuildsClient() {
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                  'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2',
                   active
                     ? 'bg-surface-card text-slate-900 dark:text-white font-bold border-border-subtle'
                     : 'border-transparent text-slate-700 dark:text-white/80 font-semibold hover:bg-surface-hover'
@@ -674,7 +674,7 @@ export function AdminBuildsClient() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search title, author, element…"
             aria-label="Search moderation queue"
-            className="w-full rounded-lg border border-border bg-surface-card pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="w-full rounded-lg border border-border bg-surface-card pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
           />
           {searchQuery && (
             <button
@@ -691,12 +691,12 @@ export function AdminBuildsClient() {
 
       {/* Build Rows */}
       {buildsLoading && builds.length === 0 ? (
-        <div className="game-card celestial-card p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           <span>Loading submissions…</span>
         </div>
       ) : filteredBuilds.length === 0 ? (
-        <div className="game-card celestial-card p-10 text-center text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-10 text-center text-sm text-slate-600 dark:text-slate-400">
           {searchQuery.trim() ? 'No matching builds found.' : 'No builds in this queue.'}
         </div>
       ) : (
@@ -730,7 +730,7 @@ export function AdminBuildsClient() {
             return (
               <article
                 key={row.id}
-                className="game-card celestial-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="kit-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="flex items-center gap-1 shrink-0 pt-0.5">
@@ -938,7 +938,7 @@ export function AdminBuildsClient() {
           if (editingBuild) setEditingBuild(null);
         }}
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="m-auto p-0 w-[calc(100%-1.5rem)] max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-surface-card text-inherit shadow-2xl"
+        className="m-auto p-0 w-[calc(100%-1.5rem)] max-w-md max-h-[90vh] overflow-y-auto kit-float rounded-2xl text-inherit"
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <h2 id="admin-edit-title" className="text-base font-bold text-slate-900 dark:text-white">
@@ -948,7 +948,7 @@ export function AdminBuildsClient() {
             type="button"
             onClick={() => setEditingBuild(null)}
             aria-label="Close edit modal"
-            className="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-surface-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -978,7 +978,7 @@ export function AdminBuildsClient() {
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
               maxLength={60}
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
             />
           </div>
 
@@ -997,7 +997,7 @@ export function AdminBuildsClient() {
                 value={editAuthor}
                 onChange={(e) => setEditAuthor(e.target.value)}
                 maxLength={30}
-                className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
               />
             </div>
 
@@ -1013,7 +1013,7 @@ export function AdminBuildsClient() {
                 name="tier"
                 value={editTier}
                 onChange={(e) => setEditTier(e.target.value as CommunityPresetTier)}
-                className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
               >
                 <option value="f2p">F2P</option>
                 <option value="standard">Standard</option>
@@ -1036,7 +1036,7 @@ export function AdminBuildsClient() {
                     aria-pressed={active}
                     onClick={() => toggleEditMode(opt.value)}
                     className={cn(
-                      'px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                      'px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2',
                       active
                         ? 'bg-teal-500/15 border-teal-500/60 text-teal-700 font-bold'
                         : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
@@ -1068,7 +1068,7 @@ export function AdminBuildsClient() {
               value={editSummary}
               onChange={(e) => setEditSummary(e.target.value)}
               maxLength={280}
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 resize-y"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus) resize-y"
             />
           </div>
 
@@ -1098,7 +1098,7 @@ export function AdminBuildsClient() {
               value={editNotes}
               onChange={(e) => setEditNotes(e.target.value)}
               placeholder="One note per line"
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 resize-y"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus) resize-y"
             />
           </div>
 

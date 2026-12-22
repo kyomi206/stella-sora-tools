@@ -41,13 +41,14 @@ export function TrekkerPortraitButton({ selectedId, onClick, className }: { sele
     <button
       type="button"
       onClick={onClick}
-      title="Click to change Trekker"
+      title="Change Trekker"
+      aria-haspopup="dialog"
       aria-label={`Change Trekker: currently ${activeChar?.name || 'none'}`}
       className={cn(
         'group relative w-36 sm:w-40 aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface select-none transition-[border-color,box-shadow] cursor-pointer shrink-0 text-left focus-visible:ring-2 focus-visible:ring-amber-400',
-        'hover:shadow-xl',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
         isFiveStar
-          ? 'border-2 border-purple-400/60 shadow-lg shadow-purple-500/10'
+          ? 'border-2 border-purple-400/60'
           : 'border-2 border-border hover:border-slate-400',
         className
       )}
@@ -120,9 +121,9 @@ export function TrekkerPortraitButton({ selectedId, onClick, className }: { sele
       />
 
       {/* Hover Prompt Overlay */}
-      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20 pointer-events-none">
-        <span className="text-xs font-bold text-white bg-black/70 px-2.5 py-1 rounded-md border border-white/20">
-          Click to Change
+      <div className="absolute inset-x-0 bottom-10 z-20 flex justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none pointer-events-none">
+        <span className="rounded-full bg-surface-elevated px-2.5 py-1 text-xs font-semibold text-text">
+          Change Trekker
         </span>
       </div>
 

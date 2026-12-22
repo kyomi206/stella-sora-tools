@@ -9,7 +9,7 @@ interface LevelStepperProps {
 }
 
 const PRESET_MILESTONES = [40, 50, 60, 70, 80, 90];
-const stepButton = 'size-8 pointer-coarse:size-11 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed touch-manipulation';
+const stepButton = "resource-step grid size-8 cursor-pointer place-items-center rounded-md text-text touch-manipulation disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:size-11";
 
 export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepperProps) {
   const currentStart = Math.max(1, Math.min(90, startLevel));
@@ -30,12 +30,12 @@ export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepper
   ];
 
   return (
-    <section className="resource-level @container min-w-0 celestial-card rounded-xl p-3 sm:p-4 space-y-3">
-      <header className="resource-level-header flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border-subtle">
-        <h3 className="text-sm sm:text-base font-bold text-slate-900">Level &amp; Breakthrough</h3>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-800 tabular-nums">
+    <section className="resource-level kit-panel @container min-w-0 p-3.5 sm:p-4 space-y-3">
+      <header className="resource-level-header flex flex-wrap items-center justify-between gap-2 pb-1">
+        <h3 className="text-sm sm:text-base font-bold text-text">Level &amp; Breakthrough</h3>
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-text tabular-nums">
           Lv. {currentStart}
-          <ArrowRight className="size-3.5 text-slate-600" aria-label="to" />
+          <ArrowRight className="size-3.5 text-text-muted" aria-label="to" />
           <strong>{currentTarget}</strong>
         </p>
       </header>
@@ -44,8 +44,8 @@ export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepper
         {levels.map(({ label, value, min, change }) => (
           <div key={label} className="resource-level-row min-w-0 space-y-1">
             <div className="resource-level-pair flex flex-wrap items-center justify-between gap-1">
-              <span className="text-xs font-medium text-slate-700">{label} Level</span>
-              <div className="resource-level-stepper flex items-center gap-1.5">
+              <span className="text-xs font-medium text-text-muted">{label} Level</span>
+              <div className="resource-stepper resource-level-stepper flex items-center">
                 <button
                   type="button"
                   onClick={() => change(value - 1)}
@@ -55,7 +55,7 @@ export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepper
                 >
                   <Minus className="size-3.5" aria-hidden="true" />
                 </button>
-                <span className="text-sm font-bold text-slate-900 w-6 text-center tabular-nums">{value}</span>
+                <span className="text-sm font-bold text-text w-6 text-center tabular-nums">{value}</span>
                 <button
                   type="button"
                   onClick={() => change(value + 1)}
@@ -82,7 +82,7 @@ export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepper
       </div>
 
       <div role="group" aria-label="Target level presets" className="resource-level-presets grid grid-cols-3 @lg:grid-cols-6 gap-1.5">
-        <span aria-hidden="true" className="resource-presets-label hidden text-xs font-medium text-slate-600">Target presets</span>
+        <span aria-hidden="true" className="resource-presets-label hidden text-xs font-medium text-text-muted">Target presets</span>
         {PRESET_MILESTONES.map((level) => (
           <button
             key={level}
@@ -91,7 +91,7 @@ export function LevelStepper({ startLevel, targetLevel, onChange }: LevelStepper
             aria-pressed={currentTarget === level}
             title={level < currentStart ? 'Below your start level' : undefined}
             onClick={() => handleTargetChange(level)}
-            className="text-xs h-8 pointer-coarse:h-11 rounded-md border font-medium transition-colors cursor-pointer bg-surface-elevated border-border text-slate-700 enabled:hover:border-slate-400 aria-pressed:bg-amber-500 aria-pressed:border-amber-600 aria-pressed:text-slate-950 aria-pressed:font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+            className="kit-choice resource-preset h-8 text-xs pointer-coarse:h-11"
           >
             {level === 90 ? 'Max 90' : `Lv ${level}`}
           </button>

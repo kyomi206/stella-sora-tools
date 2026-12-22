@@ -102,15 +102,18 @@ export function BuilderClient() {
   })();
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto px-4 py-6">
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
         Preset Visualizer
       </h1>
       {notices}
       {/* Top Header with Squad Name Input */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="w-full sm:flex-1 sm:basis-56 min-w-0 flex items-center gap-2 max-w-xl group">
+      <section aria-label="Squad workspace" className="kit-panel grid min-w-0 gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-center lg:gap-8">
+        <div className="flex min-w-0 flex-col items-start gap-3">
+          <label htmlFor="squad-draft-name" className="text-xs font-semibold text-text-muted">Preset name</label>
+        <div className="relative flex w-full min-w-0 max-w-md items-center group">
           <input
+            id="squad-draft-name"
             type="text"
             value={build.name}
             onChange={(e) => setBuild((prev) => ({ ...prev, name: e.target.value }))}
@@ -126,9 +129,9 @@ export function BuilderClient() {
             aria-label="Squad build name"
             maxLength={MAX_PRESET_NAME_LENGTH}
             suppressHydrationWarning
-            className="text-lg sm:text-xl font-semibold bg-transparent border-b border-transparent hover:border-border focus-visible:ring-2 focus-visible:ring-amber-400 text-slate-900 transition-colors py-0.5 px-1 rounded w-full truncate"
+            className="kit-field w-full min-w-0 truncate py-2 pl-3 pr-9 text-base font-semibold sm:text-lg"
           />
-          <Edit3 className="size-4.5 text-slate-600 shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+          <Edit3 className="pointer-events-none absolute right-3 size-4 text-text-muted" aria-hidden="true" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
@@ -147,7 +150,7 @@ export function BuilderClient() {
 
           <Link
             href={advancedHref}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-border text-xs font-semibold text-slate-800 dark:text-white transition-colors shrink-0 press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-secondary text-xs"
           >
             <span>Advanced Visualizer</span>
             <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -174,7 +177,7 @@ export function BuilderClient() {
             <button
               type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="ml-auto flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-slate-600 hover:text-rose-600 transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="ml-auto flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-slate-600 hover:text-rose-600 transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-focus"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               <span>Reset Squad</span>
@@ -184,7 +187,11 @@ export function BuilderClient() {
       </div>
 
       {/* 3 Trekker Selection Area */}
-      <div className="flex flex-col items-center gap-4 w-full">
+        <div className="kit-well flex min-w-0 flex-col items-center gap-3 px-2.5 py-4 sm:px-4">
+          <div className="flex w-full max-w-lg items-baseline justify-between gap-2">
+            <h2 className="text-sm font-bold text-text">Squad formation</h2>
+            <span className="text-xs tabular-nums text-text-muted">{Object.values(build.slots).filter(slot => slot.characterId).length} / 3 assigned</span>
+          </div>
         <div className="grid w-full max-w-lg grid-cols-3 place-items-center gap-2 sm:gap-4">
           {(['vanguard', 'versatile', 'support'] as const).map((slotKey) => (
             <TrekkerCard
@@ -224,7 +231,7 @@ export function BuilderClient() {
             <button
               type="button"
               onClick={() => setActivePickerSlot(firstAssigned)}
-              className="px-4 py-2 rounded-lg border border-border bg-surface-card celestial-card hover:bg-surface-elevated hover:border-border-hover text-xs sm:text-sm font-semibold text-slate-900 transition-colors flex items-center justify-center text-center cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs sm:text-sm"
             >
               <span>Change Trekker</span>
             </button>
@@ -232,13 +239,14 @@ export function BuilderClient() {
             <button
               type="button"
               onClick={() => setActivePotentialsSlot(firstAssigned)}
-              className="px-4 py-2 rounded-lg border border-border bg-surface-card celestial-card hover:bg-surface-elevated hover:border-border-hover text-xs sm:text-sm font-semibold text-slate-900 transition-colors flex items-center justify-center text-center cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs sm:text-sm"
             >
               <span>Choose Potentials</span>
             </button>
           </div>
         )}
-      </div>
+        </div>
+      </section>
 
       <PresetCodeBar
         key={revision}

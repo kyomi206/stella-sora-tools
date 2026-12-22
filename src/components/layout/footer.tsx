@@ -1,33 +1,34 @@
 'use client';
 
 import Link from 'next/link';
+import { version } from '../../../package.json';
 import { usePathname } from 'next/navigation';
 import { getFeedbackHref } from '@/lib/feedback/validation';
 
 export function Footer() {
   const pathname = usePathname();
   return (
-    <footer className="w-full border-t border-border-subtle py-6 px-4 sm:px-6 bg-surface-subtle text-xs text-slate-600 dark:text-slate-400">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex flex-col gap-1 text-center sm:text-left">
-          <p className="font-medium text-slate-700">
-            Stella Sora Tools v0.1.3
+    <footer className="shell-footer w-full py-5 px-4 sm:px-6 text-xs text-text-muted">
+      <div className="max-w-6xl mx-auto flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-center lg:gap-6">
+        <div className="flex flex-col gap-1 text-left">
+          <p className="font-medium text-text">
+            Stella Sora Tools v{version}
           </p>
-          <p className="text-slate-600 dark:text-slate-400">
+          <p className="text-text-muted">
             Stella Sora and all related assets, characters, and trademarks are property of Yostar.
           </p>
         </div>
 
-        <nav aria-label="Footer links" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-slate-600 dark:text-slate-400">
+        <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-3 gap-y-0 text-text-muted">
           <Link
             href={getFeedbackHref(pathname)}
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             Feedback
           </Link>
           <Link
             href="/credits"
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             Credits
           </Link>
@@ -35,7 +36,7 @@ export function Footer() {
             href="https://github.com/kyomi206/stella-sora-tools"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             GitHub repository
           </a>
@@ -43,7 +44,7 @@ export function Footer() {
             href="https://stellasora.miraheze.org/wiki/Stella_Sora_Wiki"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             Miraheze Wiki
           </a>
@@ -51,7 +52,7 @@ export function Footer() {
             href="https://noyanoya.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             Noya Builder
           </a>
@@ -59,7 +60,7 @@ export function Footer() {
             href="https://github.com/Hiro420/StellaSoraData"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-slate-900 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1"
+            className="shell-footer-link"
           >
             StellaSoraData
           </a>

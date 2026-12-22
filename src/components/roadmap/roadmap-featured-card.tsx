@@ -27,7 +27,6 @@ interface FeaturedCardProps {
   timezone: 'server' | 'local';
   stickyInset: number;
   isSelected?: boolean;
-  eventCardClass?: string;
 }
 
 type Timezone = FeaturedCardProps['timezone'];
@@ -126,7 +125,7 @@ function FeaturedTitle({ item, label, art }: { item: RoadmapItem; label: string;
 }
 
 export const RoadmapFeaturedCard = memo(function RoadmapFeaturedCard({
-  entry, left, width, top, timezone, isOngoing, stickyInset, isSelected, eventCardClass,
+  entry, left, width, top, timezone, isOngoing, stickyInset, isSelected,
 }: FeaturedCardProps) {
   const { item, companion, shop } = entry;
   const banner = item.category === 'banners';
@@ -142,14 +141,14 @@ export const RoadmapFeaturedCard = memo(function RoadmapFeaturedCard({
   return (
     <div
       data-roadmap-item={item.id}
-      data-roadmap-featured={banner ? 'banner' : 'play'}
+      data-roadmap-featured={banner ? 'banner' : item.category === 'playableEvents' ? 'play' : 'other'}
       data-selected={isSelected || undefined}
       data-ongoing={isOngoing || undefined}
-      data-theme={item.colorTheme}
+      data-category={item.category}
       role="group"
       tabIndex={0}
       aria-label={rangeLabel}
-      className={eventCardClass ? 'roadmap-featured roadmap-featured-event rounded-xl border ' + eventCardClass : 'roadmap-featured'}
+      className={banner ? 'roadmap-featured roadmap-duration' : 'roadmap-featured roadmap-featured-event roadmap-duration'}
       style={{ left, width, top }}
     >
       <div
@@ -172,8 +171,7 @@ export const RoadmapFeaturedCard = memo(function RoadmapFeaturedCard({
                 </Link>
               ) : <span className="roadmap-event-title">{item.title}</span>}
               <span className="roadmap-event-date">
-                Play ends{' '}
-                <time dateTime={item.endDate}>{end.day} {end.time}</time>
+                <time dateTime={item.startDate}>{start.day}</time>{' – '}<time dateTime={item.endDate}>{end.day}</time>
               </span>
             </div>
           )}

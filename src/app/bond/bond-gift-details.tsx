@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import charactersData from '@/data/characters.json';
 import { getGiftAffinityMood, getGiftEffectiveExp, type GiftAffinityMood, type GiftItem } from '@/data/gifts';
 import type { SSCharacter } from '@/types';
@@ -141,7 +141,7 @@ export function BondGiftDetails({ gift, characterId, opener, panelId, onClose }:
               <h3>{label} ({exp.toLocaleString()} EXP)</h3>
               <ul>
                 {trekkers.map((trekker) => (
-                  <li key={trekker.id} data-rarity={trekker.star} data-current={trekker.id === characterId || undefined} title={trekker.name.EN}>
+                  <li key={trekker.id} data-rarity={trekker.star} data-current={trekker.id === characterId || undefined} title={trekker.id === characterId ? trekker.name.EN + " (selected Trekker)" : trekker.name.EN}>
                     <img
                       src={`/trekker-heads/${trekker.id}.webp`}
                       alt={trekker.name.EN}
@@ -155,6 +155,7 @@ export function BondGiftDetails({ gift, characterId, opener, panelId, onClose }:
                         image.src = getTrekkerImageUrl(trekker.id);
                       }}
                     />
+                    {trekker.id === characterId && <span className="bond-current-mark"><Check size={11} aria-hidden="true" /><span className="sr-only">Selected Trekker</span></span>}
                   </li>
                 ))}
               </ul>

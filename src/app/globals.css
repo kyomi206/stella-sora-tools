@@ -1,26 +1,20 @@
-/* Hallmark · theme: Stella Sora Game-inspired · genre modern-minimal · checked */
+/* Stella Sora — Daylight Field Kit. System notes live in DESIGN.md. */
 /* Hallmark · waive 2a · five-star card borders · the authentic game client uses prismatic gradient for 5-star trekkers */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Mist, paper and instrument ink. Game rarity/element scales below are independent. */
 :root {
   color-scheme: light;
-  /* Soft sky blue background inspired by game's daylight scenes */
-  --color-base: #e8f4f8;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f0f7fb;
-  --color-surface-subtle: #f8fcff;
-  --color-surface-card: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-border: #d4e7f0;
-  --color-border-subtle: #e5f1f7;
-  --color-border-hover: #b8d9e8;
-  --color-accent: #14b8a6; /* Teal accent from game UI */
-  --color-text: #1e3a5f;
-  --color-text-muted: #5b7a99;
-  
-  /* Game-inspired accent colors */
+  /* Do not register --color-base in @theme: Tailwind would set text-base's color
+     as well as its font size. Only --background-color-base is a utility token. */
+  --color-base: #e8eff2;
+  --kit-shadow-float: 0 3px 8px -4px rgb(29 57 77 / 24%), 0 18px 46px -16px rgb(29 57 77 / 31%);
+  --color-slate-600: #506574;
+  --color-slate-700: #3c5365;
+  --color-slate-800: #2b4155;
+  --color-slate-900: #20364a;
   --color-cyan: #22d3ee;
   --color-pink: #ec4899;
   --color-purple: #a855f7;
@@ -28,37 +22,47 @@
   --color-navy: #1e3a5f;
 }
 
-/* Dark theme: deep navy-blue night inspired by game's menu screens */
 .dark {
   color-scheme: dark;
+  --color-base: #152132;
+  --color-surface: #1c2a3b;
+  --color-surface-subtle: #182636;
+  --color-surface-card: #202e41;
+  --color-surface-elevated: #2a3b50;
+  --color-surface-hover: #2b3e50;
+  --color-border: #33475a;
+  --color-border-subtle: #2b3b4d;
+  --color-border-hover: #51677a;
+  --color-field-edge: #8196a7;
+  --color-text: #e9eff4;
+  --color-text-muted: #adbdca;
+  --color-focus: #70d5d3;
+  --color-info: #93d9cf;
+  --color-info-soft: #213e45;
+  --color-action: #edb873;
+  --color-action-hover: #f1c78c;
+  --color-action-ink: #352617;
+  --color-success: #99d9b9;
+  --color-warning: #f3c58c;
+  --color-danger: #ffa9b5;
+  --color-accent: var(--color-info);
+  --color-foreground: var(--color-text);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-card: var(--color-surface-card);
+  --color-muted: var(--color-surface-subtle);
+  --color-secondary: var(--color-surface-hover);
+  --background-color-base: var(--color-base);
+  --kit-shadow-float: 0 4px 11px -5px rgb(4 10 18 / 55%), 0 20px 55px -17px rgb(3 9 16 / 70%);
 
-  --background-color-base: #0a1628;
-  --color-base: #0a1628;
-  --color-surface: #132844;
-  --color-surface-hover: #1a3354;
-  --color-surface-subtle: #0d1f38;
-  --color-surface-card: #112338;
-  --color-surface-elevated: #1a3354;
-  --color-border: #1e4061;
-  --color-border-subtle: #152d48;
-  --color-border-hover: #2a5178;
-  --color-text: #e8f4f8;
-  --color-text-muted: #8dacc4;
-  --color-foreground: #e8f4f8;
-  --color-muted-foreground: #8dacc4;
-  --color-card: #112338;
-  --color-muted: #1a3354;
-  --color-secondary: #1a3354;
-
-  /* Navy-blue scale inversion */
-  --color-slate-50: #0a1628;
-  --color-slate-100: #132844;
-  --color-slate-200: #152d48;
-  --color-slate-300: #1e4061;
-  --color-slate-600: #b8d9e8;
-  --color-slate-700: #d4e7f0;
-  --color-slate-800: #e8f4f8;
-  --color-slate-900: #f8fcff;
+  /* Inverted utility scale retained for existing route content. */
+  --color-slate-50: #152132;
+  --color-slate-100: #1c2a3b;
+  --color-slate-200: #2b3b4d;
+  --color-slate-300: #33475a;
+  --color-slate-600: #adbdca;
+  --color-slate-700: #c5d2dc;
+  --color-slate-800: #dce6ec;
+  --color-slate-900: #e9eff4;
 
   /* Accent tints and ink. Solid 400/500 shades are shared by both themes. */
   --color-amber-50: #332919;
@@ -181,6 +185,22 @@
 .light-scope {
   color-scheme: light;
 
+  --color-field-edge: #70818c;
+  --color-focus: #006d73;
+  --color-info: #126468;
+  --color-info-soft: #dceeea;
+  --color-action: #eeba72;
+  --color-action-hover: #e7ac59;
+  --color-action-ink: #352617;
+  --color-success: #326454;
+  --color-warning: #865017;
+  --color-danger: #94364a;
+  --color-foreground: var(--color-text);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-card: var(--color-surface-card);
+  --color-muted: var(--color-surface-subtle);
+  --color-secondary: var(--color-surface-hover);
+  --background-color-base: var(--color-base);
   --color-base: #ffffff;
   --color-surface: #ffffff;
   --color-surface-hover: #f1f5f9;
@@ -209,26 +229,38 @@
   --color-amber-700: #b45309;
 }
 
-@theme {
-  --background-color-base: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f1f5f9;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-card: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #eef2f7;
-  --color-border-hover: #cbd5e1;
-  --color-accent: #f59e0b;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-foreground: #0f172a;
-  --color-muted-foreground: #64748b;
-  --color-card: #ffffff;
-  --color-muted: #f1f5f9;
-  --color-secondary: #f1f5f9;
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+/* Single source for the daylight palette and Tailwind utilities. Static keeps
+   roles available to raw CSS even without a corresponding utility in JSX. */
+@theme static {
+  --color-surface: #f4f6f5;
+  --color-surface-subtle: #edf1f2;
+  --color-surface-card: #fbfaf7;
+  --color-surface-elevated: #fffefa;
+  --color-surface-hover: #e0e9eb;
+  --color-border: #c9d5db;
+  --color-border-subtle: #dce4e7;
+  --color-border-hover: #a3b6be;
+  --color-field-edge: #70818c;
+  --color-text: #20364a;
+  --color-text-muted: #506574;
+  --color-focus: #006d73;
+  --color-info: #126468;
+  --color-info-soft: #dceeea;
+  --color-action: #eeba72;
+  --color-action-hover: #e7ac59;
+  --color-action-ink: #352617;
+  --color-success: #326454;
+  --color-warning: #865017;
+  --color-danger: #94364a;
+  --color-accent: var(--color-info);
+  --color-foreground: var(--color-text);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-card: var(--color-surface-card);
+  --color-muted: var(--color-surface-subtle);
+  --color-secondary: var(--color-surface-hover);
+  --background-color-base: var(--color-base);
+  --font-sans: var(--font-geist-sans, "Segoe UI"), -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono, ui-monospace), Consolas, monospace;
 }
 
 html {
@@ -263,19 +295,19 @@ body {
   --dc-plate-border: #d9e9f5;
   --dc-row: #eef7fc;
   --dc-row-ink: #23455f;
-  --dc-ribbon: #10aec6;
+  --dc-ribbon: #097784;
   --dc-tab: rgba(255, 255, 255, 0.55);
   --dc-tab-hover: rgba(255, 255, 255, 0.8);
   --dc-tab-active: #ffffff;
   --dc-tab-ink: #3d5f7c;
-  --dc-value: #e0721d;
+  --dc-value: #995113;
   --dc-term: #2f6fb0;
   --dc-pager: #eaf4fa;
   --dc-pager-hover: #d5e7f3;
   --dc-pager-ink: #3d6e8c;
   --dc-pager-strong: #1c5f7e;
   --dc-pill-border: #2eb3c8;
-  --dc-pill-badge: #1aafc4;
+  --dc-pill-badge: #097784;
   --dc-pill-bg: rgba(255, 255, 255, 0.9);
   --dc-chip: #e8f4fa;
   --dc-chip-ink: #2b5b7a;
@@ -283,10 +315,10 @@ body {
   --dc-tile-border: #6cae54;
   --dc-violet-bg: #e7ddfa;
   --dc-violet-border: #c9b6ea;
-  --dc-violet-ink: #7b5ec2;
+  --dc-violet-ink: #674aa6;
   --dc-emblem-bg: rgba(255, 255, 255, 0.7);
   --dc-emblem-ring: #e7b98a;
-  --dc-muted: #5d7f98;
+  --dc-muted: #476477;
   --dc-shadow: 0 18px 45px -18px rgba(15, 48, 70, 0.55);
 }
 
@@ -302,7 +334,7 @@ body {
   --dc-plate-border: #2c3f4f;
   --dc-row: #223240;
   --dc-row-ink: #d6e6f1;
-  --dc-ribbon: #0f96ad;
+  --dc-ribbon: #0d7281;
   --dc-tab: rgba(255, 255, 255, 0.06);
   --dc-tab-hover: rgba(255, 255, 255, 0.12);
   --dc-tab-active: #2b3e4e;
@@ -385,35 +417,97 @@ body {
   border: 1px solid var(--np-plate-border);
 }
 
-.celestial-card {
-  background-color: var(--color-surface-card);
-  border: 1px solid var(--color-border);
-  box-shadow: none;
+/* Legacy card names share the same low-depth vocabulary. A route may still
+   request an explicit rarity frame, input edge, radius or shadow via utilities. */
+@layer components {
+  .kit-panel, .game-card, .celestial-card {
+    background-color: var(--color-surface-card);
+  }
+  .kit-panel, .game-card { border-radius: 1rem; }
+  .kit-well, .frosted-panel {
+    background-color: var(--color-surface-subtle);
+    border-radius: .75rem;
+  }
+  .kit-float {
+    background-color: var(--color-surface-elevated);
+    border-radius: 1rem;
+    box-shadow: var(--kit-shadow-float);
+  }
+
+  /* An off-axis terminal corner recalls the game menu tabs without clipping
+     focus, content, icon-only buttons, or the pointer target. */
+  .kit-action, .kit-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 2.25rem;
+    padding: .42rem .8rem;
+    border-radius: .7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+  }
+  .kit-action-primary {
+    border-radius: .7rem .7rem 1.1rem .7rem;
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+    box-shadow: inset 0 -2px 0 rgb(94 60 18 / 15%);
+  }
+  .kit-action-secondary, .kit-choice {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+  .kit-action-quiet { background-color: transparent; color: var(--color-info); }
+  .kit-choice:is([aria-pressed="true"], [aria-selected="true"], [data-selected="true"], [aria-current="page"]) {
+    color: var(--color-info);
+    background-color: var(--color-info-soft);
+    box-shadow: inset 0 -2px 0 currentColor;
+  }
+  .kit-field {
+    border: 1px solid var(--color-field-edge);
+    border-radius: .65rem;
+    background-color: var(--color-surface-card);
+    color: var(--color-text);
+    caret-color: var(--color-info);
+  }
+  .kit-field::placeholder { color: var(--color-text-muted); opacity: 1; }
+  :where(.kit-action, .kit-choice, .kit-field):is(:disabled, [aria-disabled="true"]) {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kit-action-primary:not(:disabled, [aria-disabled="true"]):hover { background-color: var(--color-action-hover); }
+    .kit-action-secondary:not(:disabled, [aria-disabled="true"]):hover { background-color: color-mix(in srgb, var(--color-surface-hover) 91%, var(--color-info)); }
+    .kit-action-quiet:not(:disabled, [aria-disabled="true"]):hover,
+    .kit-choice:not(:disabled, [aria-disabled="true"]):hover { background-color: var(--color-info-soft); }
+  }
+  .kit-action-primary:not(:disabled, [aria-disabled="true"]):active { box-shadow: inset 0 1px 2px rgb(68 47 24 / 22%); }
+  @media (prefers-reduced-motion: reduce) {
+    .kit-action, .kit-choice { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .kit-action, .kit-choice, .kit-field { border: 1px solid ButtonText; }
+    .kit-float { border: 1px solid CanvasText; }
+    .kit-choice:is([aria-pressed="true"], [aria-selected="true"], [data-selected="true"], [aria-current="page"]) { border: 2px solid Highlight; }
+  }
 }
 
 .celestial-slider {
   accent-color: var(--color-accent);
   height: 0.375rem;
   border-radius: 9999px;
-  background-color: #e2e8f0;
+  background-color: var(--color-surface-hover);
   cursor: pointer;
-}
-
-.dark .celestial-slider {
-  background-color: #1e293b;
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
   }
-
-  input[type="range"]:focus-visible,
-  input[type="range"]:focus {
-    outline: none;
-    box-shadow: none;
-  }
+  input[type="range"]:focus-visible { outline-offset: 4px; }
 }
 
 @media (forced-colors: active) {
@@ -603,29 +697,8 @@ body {
   }
 }
 
-/* Game-inspired visual enhancements */
-.game-card {
-  background-color: var(--color-surface-card);
-  border-radius: 16px;
-  border: 1px solid var(--color-border);
-  box-shadow: none;
-}
-
-.frosted-panel {
-  background-color: var(--color-surface-subtle);
-  border-radius: 12px;
-  border: 1px solid var(--color-border-subtle);
-}
-
-.game-gradient-bg {
-  background-color: #d4e7f0;
-  background-image: linear-gradient(180deg, #e8f4f8 0%, #d4e7f0 100%);
-}
-
-.dark .game-gradient-bg {
-  background-color: #132844;
-  background-image: linear-gradient(180deg, #0a1628 0%, #132844 100%);
-}
+/* Keep the canvas quiet: the play art supplies the atmosphere. */
+.game-gradient-bg { background-color: var(--color-base); }
 
 .role-badge-vanguard {
   background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
@@ -666,15 +739,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(20, 184, 166, 0.1);
-  color: #0d9488;
-  border: 1px solid rgba(20, 184, 166, 0.2);
-}
-
-.dark .stat-pill {
-  background: rgba(20, 184, 166, 0.15);
-  color: #5eead4;
-  border: 1px solid rgba(20, 184, 166, 0.25);
+  background-color: var(--color-info-soft);
+  color: var(--color-info);
 }
 
 /* Compact numeric fields without native browser spin arrows */

@@ -3,7 +3,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useResumeSquad } from './use-resume-squad';
 
-const ACTION_SIZE = 'inline-flex min-h-11 w-36 shrink-0 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold';
+const ACTION_SIZE = 'kit-action min-h-11 shrink-0 gap-2 whitespace-nowrap';
 
 export function SquadAction() {
   const { href, label, mode, pending } = useResumeSquad();
@@ -12,18 +12,18 @@ export function SquadAction() {
   return (
     <section
       aria-label="Squad builder"
-      className="flex items-center justify-between gap-3 border-t border-border px-3 py-1.5 sm:col-span-2 sm:px-4 sm:py-2.5 lg:col-span-1 lg:flex-col lg:items-start lg:justify-center lg:gap-1.5 lg:border-l lg:border-t-0"
+      className="home-squad-action"
     >
-      <p className="text-sm font-medium text-slate-600">{description}</p>
+      {(mode === 'advanced' || mode === 'basic') && !pending && <span className="home-draft-label">{description}</span>}
       {pending ? (
-        <span role="status" className={`${ACTION_SIZE} bg-surface-elevated text-slate-600`}>
+        <span role="status" className={`${ACTION_SIZE} kit-action-secondary text-text-muted`}>
           Checking draft…
         </span>
       ) : (
         // Reopen the persisted draft, not a builder kept mounted by the router.
         <a
           href={href}
-          className={`${ACTION_SIZE} bg-amber-500 text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card`}
+          className={`${ACTION_SIZE} kit-action-primary`}
         >
           {label}
           <ArrowRight aria-hidden="true" className="size-4" />

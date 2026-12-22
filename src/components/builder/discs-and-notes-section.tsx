@@ -442,7 +442,7 @@ function MainDiscTile({
             title="Crescendo"
             value={slot.crescendo}
             onChange={(e) => onUpdate({ crescendo: Number(e.target.value) })}
-            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-slate-400"
+            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           >
             {[1, 2, 3, 4, 5, 6].map((c) => (
               <option key={c} value={c} className="bg-surface-elevated text-slate-900 dark:text-white">
@@ -455,7 +455,7 @@ function MainDiscTile({
             title="Disc Level"
             value={slot.level}
             onChange={(e) => onUpdate({ level: Number(e.target.value) as 1 | 80 | 90 })}
-            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-slate-400"
+            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           >
             <option value={90} className="bg-surface-elevated text-slate-900 dark:text-white">
               Lv90
@@ -531,7 +531,7 @@ function SupportDiscTile({
             title="Crescendo (Increases ATK)"
             value={slot.crescendo ?? 1}
             onChange={(e) => onUpdate({ crescendo: Number(e.target.value) })}
-            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-slate-400"
+            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           >
             {[1, 2, 3, 4, 5, 6].map((c) => (
               <option key={c} value={c} className="bg-surface-elevated text-slate-900 dark:text-white">
@@ -544,7 +544,7 @@ function SupportDiscTile({
             title="Promotion Phase"
             value={slot.phase}
             onChange={(e) => onUpdate({ phase: Number(e.target.value) })}
-            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-slate-400"
+            className="cursor-pointer rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-bold font-mono text-slate-800 dark:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           >
             {PHASE_LABELS.map((lbl, pIdx) => (
               <option key={lbl} value={pIdx} className="bg-surface-elevated text-slate-900 dark:text-white">
@@ -618,8 +618,8 @@ export function DiscsAndNotesSection({
   return (
     <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)]">
       {/* 1. Runic Discs — Main on the left, Support on the right */}
-      <section className="flex flex-col justify-between space-y-3 rounded-xl border border-border bg-surface-card p-3 sm:p-4 h-full">
-        <div className="flex items-center gap-2 border-b border-border pb-2.5">
+      <section className="kit-panel flex h-full min-w-0 flex-col gap-4 p-4 sm:p-5">
+        <div className="flex items-center gap-2">
           <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white sm:text-base">
             Runic Discs
           </h2>
@@ -714,8 +714,8 @@ export function DiscsAndNotesSection({
       </section>
 
       {/* 2. Musical Notes — compact name/icon matrix with note and number closer */}
-      <section className="flex flex-col justify-between space-y-3 rounded-xl border border-border bg-surface-card p-3 sm:p-4 h-full">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
+      <section className="kit-panel flex h-full min-w-0 flex-col gap-4 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white sm:text-base">
               Musical Notes
@@ -726,7 +726,7 @@ export function DiscsAndNotesSection({
             <button
               type="button"
               onClick={() => onAutoFillHarmonyNotes(1)}
-              className="inline-flex items-center gap-0.5 rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-white/80 transition-colors cursor-pointer hover:bg-border hover:text-slate-900 dark:hover:text-white"
+              className="kit-action kit-action-secondary text-xs"
               title="Auto-fill notes for Harmony Lv 1"
             >
               <span>Lv1</span>
@@ -734,7 +734,7 @@ export function DiscsAndNotesSection({
             <button
               type="button"
               onClick={() => onAutoFillHarmonyNotes(3)}
-              className="inline-flex items-center gap-0.5 rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-white/80 transition-colors cursor-pointer hover:bg-border hover:text-slate-900 dark:hover:text-white"
+              className="kit-action kit-action-secondary text-xs"
               title="Auto-fill notes for Harmony Lv 3"
             >
               <span>Lv3</span>
@@ -742,7 +742,7 @@ export function DiscsAndNotesSection({
             <button
               type="button"
               onClick={() => onAutoFillHarmonyNotes(5)}
-              className="inline-flex items-center gap-0.5 rounded border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-white/80 transition-colors cursor-pointer hover:bg-border hover:text-slate-900 dark:hover:text-white"
+              className="kit-action kit-action-secondary text-xs"
               title="Auto-fill notes for max Harmony (Lv 5)"
             >
               <span>Max</span>
@@ -771,7 +771,7 @@ export function DiscsAndNotesSection({
             return (
               <div
                 key={note.id}
-                className="group/note relative flex items-center justify-between gap-1.5 rounded-lg border border-border bg-surface-subtle px-2 py-1.5 transition-colors hover:border-slate-400"
+                className="group/note relative flex items-center justify-between gap-1.5 rounded-lg bg-surface-subtle px-2 py-1.5"
               >
                 {/* Hover Message Bubble for Note Description */}
                 <div className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 z-50 w-56 opacity-0 invisible group-hover/note:opacity-100 group-hover/note:visible transition-[opacity,transform] duration-150 transform scale-95 group-hover/note:scale-100">
@@ -873,12 +873,12 @@ export function DiscsAndNotesSection({
                       )
                     }
                     className={cn(
-                      'w-8 rounded border border-border bg-base py-0.5 text-center font-mono text-[11px] tabular-nums focus:outline-none focus-visible:ring-1 focus-visible:ring-slate-400',
+                      'w-8 rounded border border-border bg-base py-0.5 text-center font-mono text-[11px] tabular-nums focus:outline-none focus-visible:ring-1 focus-visible:ring-focus',
                       isMet
                         ? 'font-bold text-emerald-600 dark:text-emerald-400'
                         : isActive
                           ? 'font-semibold text-slate-900 dark:text-white'
-                          : 'font-normal text-slate-400 dark:text-white/40'
+                          : 'font-normal text-text-muted'
                     )}
                   />
                   <button

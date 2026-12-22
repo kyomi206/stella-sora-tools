@@ -278,7 +278,7 @@ export function AdminFeedbackClient() {
   if (authLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <div className="game-card celestial-card p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           <span>Checking admin session…</span>
         </div>
@@ -289,7 +289,7 @@ export function AdminFeedbackClient() {
   if (!authenticated) {
     return (
       <div className="max-w-md mx-auto px-4 py-12">
-        <div className="game-card celestial-card p-6 space-y-4">
+        <div className="kit-panel p-6 space-y-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Lock className="size-4.5 text-slate-600 dark:text-slate-400 shrink-0" aria-hidden="true" />
@@ -341,14 +341,14 @@ export function AdminFeedbackClient() {
                   }}
                   autoComplete="current-password"
                   placeholder="Enter ADMIN_SECRET"
-                  className="w-full h-10 rounded-lg border border-border bg-base pl-3 pr-10 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="w-full h-10 rounded-lg border border-border bg-base pl-3 pr-10 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
                 />
                 <button
                   type="button"
                   aria-pressed={showPassword}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 size-7 flex items-center justify-center rounded-md text-slate-500 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 size-7 flex items-center justify-center rounded-md text-slate-500 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                 >
                   {showPassword ? (
                     <EyeOff className="size-4" aria-hidden="true" />
@@ -362,7 +362,7 @@ export function AdminFeedbackClient() {
             <button
               type="submit"
               disabled={loginBusy || !authConfigured}
-              className="w-full h-10 inline-flex items-center justify-center gap-2 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 border border-amber-600 text-sm font-semibold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-primary w-full min-h-11"
             >
               {loginBusy ? (
                 <>
@@ -392,18 +392,18 @@ export function AdminFeedbackClient() {
         <div className="flex flex-wrap items-center gap-2">
           <nav
             aria-label="Admin sections"
-            className="inline-flex items-center gap-1 p-1 rounded-xl border border-border bg-surface-subtle"
+            className="kit-well inline-flex items-center gap-1 p-1 rounded-xl"
           >
             <Link
               href="/admin/builds"
-              className="px-3 py-1 rounded-lg border border-transparent text-xs font-semibold text-slate-700 dark:text-white/80 hover:bg-surface-hover transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3 py-1 rounded-lg border border-transparent text-xs font-semibold text-slate-700 dark:text-white/80 hover:bg-surface-hover transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               Builds
             </Link>
             <Link
               href="/admin/feedback"
               aria-current="page"
-              className="px-3 py-1 rounded-lg border border-border-subtle bg-surface-card text-xs font-bold text-slate-900 dark:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3 py-1.5 rounded-lg bg-info-soft text-xs font-bold text-info whitespace-nowrap focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
               Feedback
             </Link>
@@ -413,7 +413,7 @@ export function AdminFeedbackClient() {
             type="button"
             onClick={() => void loadFeedback()}
             disabled={itemsLoading}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-secondary px-3 text-xs"
           >
             <RefreshCw className={cn('size-3.5', itemsLoading && 'animate-spin')} aria-hidden="true" />
             <span>Refresh</span>
@@ -422,7 +422,7 @@ export function AdminFeedbackClient() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-secondary px-3 text-xs"
           >
             <LogOut className="size-3.5" aria-hidden="true" />
             <span>Sign Out</span>
@@ -455,7 +455,7 @@ export function AdminFeedbackClient() {
           <div
             role="tablist"
             aria-label="Feedback status filter"
-            className="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-border bg-surface-subtle w-fit"
+            className="kit-well flex flex-wrap items-center gap-1 p-1 rounded-xl w-fit"
           >
             {STATUS_TABS.map((tab) => {
               const active = activeStatus === tab.id;
@@ -468,7 +468,7 @@ export function AdminFeedbackClient() {
                   aria-selected={active}
                   onClick={() => setActiveStatus(tab.id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2',
                     active
                       ? 'bg-surface-card text-slate-900 dark:text-white font-bold border-border-subtle'
                       : 'border-transparent text-slate-700 dark:text-white/80 font-semibold hover:bg-surface-hover'
@@ -492,7 +492,7 @@ export function AdminFeedbackClient() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search details, page, contact…"
               aria-label="Search feedback inbox"
-              className="w-full rounded-lg border border-border bg-surface-card pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="w-full rounded-lg border border-border bg-surface-card pl-8.5 pr-8 py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)"
             />
             {searchQuery && (
               <button
@@ -521,7 +521,7 @@ export function AdminFeedbackClient() {
                 aria-pressed={active}
                 onClick={() => setActiveCategory(cat.id)}
                 className={cn(
-                  'px-2.5 py-1 rounded-lg border text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                  'px-2.5 py-1 rounded-lg border text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2',
                   active
                     ? 'bg-teal-500/15 border-teal-600/50 text-teal-800 font-bold'
                     : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
@@ -536,12 +536,12 @@ export function AdminFeedbackClient() {
 
       {/* Feedback Rows */}
       {itemsLoading && items.length === 0 ? (
-        <div className="game-card celestial-card p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           <span>Loading feedback…</span>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="game-card celestial-card p-10 text-center text-sm text-slate-600 dark:text-slate-400">
+        <div className="kit-panel p-10 text-center text-sm text-slate-600 dark:text-slate-400">
           {searchQuery.trim() || activeCategory !== 'all'
             ? 'No matching feedback found.'
             : activeStatus === 'open'
@@ -560,7 +560,7 @@ export function AdminFeedbackClient() {
             return (
               <article
                 key={row.id}
-                className="game-card celestial-card p-4 space-y-3"
+                className="kit-panel p-4 space-y-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -588,7 +588,7 @@ export function AdminFeedbackClient() {
                       <Link
                         href={row.page_context}
                         title={row.page_context}
-                        className="inline-flex items-center gap-1 max-w-[230px] sm:max-w-sm px-2 py-0.5 rounded-md border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-mono text-slate-800 dark:text-white/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1 max-w-[230px] sm:max-w-sm px-2 py-0.5 rounded-md border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-mono text-slate-800 dark:text-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                       >
                         <span className="truncate">{row.page_context}</span>
                         <ExternalLink className="size-3 text-slate-500 dark:text-slate-400 shrink-0" aria-hidden="true" />
@@ -633,7 +633,7 @@ export function AdminFeedbackClient() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleStatusChange(row.id, 'resolved')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 hover:bg-teal-500/25 disabled:opacity-50 text-xs font-bold text-teal-800 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 hover:bg-teal-500/25 disabled:opacity-50 text-xs font-bold text-teal-800 transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                       >
                         <Check className="size-3.5" aria-hidden="true" />
                         <span>Mark Resolved</span>
@@ -643,7 +643,7 @@ export function AdminFeedbackClient() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleStatusChange(row.id, 'open')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover disabled:opacity-50 text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover disabled:opacity-50 text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                       >
                         <RotateCcw className="size-3.5" aria-hidden="true" />
                         <span>Reopen</span>
@@ -656,14 +656,14 @@ export function AdminFeedbackClient() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => void handlePermanentDelete(row.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#be123c] hover:bg-[#e11d48] disabled:opacity-50 text-xs font-bold text-white transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#be123c] hover:bg-[#e11d48] disabled:opacity-50 text-xs font-bold text-white transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                         >
                           <span>Confirm Delete</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="px-2 py-1.5 rounded-lg border border-border text-xs font-semibold text-slate-700 dark:text-white/85 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                          className="px-2 py-1.5 rounded-lg border border-border text-xs font-semibold text-slate-700 dark:text-white/85 cursor-pointer focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                         >
                           Cancel
                         </button>
@@ -675,7 +675,7 @@ export function AdminFeedbackClient() {
                         onClick={() => setConfirmDeleteId(row.id)}
                         title="Delete permanently"
                         aria-label={`Delete feedback ${row.id} permanently`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-rose-500/10 hover:border-rose-500/40 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-rose-800 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-rose-500/10 hover:border-rose-500/40 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-rose-800 transition-colors cursor-pointer press-feedback focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                         <span>Delete</span>

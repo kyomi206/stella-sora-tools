@@ -1,7 +1,9 @@
+import { ROADMAP_CATEGORIES } from '../../data/roadmap.ts';
 import type { RoadmapItem } from './types.ts';
 
 type AgendaTimeZone = 'server' | 'local';
 
+const categoryOrder = new Map(ROADMAP_CATEGORIES.map(({ key }, i) => [key, i]));
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 export function formatRoadmapAgendaTime(date: string, timezone: AgendaTimeZone, localZone?: string) {
@@ -24,9 +26,9 @@ export function getRoadmapAgendaKind(item: RoadmapItem) {
     case 'bossBlitz': return 'Boss Blitz';
     case 'cataclysm': return 'Cataclysm Survivor';
     case 'mainStory': return 'Story release';
+    case 'playableEvents': return 'Playable event';
     case 'events':
-      if (item.subtitle === 'Reward exchange only') return 'Reward exchange';
-      if (item.subtitle?.startsWith('Playable event')) return 'Playable event';
+      if (item.shopFor) return 'Reward exchange';
       return 'Event';
   }
 }
@@ -47,7 +49,10 @@ export function getRoadmapAgenda(items: readonly RoadmapItem[], now: number) {
     }
   }
 
-  const byTime = (a: { at: number }, b: { at: number }) => a.at - b.at;
+  // Only break simultaneous starts/deadlines using their timeline section.
+  const byTime = (a: { at: number; item: RoadmapItem }, b: { at: number; item: RoadmapItem }) =>
+    a.at - b.at || categoryOrder.get(a.item.category)! - categoryOrder.get(b.item.category)! ||
+    Number(!!b.item.headlineEvent) - Number(!!a.item.headlineEvent);
   return {
     ending: ending.sort(byTime).map(({ item }) => item),
     starting: starting.sort(byTime).map(({ item }) => item),

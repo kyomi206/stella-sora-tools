@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import '@/components/layout/shell.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SidebarProvider } from '@/components/layout/sidebar-context';
 import { ThemeProvider } from '@/components/layout/theme-context';
@@ -92,10 +93,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col md:flex-row game-gradient-bg text-slate-900 font-sans selection:bg-cyan-500/20 selection:text-cyan-800">
+      <body className="min-h-full flex flex-col md:flex-row bg-base text-text font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-500 focus:text-slate-950 focus:font-semibold focus:rounded-md focus:shadow-lg focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-500 focus:text-slate-950 focus:font-semibold focus:rounded-md focus:shadow-lg focus-visible:ring-2 focus-visible:ring-(--color-focus) focus-visible:ring-offset-2"
         >
           Skip to content
         </a>

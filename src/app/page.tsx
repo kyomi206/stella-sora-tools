@@ -62,31 +62,24 @@ export default function HomePage() {
   return (
     <div className="sstt-home">
       <JsonLd data={jsonLd} />
-      <div className="sstt-home-content">
-        <article className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-7">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Stella Sora Tools
-          </h1>
+      <article className="home-index">
+        <header className="home-heading">
+          <h1>Stella Sora Tools</h1>
+          <SquadAction />
+        </header>
 
-          <section
-            aria-label="Daily briefing"
-            className="grid overflow-hidden rounded-2xl border border-border bg-surface-card sm:grid-cols-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
-          >
-            <TrekkerSpotlight />
+        <nav className="sstt-home-tools" aria-label="Tools & Calculators">
+          <ToolsGrid />
+        </nav>
+
+        <section className="home-brief" aria-labelledby="brief-heading">
+          <h2 id="brief-heading" className="home-section-title">Daily briefing</h2>
+          <div className="home-brief-sheet kit-panel">
             <ResetTimer />
-            <SquadAction />
-          </section>
-
-          <section className="flex flex-col gap-1 sm:gap-2 lg:gap-4">
-            <h2 id="tools-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
-              Tools & Calculators
-            </h2>
-            <nav className="sstt-home-tools" aria-labelledby="tools-heading">
-              <ToolsGrid />
-            </nav>
-          </section>
-        </article>
-      </div>
+            <TrekkerSpotlight />
+          </div>
+        </section>
+      </article>
       <BastelinaLive2D />
     </div>
   );

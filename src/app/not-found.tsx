@@ -4,7 +4,7 @@ import { Home } from 'lucide-react';
 export default function NotFound() {
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto px-4 py-12">
-      <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-xl border border-border bg-surface-card min-h-[320px]">
+      <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 kit-panel min-h-[320px]">
         <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">
           Page not found
         </h1>
@@ -15,7 +15,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-semibold transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="kit-action kit-action-primary min-h-11"
         >
           <Home className="size-4" aria-hidden="true" />
           <span>Back to Home</span>

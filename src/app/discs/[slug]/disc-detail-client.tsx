@@ -26,18 +26,13 @@ import { RarityStars } from '@/components/ui/rarity-stars';
 import { cn } from '@/lib/utils';
 import type { ElementType, NoteName, SSDisc, SSDiscSecondarySkill } from '@/types';
 
-const INK = 'text-[var(--dc-ink)]';
-const BODY = 'text-[var(--dc-body)]';
-const PLATE = 'rounded-lg border border-[var(--dc-plate-border)] bg-[var(--dc-plate)]';
+const INK = 'text-text';
+const BODY = 'text-text';
+const PLATE = 'kit-well';
 
 function DiscSectionBanner({ label }: { label: string }) {
   return (
-    <div
-      className="mb-2 flex h-7 w-full items-center bg-[var(--dc-ribbon)] pl-3 pr-5"
-      style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
-    >
-      <span className="text-xs font-bold tracking-wide text-white uppercase">{label}</span>
-    </div>
+    <h2 className="mb-2.5 text-lg font-bold leading-snug tracking-tight text-text">{label}</h2>
   );
 }
 
@@ -55,13 +50,13 @@ function DiscTierPager({
   onChange: (next: number) => void;
 }) {
   return (
-    <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-[var(--dc-pager)] p-0.5">
+    <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-surface-card p-0.5">
       <button
         type="button"
         aria-label={`${label}: previous`}
         disabled={value <= 1}
         onClick={() => onChange(Math.max(1, value - 1))}
-        className="flex size-6 items-center justify-center rounded-full text-[var(--dc-pager-ink)] transition-colors hover:bg-[var(--dc-pager-hover)] disabled:cursor-default disabled:opacity-40 cursor-pointer"
+        className="flex size-8 items-center justify-center rounded-full text-info transition-colors hover:bg-surface-hover disabled:cursor-default disabled:opacity-40 cursor-pointer"
       >
         <ChevronLeft className="size-3.5" aria-hidden="true" />
       </button>
@@ -73,7 +68,7 @@ function DiscTierPager({
         aria-label={`${label}: next`}
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="flex size-6 items-center justify-center rounded-full text-[var(--dc-pager-strong)] transition-colors hover:bg-[var(--dc-pager-hover)] disabled:cursor-default disabled:opacity-30 cursor-pointer"
+        className="flex size-8 items-center justify-center rounded-full text-info transition-colors hover:bg-surface-hover disabled:cursor-default disabled:opacity-30 cursor-pointer"
       >
         <ChevronRight className="size-4" aria-hidden="true" />
       </button>
@@ -124,7 +119,7 @@ function HarmonySkillBlock({
   const reqRows = Object.entries(requirement);
 
   return (
-    <div className={cn(PLATE, 'p-3 space-y-2')}>
+    <div className={cn(PLATE, 'space-y-3 p-4')}>
       <DiscSkillPlateHeader icon={getDiscSkillIconUrl(skill.icon)} name={skill.name}>
         <DiscTierPager
           value={tier}
@@ -135,7 +130,7 @@ function HarmonySkillBlock({
         />
       </DiscSkillPlateHeader>
 
-      <p className={cn('whitespace-pre-line text-[13px] leading-[1.55]', BODY)}>
+      <p className={cn('max-w-prose whitespace-pre-line text-sm leading-relaxed', BODY)}>
         <DiscSkillText
           desc={skill.desc}
           params={skill.params}
@@ -153,7 +148,7 @@ function HarmonySkillBlock({
               return (
                 <div
                   key={noteName}
-                  className="flex items-center gap-2 rounded-md bg-[var(--dc-row)] px-2.5 py-1.5"
+                  className="flex items-center gap-2 rounded-md bg-surface-card px-2.5 py-1.5"
                 >
                   {meta && (
                     <img
@@ -162,7 +157,7 @@ function HarmonySkillBlock({
                       className="size-5 shrink-0 object-contain"
                     />
                   )}
-                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--dc-row-ink)]">
+                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-text">
                     {meta?.name || noteName}
                   </span>
                   <span className={cn('shrink-0 text-xs font-bold tabular-nums', INK)}>
@@ -224,28 +219,28 @@ export default function DiscDetailClient({
   const hasHarmony = Boolean(disc.secondarySkill1 || disc.secondarySkill2);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6 space-y-5">
+    <div className="mx-auto w-full max-w-6xl min-w-0 space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-8">
       {/* Top Breadcrumb / Prev-Next Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <Link
           href="/discs"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="kit-action kit-action-quiet min-w-0 gap-1 text-xs"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>Back to Runic Discs</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1">
           <Link
-            href={`/discs/${prevDisc.slug}`}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+            href={`/discs/${prevDisc.slug}`} aria-label={`Previous disc: ${prevDisc.name}`}
+            className="kit-action kit-action-quiet min-w-0 gap-1 text-xs"
           >
             <ChevronLeft className="size-3.5" aria-hidden="true" />
             <span className="max-w-[140px] truncate">{prevDisc.name}</span>
           </Link>
           <Link
-            href={`/discs/${nextDisc.slug}`}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+            href={`/discs/${nextDisc.slug}`} aria-label={`Next disc: ${nextDisc.name}`}
+            className="kit-action kit-action-quiet min-w-0 gap-1 text-xs"
           >
             <span className="max-w-[140px] truncate">{nextDisc.name}</span>
             <ChevronRight className="size-3.5" aria-hidden="true" />
@@ -253,36 +248,25 @@ export default function DiscDetailClient({
         </div>
       </div>
 
-      {/* Two-Column Single-Scroll Layout */}
+      {/* Two-column reference: artwork and metadata stay together. */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sticky Left Column: Full Disc Cover Art + Tags & Exclusive Featured Trekker */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-16 space-y-4">
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-16 lg:col-span-4">
           <div
             className={cn(
-              'relative rounded-2xl overflow-hidden bg-surface-card shadow-md',
+              'relative overflow-hidden rounded-2xl bg-surface-subtle',
               isFiveStar
-                ? 'border-2 border-purple-400/50 shadow-purple-500/10'
+                ? 'border-2 border-violet-400/75'
                 : isFourStar
                 ? 'border-2 border-amber-400/50'
                 : 'border-2 border-sky-400/45'
             )}
           >
-            {/* Top Rarity Bar */}
-            <div
-              className={cn(
-                'absolute inset-x-0 top-0 h-1 z-20',
-                isFiveStar
-                  ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8]'
-                  : isFourStar
-                  ? 'bg-[#fde047]'
-                  : 'bg-[#7dd3fc]'
-              )}
-            />
 
             <img
               src={fullArtUrl}
               alt={disc.name}
-              className="block w-full h-auto"
+              className="mx-auto block h-auto max-h-[42svh] w-full object-contain lg:max-h-none"
             />
 
             {/* Top-left Element Pill */}
@@ -310,38 +294,26 @@ export default function DiscDetailClient({
               target="_blank"
               rel="noopener noreferrer"
               title="Open full artwork in new tab"
-              className="absolute bottom-3.5 right-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black/90 text-xs font-semibold text-white border border-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="absolute bottom-3.5 right-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black/90 text-xs font-semibold text-white border border-white/15 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
             >
               <span>Full Art</span>
               <ExternalLink className="size-3" aria-hidden="true" />
             </a>
-
-            {/* Bottom Rarity Bar */}
-            <div
-              className={cn(
-                'absolute inset-x-0 bottom-0 h-1.5 z-20',
-                isFiveStar
-                  ? 'bg-gradient-to-r from-[#c084fc] via-[#818cf8] to-[#38bdf8] border-t border-purple-200/50'
-                  : isFourStar
-                  ? 'bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] border-t border-yellow-200/50'
-                  : 'bg-gradient-to-r from-[#7dd3fc] via-[#38bdf8] to-[#0ea5e9] border-t border-sky-200/50'
-              )}
-            />
           </div>
 
           {/* Metadata Card: Tags & Exclusive Featured Trekker */}
           {((disc.tag && disc.tag.length > 0) || exclusiveBanner) && (
-            <div className="rounded-xl border border-border bg-surface-card p-3.5 space-y-3">
+            <div className="kit-panel space-y-4 p-4">
               {disc.tag && disc.tag.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-slate-600 dark:text-white/75">
+                  <div className="text-xs font-semibold text-text-muted">
                     Tags
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {disc.tag.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-lg bg-base border border-border-subtle text-xs font-semibold text-slate-800 dark:text-white/90"
+                        className="rounded-lg bg-surface-subtle px-2.5 py-1 text-xs font-medium text-text"
                       >
                         {tag}
                       </span>
@@ -354,17 +326,17 @@ export default function DiscDetailClient({
                 <div
                   className={cn(
                     'space-y-2',
-                    disc.tag && disc.tag.length > 0 && 'pt-2 border-t border-border-subtle'
+                    disc.tag && disc.tag.length > 0 && 'pt-1'
                   )}
                 >
-                  <div className="text-xs font-semibold text-slate-600 dark:text-white/75">
+                  <div className="text-xs font-semibold text-text-muted">
                     Featured trekker
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={`/trekkers/${encodeURIComponent(exclusiveBanner.trekkerName)}`}
-                      className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl border border-border-subtle bg-surface-elevated hover:border-border-hover hover:bg-surface-hover text-xs font-bold text-sky-700 dark:text-sky-300 transition-colors press-feedback"
+                      className="kit-action kit-action-secondary gap-2 pl-1.5 pr-2.5 text-xs"
                     >
                       <img
                         src={getTrekkerImageUrl(exclusiveBanner.trekkerId)}
@@ -384,16 +356,16 @@ export default function DiscDetailClient({
         </aside>
 
         {/* Right Single-Scroll Column: Full In-Game .disc-card Aesthetic */}
-        <div className="lg:col-span-7">
-          <div className="disc-card rounded-2xl border border-[var(--dc-panel-border)] bg-[var(--dc-panel)] text-[var(--dc-ink)] shadow-[var(--dc-shadow)] overflow-hidden">
+        <div className="min-w-0 lg:col-span-8">
+          <div className="disc-card kit-panel overflow-hidden text-text">
             {/* In-Game Disc Header */}
-            <div className="px-4 sm:px-5 pt-4 pb-3.5 space-y-3">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+            <div className="space-y-3 px-4 pt-4 sm:px-6 sm:pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                <div className="flex min-w-0 flex-[1_1_13rem] items-center gap-3">
                   {disc.element !== 'None' && (
                     <img
                       src={`/ss-element/${disc.element}.webp`}
-                      alt={disc.element}
+                      alt=""
                       className="size-8 shrink-0 object-contain"
                     />
                   )}
@@ -401,20 +373,20 @@ export default function DiscDetailClient({
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
                       <RarityStars count={disc.star} size="sm" />
-                      <span className="text-xs font-semibold text-[var(--dc-muted)]">
+                      <span className="text-xs font-semibold text-text-muted">
                         {elementLabel} Disc
                       </span>
                     </div>
-                    <h1 className={cn('text-xl sm:text-2xl font-extrabold leading-tight tracking-tight', INK)}>
+                    <h1 className={cn('text-xl font-bold leading-tight tracking-tight wrap-anywhere sm:text-2xl', INK)}>
                       {disc.name}
                     </h1>
                   </div>
                 </div>
 
                 {/* Level Slider + Crest C1-C6 Stepper */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--dc-plate-border)] bg-[var(--dc-plate)] px-2.5 py-1">
-                    <span className="min-w-[3.1rem] text-xs font-bold tabular-nums text-[var(--dc-value)]">
+                <div className="flex max-w-full flex-wrap items-center gap-2">
+                  <div className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-surface-subtle px-2 py-1.5">
+                    <span className="whitespace-nowrap text-xs font-bold tabular-nums text-info">
                       Lv. {discLevel}
                     </span>
                     <input
@@ -425,21 +397,21 @@ export default function DiscDetailClient({
                       step={1}
                       value={discLevel}
                       onChange={(e) => setDiscLevel(Number(e.target.value))}
-                      className="w-24 sm:w-28 h-1.5 bg-slate-200 dark:bg-slate-700/60 rounded-lg appearance-none cursor-pointer accent-teal-600 dark:accent-teal-400"
+                      className="w-[4.5rem] sm:w-24 h-1.5 bg-slate-200 dark:bg-slate-700/60 rounded-lg appearance-none cursor-pointer accent-teal-600 dark:accent-teal-400"
                     />
                   </div>
 
-                  <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--dc-plate-border)] bg-[var(--dc-plate)] px-1.5 py-0.5">
+                  <div className="inline-flex items-center gap-1 rounded-lg bg-surface-subtle px-1.5 py-0.5">
                     <button
                       type="button"
                       aria-label="Decrease crescendo"
                       disabled={crescendo <= 1}
                       onClick={() => setCrescendo((c) => Math.max(1, c - 1))}
-                      className="px-1.5 py-0.5 text-xs font-bold text-[var(--dc-ink)] disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                      className="size-8 rounded-md text-xs font-bold text-text hover:bg-surface-hover disabled:opacity-35 cursor-pointer disabled:cursor-default"
                     >
                       −
                     </button>
-                    <span className="px-1.5 text-xs font-bold tabular-nums text-[var(--dc-value)]">
+                    <span className="px-1.5 text-xs font-bold tabular-nums text-info">
                       C{crescendo}
                     </span>
                     <button
@@ -447,7 +419,7 @@ export default function DiscDetailClient({
                       aria-label="Increase crescendo"
                       disabled={crescendo >= 6}
                       onClick={() => setCrescendo((c) => Math.min(6, c + 1))}
-                      className="px-1.5 py-0.5 text-xs font-bold text-[var(--dc-ink)] disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                      className="size-8 rounded-md text-xs font-bold text-text hover:bg-surface-hover disabled:opacity-35 cursor-pointer disabled:cursor-default"
                     >
                       +
                     </button>
@@ -456,21 +428,21 @@ export default function DiscDetailClient({
               </div>
 
               {/* Base Stat Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--dc-plate-border)] rounded-lg border border-[var(--dc-plate-border)] bg-[var(--dc-plate)]">
-                <div className="flex items-center justify-between gap-2 px-3.5 py-2">
-                  <span className={cn('text-xs font-semibold text-[var(--dc-muted)]')}>Base ATK</span>
+              <div className="grid grid-cols-1 gap-2 rounded-xl bg-surface-subtle p-2 sm:grid-cols-2">
+                <div className="flex items-baseline gap-3 px-2 py-1.5">
+                  <span className={cn('text-xs font-semibold text-text-muted')}>Base ATK</span>
                   <span className={cn('text-sm font-bold tabular-nums', INK)}>
                     {statSummary.totalAtk.toLocaleString('en-US')}
                     {statSummary.bonusAtk > 0 && (
-                      <span className="text-xs font-semibold text-[var(--dc-value)]">
+                      <span className="text-xs font-semibold text-info">
                         {' '}
                         (+{statSummary.bonusAtk.toLocaleString('en-US')})
                       </span>
                     )}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 px-3.5 py-2">
-                  <span className={cn('text-xs font-semibold text-[var(--dc-muted)]')}>
+                <div className="flex items-baseline gap-3 px-2 py-1.5">
+                  <span className={cn('text-xs font-semibold text-text-muted')}>
                     {statSummary.secondaryLabel}
                   </span>
                   <span className={cn('text-sm font-bold tabular-nums', INK)}>
@@ -481,7 +453,7 @@ export default function DiscDetailClient({
             </div>
 
             {/* Single-Scroll Body */}
-            <div className="border-t border-[var(--dc-divider)] px-4 sm:px-5 py-4 space-y-5">
+            <div className="space-y-6 px-4 py-5 sm:space-y-7 sm:px-6 sm:py-6">
               {/* 1. Melody Skill */}
               {disc.mainSkill && (
                 <section>
@@ -492,13 +464,13 @@ export default function DiscDetailClient({
                       name={disc.mainSkill.name}
                     >
                       <span
-                        className="inline-flex shrink-0 items-center px-2 py-0.5 rounded-md border border-border bg-surface-elevated text-xs font-bold tabular-nums text-[var(--dc-ink)]"
+                        className="inline-flex shrink-0 items-center px-2 py-0.5 rounded-md bg-surface-card text-xs font-bold tabular-nums text-text"
                         title="Melody Skill Level"
                       >
                         C{crescendo}
                       </span>
                     </DiscSkillPlateHeader>
-                    <p className={cn('whitespace-pre-line text-[13px] leading-[1.55]', BODY)}>
+                    <p className={cn('max-w-prose whitespace-pre-line text-sm leading-relaxed', BODY)}>
                       <DiscSkillText
                         desc={disc.mainSkill.desc}
                         params={disc.mainSkill.params}
@@ -533,7 +505,7 @@ export default function DiscDetailClient({
                     )}
                   </div>
                 ) : (
-                  <div className={cn(PLATE, 'p-3 text-xs text-[var(--dc-muted)]')}>
+                  <div className={cn(PLATE, 'p-3 text-xs text-text-muted')}>
                     3-Star Runic Discs only carry a Melody Skill and Support Notes. Equip them in Support slots to supply starting Musical Notes.
                   </div>
                 )}
@@ -563,7 +535,7 @@ export default function DiscDetailClient({
                         return (
                           <div
                             key={noteName}
-                            className="flex items-center gap-2.5 rounded-md bg-[var(--dc-row)] px-2.5 py-2"
+                            className="flex items-center gap-2.5 rounded-md bg-surface-card px-2.5 py-2"
                           >
                             {meta && (
                               <img
@@ -575,11 +547,11 @@ export default function DiscDetailClient({
                               />
                             )}
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-bold text-[var(--dc-row-ink)] truncate">
+                              <div className="text-xs font-bold text-text truncate">
                                 {meta?.name || noteName}
                               </div>
                               {meta?.statLabel && (
-                                <div className="text-xs text-[var(--dc-muted)]">
+                                <div className="text-xs text-text-muted">
                                   {meta.statLabel}
                                 </div>
                               )}

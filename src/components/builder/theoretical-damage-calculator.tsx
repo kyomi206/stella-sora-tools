@@ -276,16 +276,16 @@ const SENSITIVITY_TABS: Array<{ key: SensitivityTab; label: string }> = [
 ];
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70 focus-visible:border-teal-500';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:border-teal-500';
 
 const BREAKDOWN_CELL =
   'min-w-0 px-2 py-2 text-right text-xs tabular-nums text-slate-600 dark:text-slate-400 max-lg:flex max-lg:flex-col max-lg:items-start max-lg:text-left max-lg:before:font-semibold max-lg:before:content-[attr(data-label)]';
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-border bg-base px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-900 transition-colors placeholder:font-normal placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/35 dark:text-white';
+  'kit-field w-full min-w-0 px-2.5 py-1.5 text-xs font-semibold tabular-nums placeholder:font-normal';
 
 const SMALL_INPUT_CLASS =
-  'w-full rounded border border-border bg-surface-card px-1.5 py-1 text-[11px] font-bold tabular-nums text-slate-900 transition-colors focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/35 dark:bg-base dark:text-white';
+  'kit-field w-full min-w-0 px-1.5 py-1 text-xs font-bold tabular-nums';
 
 function formatNumber(value: number): string {
   if (!Number.isFinite(value)) return '0';
@@ -528,7 +528,7 @@ function HeroMetric({
   hint: string;
 }) {
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface-subtle p-2.5">
+    <div className="kit-well p-3">
       <div className="text-xs font-medium text-slate-600 dark:text-slate-400">{label}</div>
       <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
         {value}
@@ -654,7 +654,7 @@ function BuffRow({
   const suffix = statOption?.percent ? '%' : '';
 
   return (
-    <div className="grid grid-cols-2 gap-2 rounded-lg border border-border-subtle bg-surface-subtle p-2.5 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_minmax(0,1.15fr)_minmax(0,0.7fr)_auto] sm:items-end">
+    <div className="grid grid-cols-2 gap-2 kit-well p-3 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_minmax(0,1.15fr)_minmax(0,0.7fr)_auto] sm:items-end">
       <Field label="Source / note" className="col-span-2 sm:col-span-1">
         <input
           value={row.label}
@@ -1492,11 +1492,11 @@ export function TheoreticalDamageCalculator({
   return (
     <section id="damage-calculator" className="space-y-5">
       {/* Hero summary */}
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface-card">
+      <div className="kit-panel relative overflow-hidden">
         <div className="relative p-4 sm:p-5 lg:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="mt-0.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
+              <h1 className="mt-0.5 text-xl font-bold tracking-tight text-text sm:text-2xl">
                 Team Damage Calculator (Experimental)
               </h1>
               <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-400">
@@ -1532,7 +1532,7 @@ export function TheoreticalDamageCalculator({
                 onClick={saveBaseline}
                 disabled={Boolean(damageError)}
                 className={cn(
-                  'inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-700 transition-colors hover:bg-amber-500/15',
+                  'kit-action kit-action-secondary text-xs',
                   FOCUS_RING
                 )}
               >
@@ -1556,7 +1556,7 @@ export function TheoreticalDamageCalculator({
                   <AnimatedNumber
                     value={totalExpected}
                     format={formatNumber}
-                    className="break-all text-3xl font-bold tracking-tight text-slate-900 tabular-nums dark:text-white"
+                    className="break-all text-3xl font-bold tracking-tight text-text tabular-nums sm:text-4xl"
                   />
                   {snapshotDelta !== null && <DeltaChip value={snapshotDelta} />}
                 </p>
@@ -1565,7 +1565,7 @@ export function TheoreticalDamageCalculator({
                   {' · '}{teamSize} {teamSize === 1 ? 'Trekker' : 'Trekkers'}
                 </p>
                 <table aria-label="Damage by Trekker" className="mt-3 w-full text-xs tabular-nums">
-                  <thead className="bg-slate-800 text-white dark:bg-slate-100">
+                  <thead className="bg-surface-subtle text-text">
                     <tr>
                       <th scope="col" className="rounded-l-md px-2 py-1.5 text-left">Trekker</th>
                       <th scope="col" className="px-2 py-1.5 text-right">Damage</th>
@@ -1592,7 +1592,7 @@ export function TheoreticalDamageCalculator({
                           <td className="break-all p-2 text-right font-bold text-slate-900 dark:text-white">
                             {formatNumber(totals.expected)}
                           </td>
-                          <td className="w-20 p-2 text-right text-slate-700 dark:text-slate-300">
+                          <td className="w-20 p-2 text-right text-text-muted">
                             <progress
                               className="mb-1 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-teal-500 [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-teal-500"
                               aria-label={character.name.EN + ' damage share'}
@@ -1673,7 +1673,7 @@ export function TheoreticalDamageCalculator({
       </div>
 
       {/* Target and mitigation */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <SectionHeader
             title="Target & mitigation"
@@ -1691,15 +1691,9 @@ export function TheoreticalDamageCalculator({
                     setEnemyDef(preset.def);
                     setEnemyRes(preset.res);
                   }}
-                  className={cn(
-                    'flex min-h-9 flex-col items-start rounded-lg border px-2.5 py-1.5 text-left transition-colors',
-                    FOCUS_RING,
-                    selected
-                      ? 'border-amber-500/50 bg-amber-500/10 text-amber-700'
-                      : 'border-border bg-surface-subtle text-slate-600 hover:border-amber-500/30 dark:text-slate-400'
-                  )}
+                  className="kit-choice grid min-h-10 gap-0.5 text-left text-xs"
                 >
-                  <span className="text-xs font-bold">{preset.label}</span>
+                  <span className="font-bold">{selected && <span aria-hidden="true">&#10003; </span>}{preset.label}</span>
                   <span className="text-xs tabular-nums opacity-85">
                     {preset.res} RES · {preset.def} DEF
                   </span>
@@ -1732,7 +1726,7 @@ export function TheoreticalDamageCalculator({
               aria-label="Enemy resistance"
             />
           </Field>
-          <div className="rounded-lg border border-border-subtle bg-surface-subtle p-2.5">
+          <div className="kit-well p-3">
             <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
               Base mitigation
             </div>
@@ -1743,7 +1737,7 @@ export function TheoreticalDamageCalculator({
               RES {(baseResAmend * 100).toFixed(1)}%
             </div>
           </div>
-          <div className="rounded-lg border border-border-subtle bg-surface-subtle p-2.5">
+          <div className="kit-well p-3">
             <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
               <span>Break Uptime %</span>
               <span className="font-bold tabular-nums text-slate-900 dark:text-white">
@@ -1818,7 +1812,7 @@ export function TheoreticalDamageCalculator({
           return (
             <article
               key={state.slot}
-              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface-card"
+              className="kit-panel flex flex-col overflow-hidden"
             >
               <div className="flex flex-1 flex-col gap-4 p-4">
                 <div className="flex items-start justify-between gap-2">
@@ -2066,7 +2060,7 @@ export function TheoreticalDamageCalculator({
 
       {/* Discs and notes */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-        <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+        <div className="kit-panel p-4 sm:p-6">
           <SectionHeader
             title="Equipped discs"
           />
@@ -2123,7 +2117,7 @@ export function TheoreticalDamageCalculator({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+        <div className="kit-panel p-4 sm:p-6">
           <SectionHeader
             title="Musical notes"
             right={
@@ -2170,7 +2164,7 @@ export function TheoreticalDamageCalculator({
         </div>
       </div>
       {/* Emblems */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Emblems"
           subtitle="Each Trekker has their own emblem sets at level 70, 80, and 90. Stats feed that Trekker's final stats."
@@ -2216,7 +2210,7 @@ export function TheoreticalDamageCalculator({
 
 
       {/* Auto-imported Disc, Potential & Skill buffs */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Auto-imported Disc, Potential & Kit buffs"
           subtitle="Realistic uses estimated uptime for conditional buffs and talents. Ideal assumes full uptime. Uncheck effects that are inactive."
@@ -2359,7 +2353,7 @@ export function TheoreticalDamageCalculator({
                       type="checkbox"
                       checked={item.enabled}
                       onChange={() => toggleImportedBuff(item.id)}
-                      className="mt-0.5 size-[18px] shrink-0 rounded border-border accent-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70 focus-visible:ring-offset-1"
+                      className="mt-0.5 size-[18px] shrink-0 rounded border-border accent-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1"
                       aria-label={`Toggle ${item.skillName} (${statLabel})`}
                     />
                     <div className="min-w-0 flex-1">
@@ -2457,7 +2451,7 @@ export function TheoreticalDamageCalculator({
       </div>
 
       {/* Buffs and manual stats */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Buffs & manual stats"
           subtitle="These stats apply to every cast for the selected Trekker or team. Compare different buff windows separately."
@@ -2516,7 +2510,7 @@ export function TheoreticalDamageCalculator({
         onRemoveRotation={removeRotation}
       />
       {/* Damage breakdown */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Damage breakdown"
           subtitle="Open an expected value to compare raw non-crit and critical damage across all casts."
@@ -2603,10 +2597,10 @@ export function TheoreticalDamageCalculator({
                       </td>
                       <td className={cn(BREAKDOWN_CELL, 'font-bold text-amber-700 dark:text-amber-400')} data-label="Expected">
                         <details className="lg:whitespace-nowrap">
-                          <summary className="cursor-pointer rounded py-1 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-teal-500/70">
+                          <summary className="cursor-pointer rounded py-1 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-focus">
                             {formatNumber(damage.expectedDamage)}
                           </summary>
-                          <dl className="grid gap-x-2 py-1 font-medium text-slate-700 lg:grid-cols-2 dark:text-slate-300">
+                          <dl className="grid gap-x-2 py-1 font-medium text-text-muted lg:grid-cols-2">
                             <dt>Non-crit</dt><dd>{formatNumber(damage.nonCritDamage)}</dd>
                             <dt>Crit</dt><dd>{formatNumber(damage.critDamage)}</dd>
                           </dl>
@@ -2655,7 +2649,7 @@ export function TheoreticalDamageCalculator({
       </div>
 
       {/* Optimization & Sensitivity */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Optimization & Sensitivity"
           subtitle="What-if sweeps computed from the current team: talent tiers, each equipped disc, and flat RES PEN."
@@ -2895,7 +2889,7 @@ export function TheoreticalDamageCalculator({
       </div>
 
       {/* Damage type & source */}
-      <div className="rounded-xl border border-border bg-surface-card p-4 sm:p-5">
+      <div className="kit-panel p-4 sm:p-6">
         <SectionHeader
           title="Damage type breakdown"
           subtitle="How each Trekker's rotation splits across damage sources and damage types."

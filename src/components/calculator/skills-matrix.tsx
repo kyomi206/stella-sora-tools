@@ -49,7 +49,7 @@ const TRACKS: TrackConfig[] = [
 ];
 
 const rankFields = ['current', 'target'] as const;
-const stepButton = 'size-8 pointer-coarse:size-11 rounded-md bg-surface-elevated hover:bg-border border border-border disabled:opacity-40 flex items-center justify-center text-slate-800 cursor-pointer disabled:cursor-not-allowed touch-manipulation';
+const stepButton = "resource-step grid size-8 cursor-pointer place-items-center rounded-md text-text touch-manipulation disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:size-11";
 
 function syncSkillIcon(image: HTMLImageElement | null) {
   if (image) image.toggleAttribute('data-loaded', image.complete && image.naturalWidth > 0);
@@ -79,21 +79,21 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
   };
 
   return (
-    <section className="resource-skills @container min-w-0 celestial-card rounded-xl p-3 sm:p-4 space-y-3">
-      <header className="resource-skills-header flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border-subtle">
-        <h3 className="text-sm sm:text-base font-bold text-slate-900">Skill upgrades</h3>
+    <section className="resource-skills kit-panel @container min-w-0 p-3.5 sm:p-4 space-y-3">
+      <header className="resource-skills-header flex flex-wrap items-center justify-between gap-2 pb-1">
+        <h3 className="text-sm sm:text-base font-bold text-text">Skill upgrades</h3>
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => onBulkSet(10)}
-            className="resource-skills-max text-xs h-8 pointer-coarse:h-11 px-2.5 rounded-md bg-amber-500 hover:bg-amber-400 border border-amber-600 text-slate-950 font-semibold transition-colors cursor-pointer"
+            className="resource-skills-max kit-action kit-action-secondary text-xs"
           >
             All Max (10)
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 text-xs h-8 pointer-coarse:h-11 px-2 rounded-md bg-surface-elevated hover:bg-border border border-border text-slate-700 transition-colors cursor-pointer"
+            className="kit-action kit-action-quiet gap-1 text-xs"
             title="Set all target ranks to their current ranks"
           >
             <RotateCcw className="size-3" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
       </header>
 
       <div className="resource-skill-list grid grid-cols-1 @lg:grid-cols-2 gap-3">
-        <div aria-hidden="true" className="resource-skill-columns hidden text-xs font-semibold text-slate-600">
+        <div aria-hidden="true" className="resource-skill-columns hidden text-xs font-semibold text-text-muted">
           <span>Skill</span>
           <span>Current</span>
           <span>Target</span>
@@ -118,11 +118,11 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
             <article
               key={track.key}
               data-resource-skill={track.key}
-              className="resource-skill-row @container min-w-0 rounded-lg border border-border bg-surface-subtle p-3 space-y-2.5"
+              className="resource-skill-row @container min-w-0 kit-well p-3 space-y-2.5"
             >
               <div className="resource-skill-identity flex items-center gap-2.5">
-                <div className="resource-skill-icon relative size-10 rounded-lg border border-border bg-base overflow-hidden shrink-0 flex items-center justify-center">
-                  <span className="text-xs font-semibold text-slate-600" aria-hidden="true">{skillName.charAt(0)}</span>
+                <div className="resource-skill-icon relative size-10 rounded-lg bg-base overflow-hidden shrink-0 flex items-center justify-center">
+                  <span className="text-xs font-semibold text-text-muted" aria-hidden="true">{skillName.charAt(0)}</span>
                   {skillIconUrl && (
                     <img
                       key={skillIconUrl}
@@ -139,17 +139,17 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
-                    <span className="font-medium text-slate-600">{track.label}</span>
+                    <span className="font-medium text-text-muted">{track.label}</span>
                     <span
                       className={`resource-skill-delta font-bold tabular-nums whitespace-nowrap ${isUpgraded
-                        ? 'bg-amber-500 text-slate-950 rounded px-1.5 py-0.5'
-                        : 'text-slate-600'
+                        ? 'bg-info-soft text-info rounded px-1.5 py-0.5'
+                        : 'text-text-muted'
                       }`}
                     >
                       {isUpgraded ? `Lv ${state.current} → ${state.target}` : `Lv ${state.current}`}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 truncate" title={skillName}>
+                  <h4 className="text-sm font-bold text-text truncate" title={skillName}>
                     {skillName}
                   </h4>
                 </div>
@@ -162,8 +162,8 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
                   const change = field === 'current' ? handleCurrentChange : handleTargetChange;
                   return (
                     <div key={field} className={`resource-skill-${field} flex flex-wrap items-center justify-between gap-1 @3xs:flex-col @sm:flex-row`}>
-                      <span className="resource-skill-rank-label text-xs text-slate-600 font-medium capitalize">{field}</span>
-                      <div className="flex items-center gap-1">
+                      <span className="resource-skill-rank-label text-xs text-text-muted font-medium capitalize">{field}</span>
+                      <div className="resource-stepper flex items-center">
                         <button
                           type="button"
                           onClick={() => change(track.key, value - 1)}
@@ -173,7 +173,7 @@ export function SkillsMatrix({ skills, character, onChange, onBulkSet, onReset }
                         >
                           <Minus className="size-3.5" aria-hidden="true" />
                         </button>
-                        <span className="text-sm font-bold text-slate-900 w-5 text-center tabular-nums">
+                        <span className="text-sm font-bold text-text w-5 text-center tabular-nums">
                           {value}
                         </span>
                         <button

@@ -3,17 +3,8 @@
 import { useEffect, useState, type FocusEvent, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Home,
-  Swords,
-  Heart,
-  Users,
-  Disc,
-  Calendar,
-  Calculator,
-  Layers,
-  MessageSquare,
-} from 'lucide-react';
+import { Home, MessageSquare } from 'lucide-react';
+import { HOME_TOOL_GROUPS } from '@/components/home/tool-directory';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/layout/sidebar-context';
 import { useOverlayExit } from '@/lib/use-overlay-exit';
@@ -72,44 +63,6 @@ export function SideTab() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobileOpen, handleCloseMobile]);
 
-  const gameplayTools = [
-    {
-      name: 'Preset Visualizer',
-      href: '/builder',
-      icon: Swords,
-    },
-    {
-      name: 'Community Builds',
-      href: '/builds',
-      icon: Layers,
-    },
-    {
-      name: 'Affinity Calculator',
-      href: '/bond',
-      icon: Heart,
-    },
-    {
-      name: 'Resource Calculator',
-      href: '/calculator',
-      icon: Calculator,
-    },
-    {
-      name: 'Events Roadmap',
-      href: '/roadmap',
-      icon: Calendar,
-    },
-    {
-      name: 'Trekker Encyclopedia',
-      href: '/trekkers',
-      icon: Users,
-    },
-    {
-      name: 'Runic Discs',
-      href: '/discs',
-      icon: Disc,
-    },
-  ];
-
   const feedbackHref = getFeedbackHref(pathname);
   const isFeedbackActive =
     pathname === '/feedback' || pathname.startsWith('/feedback/');
@@ -153,13 +106,13 @@ export function SideTab() {
         id="tools-navigation"
         aria-label="Tools Navigation Sidebar"
         className={cn(
-          'border-r border-border-subtle select-none z-40 flex flex-col rail-collapse',
+          'shell-rail select-none z-40 flex flex-col rail-collapse',
           // Desktop styles: static in flex flow, sticky to viewport height
           'hidden md:flex md:shrink-0 md:h-dvh md:sticky md:top-0',
           isCollapsed ? 'md:w-14' : 'md:w-60',
           // Mobile styles: fixed slide-over drawer below TopBar (h-12)
           isMobileOpen && [
-            'game-gradient-bg !flex fixed left-0 top-12 bottom-0 w-64 shadow-2xl z-50',
+            '!flex fixed left-0 top-12 bottom-0 w-64 shadow-2xl z-50',
             isMobileClosing ? 'sidebar-mobile-exit' : 'sidebar-mobile-enter'
           ]
         )}
@@ -167,7 +120,7 @@ export function SideTab() {
         {/* Brand Header */}
         <div
           className={cn(
-            'flex items-center border-b border-border-subtle h-12 px-3 shrink-0',
+            'flex items-center h-12 px-3 shrink-0',
             isRailCollapsed ? 'justify-center' : 'justify-start'
           )}
         >
@@ -177,9 +130,9 @@ export function SideTab() {
               aria-label="Stella Sora Tools"
               onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
               {...linkTooltip('Stella Sora Tools')}
-              className="flex items-center gap-2.5 overflow-hidden press-feedback rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="flex items-center gap-2.5 overflow-hidden press-feedback rounded-md focus-visible:outline-2 focus-visible:outline-(--color-focus) focus-visible:-outline-offset-2"
             >
-              <div className="size-7 rounded-md bg-surface-elevated border border-amber-500/30 shadow-xs flex items-center justify-center overflow-hidden shrink-0">
+              <div className="size-8 rounded-xl bg-surface-card flex items-center justify-center overflow-hidden shrink-0">
                 <img src="/bastelina.png" alt="Bastelina" width={28} height={28} className="size-full object-contain" />
               </div>
               <span
@@ -208,12 +161,7 @@ export function SideTab() {
                 aria-current={pathname === '/' ? 'page' : undefined}
                 {...linkTooltip('Home')}
                 onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
-                className={cn(
-                  'flex items-center rounded-lg transition-colors text-sm press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-10 px-2.5 gap-3',
-                  pathname === '/'
-                    ? 'bg-surface-elevated text-slate-900 dark:text-white font-semibold border border-border-subtle'
-                    : 'text-slate-600 hover:text-slate-900 focus-visible:text-slate-900 hover:bg-surface-hover focus-visible:bg-surface-hover border border-transparent'
-                )}
+                className="shell-nav-link"
               >
                 <Home className="size-4 shrink-0" aria-hidden="true" />
                 <span
@@ -228,66 +176,38 @@ export function SideTab() {
             </div>
           </div>
 
-          {/* 2. Gameplay Tools */}
-          <div>
-            <div className="h-5 flex items-center px-2.5 mb-1 overflow-hidden">
-              <span
-                className={cn(
-                  'text-xs font-medium text-slate-500 dark:text-slate-400 rail-label',
-                  isRailCollapsed ? 'rail-label-collapsed' : 'rail-label-expanded'
-                )}
-              >
-                Tools
-              </span>
-              <div
-                className={cn(
-                  'w-5 h-px bg-border-subtle mx-auto transition-opacity duration-200',
-                  isRailCollapsed ? 'opacity-100' : 'opacity-0 hidden'
-                )}
-              />
-            </div>
-
-            <div className="flex flex-col gap-0.5">
-              {gameplayTools.map((tool) => {
-                const isActive =
-                  pathname === tool.href ||
-                  (tool.href !== '/' && pathname.startsWith(tool.href + '/'));
-                const Icon = tool.icon;
-
-                return (
-                  <div key={tool.href} className="relative group">
+          {HOME_TOOL_GROUPS.map(({title: label, tools}) => (
+            <section key={label} aria-label={label}>
+              <div className={cn('shell-nav-heading', isRailCollapsed && 'is-compact')} aria-hidden="true">
+                {!isRailCollapsed && label}
+              </div>
+              <div className="flex flex-col gap-0.5">
+                {tools.map((tool) => {
+                  const { href, icon: Icon } = tool;
+                  const name = 'navLabel' in tool ? tool.navLabel : tool.title;
+                  const isActive = pathname === href || pathname.startsWith(href + '/');
+                  return (
                     <Link
-                      href={tool.href}
-                      aria-label={tool.name}
-                      aria-current={pathname === tool.href ? 'page' : isActive ? 'location' : undefined}
-                      {...linkTooltip(tool.name)}
+                      key={href}
+                      href={href}
+                      aria-label={name}
+                      aria-current={pathname === href ? 'page' : isActive ? 'location' : undefined}
+                      {...linkTooltip(name)}
                       onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
-                      className={cn(
-                        'flex items-center rounded-lg transition-colors text-sm press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-10 px-2.5 gap-3',
-                        isActive
-                          ? 'bg-surface-elevated text-slate-900 dark:text-white font-semibold border border-border-subtle'
-                          : 'text-slate-600 hover:text-slate-900 focus-visible:text-slate-900 hover:bg-surface-hover focus-visible:bg-surface-hover border border-transparent'
-                      )}
+                      className="shell-nav-link"
                     >
                       <Icon className="size-4 shrink-0" aria-hidden="true" />
-                      <span
-                        className={cn(
-                          'rail-label',
-                          isRailCollapsed ? 'rail-label-collapsed' : 'rail-label-expanded'
-                        )}
-                      >
-                        {tool.name}
-                      </span>
+                      <span className={cn('rail-label', isRailCollapsed ? 'rail-label-collapsed' : 'rail-label-expanded')}>{name}</span>
                     </Link>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </div>
 
         {/* Bottom Utility Footer */}
-        <div className="border-t border-border-subtle p-2 shrink-0">
+        <div className="p-2 shrink-0">
           <div className="relative group">
             <Link
               href={feedbackHref}
@@ -295,12 +215,7 @@ export function SideTab() {
               {...linkTooltip('Feedback')}
               aria-current={isFeedbackActive ? 'page' : undefined}
               onClick={() => { if (isMobileOpen) handleCloseMobile(); }}
-              className={cn(
-                'flex items-center rounded-lg transition-colors text-sm press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-10 px-2.5 gap-3',
-                isFeedbackActive
-                  ? 'bg-surface-elevated text-slate-900 dark:text-white font-semibold border border-border-subtle'
-                  : 'text-slate-600 hover:text-slate-900 focus-visible:text-slate-900 hover:bg-surface-hover focus-visible:bg-surface-hover border border-transparent'
-              )}
+              className="shell-nav-link"
             >
               <MessageSquare className="size-4 shrink-0" aria-hidden="true" />
               <span
@@ -317,7 +232,7 @@ export function SideTab() {
         {isRailCollapsed && tooltip && (
           <span
             aria-hidden="true"
-            className="absolute left-full z-50 hidden -translate-y-1/2 whitespace-nowrap rounded-md border border-border-hover bg-surface-elevated px-2.5 py-1 text-xs font-medium text-slate-800 shadow-lg md:block"
+            className="kit-float absolute left-full z-50 hidden -translate-y-1/2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-text md:block"
             style={{ top: tooltip.top }}
           >
             {tooltip.label}

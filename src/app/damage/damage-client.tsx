@@ -39,8 +39,8 @@ function DamageContent() {
   };
 
   return (
-    <section aria-label="Damage calculator" className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-card p-4">
+    <section aria-label="Damage calculator" className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <header className="kit-panel flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
         {build ? (
           <p role="status" className="min-w-0 break-words text-sm text-slate-600 dark:text-slate-400">
             {starterName ? 'Starter Trekker: ' : 'Synced build: '}
@@ -50,7 +50,7 @@ function DamageContent() {
           </p>
         ) : (
           <hgroup className="w-full space-y-1">
-            <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
               Team Damage Calculator
             </h1>
             {error && <p role="alert" className="text-sm font-semibold text-rose-700 dark:text-rose-400">{error}</p>}
@@ -70,7 +70,7 @@ function DamageContent() {
                 value={savedId}
                 onChange={(event) => select(event.target.value)}
                 aria-label="Load saved builds"
-                className="min-h-10 min-w-0 max-w-full rounded-lg border border-border bg-surface-card px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/35 sm:max-w-64 dark:text-white"
+                className="kit-field min-h-10 min-w-0 max-w-full px-3 text-xs font-semibold sm:max-w-64"
               >
                 <option value="">{savedId ? 'Clear selection' : 'Select saved build…'}</option>
                 {saved.map((item) => (
@@ -81,7 +81,7 @@ function DamageContent() {
           )}
           <Link
             href={advancedHref}
-            className="press-feedback inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface-subtle px-3 py-2 text-xs font-bold text-teal-700 transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70 dark:text-teal-400"
+            className={`kit-action text-xs ${build ? "kit-action-secondary" : "kit-action-primary"}`}
           >
             {build && <ArrowLeft className="size-3.5" aria-hidden="true" />}
             {build ? 'Edit in Advanced Visualizer' : 'Open Advanced Visualizer'}
@@ -90,7 +90,7 @@ function DamageContent() {
             <button
               type="button"
               onClick={() => select('')}
-              className="min-h-10 rounded-md px-2 text-xs font-semibold text-slate-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/70 dark:text-slate-400"
+              className="kit-action kit-action-quiet text-xs"
             >
               {build ? 'Clear selection' : 'Dismiss'}
             </button>

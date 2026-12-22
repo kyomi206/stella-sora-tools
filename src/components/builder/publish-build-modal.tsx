@@ -327,7 +327,7 @@ export function PublishBuildModal({
         if (isOpen) onClose();
       }}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="m-auto p-0 w-[calc(100%-1.5rem)] max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-surface-card text-inherit shadow-2xl"
+      className="m-auto p-0 w-[calc(100%-1.5rem)] max-w-lg max-h-[90vh] overflow-y-auto kit-float text-text"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border">
@@ -344,7 +344,7 @@ export function PublishBuildModal({
           type="button"
           onClick={onClose}
           aria-label="Close publish modal"
-          className="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="size-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <X className="size-4" aria-hidden="true" />
         </button>
@@ -424,7 +424,7 @@ export function PublishBuildModal({
             <button
               type="button"
               onClick={() => handleCopyPublishedUrl(publishedResult.url)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {copiedLink ? (
                 <>
@@ -442,7 +442,7 @@ export function PublishBuildModal({
             <Link
               href={publishedResult.url}
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <span>Open Live Build</span>
               <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -520,7 +520,7 @@ export function PublishBuildModal({
               }}
               placeholder="e.g. Eleanor Skill Willow Boss Blitz"
               className={cn(
-                'w-full rounded-lg border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                'w-full rounded-lg border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                 titleError ? 'border-rose-500/70' : 'border-border'
               )}
             />
@@ -542,7 +542,7 @@ export function PublishBuildModal({
               onChange={(e) => setAuthorName(e.target.value)}
               maxLength={30}
               placeholder="Anonymous"
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             />
           </div>
 
@@ -561,7 +561,7 @@ export function PublishBuildModal({
                       aria-pressed={active}
                       onClick={() => setTier(opt.value)}
                       className={cn(
-                        'flex-1 px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                        'flex-1 px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                         active
                           ? 'bg-teal-500/15 border-teal-500/60 text-teal-700 font-bold'
                           : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
@@ -588,7 +588,7 @@ export function PublishBuildModal({
                       aria-pressed={active}
                       onClick={() => toggleMode(opt.value)}
                       className={cn(
-                        'px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                        'px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                         active
                           ? 'bg-teal-500/15 border-teal-500/60 text-teal-700 font-bold'
                           : 'bg-surface-card border-border text-slate-700 dark:text-white/85 font-semibold hover:bg-surface-hover'
@@ -622,7 +622,7 @@ export function PublishBuildModal({
               onChange={(e) => setSummary(e.target.value)}
               maxLength={280}
               placeholder="Key gameplan, timing tips, or disc swaps…"
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 resize-y"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus resize-y"
             />
           </div>
 
@@ -658,7 +658,7 @@ export function PublishBuildModal({
                 if (errorMsg) setErrorMsg(null);
               }}
               placeholder={'Open with Support skill to apply Mark\nSwap to Main Vanguard and trigger Ultimate'}
-              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 resize-y"
+              className="w-full rounded-lg border border-border bg-base px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus resize-y"
             />
           </div>
 
@@ -674,14 +674,14 @@ export function PublishBuildModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="px-3.5 py-2 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-600 text-xs font-bold text-slate-950 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {submitting ? (
                 <>

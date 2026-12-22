@@ -94,12 +94,12 @@ export function TrekkerCard({
           onDrop?.(source, slot);
         }}
         className={cn(
-          'relative w-full max-w-36 min-w-0 aspect-[3.4/4.4] rounded-xl overflow-hidden border transition-[border-color,background-color] flex flex-col items-center justify-between p-1 sm:p-3.5 group cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-amber-400',
+          'relative w-full max-w-36 min-w-0 aspect-[3.4/4.4] rounded-xl overflow-hidden transition-[background-color,outline-color] flex flex-col items-center justify-between p-1 sm:p-3.5 group cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-focus',
           isDragOver
-            ? 'border-slate-400 bg-surface-elevated'
+            ? 'bg-info-soft text-info outline-2 outline-dashed outline-info'
             : primary
-              ? 'bg-amber-500 hover:bg-amber-400 border-amber-600 text-slate-950'
-              : 'border-dashed border-border bg-surface-card text-slate-800 dark:text-white hover:border-slate-400 hover:bg-surface-hover'
+              ? 'bg-surface-card text-text hover:bg-surface-elevated'
+              : 'bg-surface-card text-text-muted hover:bg-surface-elevated hover:text-text'
         )}
       >
         <div className="w-full text-center">
@@ -107,17 +107,16 @@ export function TrekkerCard({
             Slot #{slot === 'vanguard' ? '1' : slot === 'versatile' ? '2' : '3'}
           </span>
         </div>
-        <div className="flex flex-col items-center justify-center my-auto">
-          <UserPlus
-            className="size-5 mb-1 text-current"
-            aria-hidden="true"
-          />
+        <div className="my-auto flex flex-col items-center justify-center gap-1 sm:gap-2">
+          <span className={cn('grid size-8 place-items-center rounded-full sm:size-10', primary ? 'bg-action text-action-ink' : 'bg-surface-subtle text-text-muted')}>
+            <UserPlus className="size-4 sm:size-5" aria-hidden="true" />
+          </span>
           <span className="text-xs font-bold text-current text-center">
             Assign {role.label}
           </span>
         </div>
         <span className="hidden sm:block text-[11px] text-center text-current">
-          {isDragOver ? 'Drop Trekker here' : 'Select Trekker'}
+          {isDragOver ? 'Drop Trekker here' : primary ? 'Start here' : 'Open slot'}
         </span>
       </div>
     );
@@ -162,7 +161,7 @@ export function TrekkerCard({
         onDragEnd={() => onDragEnd?.()}
         title="Click to change, or drag to swap seats"
         className={cn(
-          'relative w-full aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface-card border select-none transition-[border-color] cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-slate-400',
+          'relative w-full aspect-[3.4/4.4] rounded-xl overflow-hidden bg-surface-card border select-none transition-[border-color] cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-focus',
           isDragging && 'opacity-40 ring-2 ring-dashed ring-slate-400',
           isDragOver && 'ring-2 ring-slate-400 z-20',
           !isDragOver && !isDragging && 'hover:border-slate-400',

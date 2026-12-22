@@ -49,14 +49,14 @@ export function LocalBuildDetailSkeleton({ title }: { title?: string }) {
       <div>
         <Link
           href="/builds?tab=saved"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>My Saved Builds</span>
         </Link>
       </div>
 
-      <header className="game-card celestial-card p-4 sm:p-5">
+      <header className="kit-panel p-4 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="space-y-1 min-w-0">
             {title ? (
@@ -112,7 +112,7 @@ export function LocalBuildDetailSkeleton({ title }: { title?: string }) {
         </span>
       </div>
 
-      <section className="isolate game-card celestial-card p-4 sm:p-5 space-y-4">
+      <section className="kit-panel isolate space-y-5 p-4 sm:p-6">
         <div className="border-b border-border pb-2.5">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             Squad &amp; Potentials
@@ -332,7 +332,7 @@ export function LocalBuildDetailClient() {
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>Back to My Saved Builds</span>
         </Link>
-        <div className="game-card celestial-card p-6 text-center space-y-3">
+        <div className="kit-panel space-y-3 p-6 text-center">
           <Bookmark className="size-8 mx-auto text-slate-400" aria-hidden="true" />
           <h1 className="text-lg font-bold text-slate-900 dark:text-white">
             {storageUnavailable ? 'Saved Builds Unavailable' : 'Saved Build Not Found'}

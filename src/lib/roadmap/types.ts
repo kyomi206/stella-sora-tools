@@ -1,6 +1,7 @@
 export type RoadmapCategoryKey =
   | 'banners'
   | 'bossBlitz'
+  | 'playableEvents'
   | 'events'
   | 'mainStory'
   | 'cataclysm';
@@ -61,6 +62,7 @@ export interface RoadmapItem {
   rateUp4Star?: RateUpUnit[];
   pairedDisc?: PairedDisc;
   shopFor?: string;
+  headlineEvent?: true;
   bannerType?: 'character' | 'disc';
   isDatamined?: boolean;
 }

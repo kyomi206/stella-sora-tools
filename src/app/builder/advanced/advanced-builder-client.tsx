@@ -224,16 +224,16 @@ export function AdvancedBuilderClient() {
   const damageHref = encodedDamage ? `/damage?b=${encodeURIComponent(encodedDamage)}` : '/damage';
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl mx-auto px-4 py-6">
-      <h1 id="build" ref={builderTitle} tabIndex={-1} className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <h1 id="build" ref={builderTitle} tabIndex={-1} className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
         Advanced Preset Visualizer
       </h1>
       {notices}
       {/* Top Navigation & Mode Switch Bar */}
-      <nav aria-label="Visualizer tools" className="flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Visualizer tools" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Link
           href={standardHref}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback"
+          className="kit-action kit-action-quiet text-xs"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>Standard Visualizer</span>
@@ -247,14 +247,14 @@ export function AdvancedBuilderClient() {
           ) : (
             <Link
               href={damageHref}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-colors press-feedback"
+              className="kit-action kit-action-quiet text-xs"
             >
               <span>Theoretical Damage Calculator</span>
             </Link>
           )}
           <a
             href={showMath ? '#build' : MATH_HASH}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-3 text-xs font-bold text-teal-700 transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-300 press-feedback"
+            className="kit-action kit-action-secondary text-xs"
           >
             {showMath ? <ArrowLeft className="size-3.5" aria-hidden="true" /> : <Calculator className="size-3.5" aria-hidden="true" />}
             {showMath ? 'Back to Build' : 'Investment Math'}
@@ -287,17 +287,20 @@ export function AdvancedBuilderClient() {
               />
             </Suspense>
           ) : (
-            <p className="rounded-xl border border-border bg-surface-card p-4 text-sm text-slate-600 dark:text-white/75">
+            <p className="kit-panel flex flex-wrap items-center gap-x-4 gap-y-2 p-4 text-sm text-text-muted">
               Add a Trekker to your squad to calculate investment math.
+              <a href="#build" className="kit-action kit-action-secondary text-xs">Edit squad</a>
             </p>
           )}
         </section>
       ) : (<>
       {/* Header with Squad Name Input */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="w-full sm:flex-1 sm:basis-56 min-w-0 flex items-center max-w-xl text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
-          <span className="text-slate-600 dark:text-white/70 font-normal mr-2 select-none text-base sm:text-lg whitespace-nowrap shrink-0">Preset /</span>
+      <section aria-label="Squad workspace" className="kit-panel grid min-w-0 gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-center lg:gap-8">
+        <div className="flex min-w-0 flex-col items-start gap-3">
+          <label htmlFor="squad-draft-name" className="text-xs font-semibold text-text-muted">Preset name</label>
+        <div className="w-full min-w-0 max-w-md">
           <input
+            id="squad-draft-name"
             type="text"
             value={build.name}
             onChange={(e) => setBuild((prev) => ({ ...prev, name: e.target.value }))}
@@ -319,7 +322,7 @@ export function AdvancedBuilderClient() {
             aria-label="Advanced preset name"
             maxLength={MAX_PRESET_NAME_LENGTH}
             suppressHydrationWarning
-            className="w-full bg-transparent border-b border-transparent hover:border-border focus-visible:ring-1 focus-visible:ring-slate-400 text-slate-900 dark:text-white transition-colors py-0.5 px-1 rounded truncate font-semibold text-base sm:text-lg"
+            className="kit-field w-full min-w-0 truncate py-2 pl-3 pr-9 text-base font-semibold sm:text-lg"
           />
         </div>
 
@@ -349,7 +352,7 @@ export function AdvancedBuilderClient() {
               type="button"
               onClick={() => setPublishModalOpen(true)}
               title="Publish this squad to Community Builds"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs"
             >
               <Globe className="size-3.5" aria-hidden="true" />
               Publish
@@ -377,7 +380,7 @@ export function AdvancedBuilderClient() {
             <button
               type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="ml-auto flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-slate-600 dark:text-white/80 hover:text-rose-600 transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-slate-400"
+              className="ml-auto flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-slate-600 dark:text-white/80 hover:text-rose-600 transition-colors shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-focus"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               <span>Reset Preset</span>
@@ -387,7 +390,11 @@ export function AdvancedBuilderClient() {
       </div>
 
       {/* 1. 3 Trekker Selection Area */}
-      <div className="flex flex-col items-center gap-3 w-full">
+        <div className="kit-well flex min-w-0 flex-col items-center gap-3 px-2.5 py-4 sm:px-4">
+          <div className="flex w-full max-w-lg items-baseline justify-between gap-2">
+            <h2 className="text-sm font-bold text-text">Squad formation</h2>
+            <span className="text-xs tabular-nums text-text-muted">{Object.values(build.slots).filter(slot => slot.characterId).length} / 3 assigned</span>
+          </div>
         <div className="grid w-full max-w-lg grid-cols-3 place-items-center gap-2 sm:gap-4">
           {(['vanguard', 'versatile', 'support'] as const).map((slotKey) => (
             <TrekkerCard
@@ -427,7 +434,7 @@ export function AdvancedBuilderClient() {
             <button
               type="button"
               onClick={() => setActivePickerSlot(firstAssigned)}
-              className="px-4 py-2 rounded-lg border border-border bg-surface-card celestial-card hover:bg-surface-elevated hover:border-border-hover text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition-colors flex items-center justify-center text-center cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs sm:text-sm"
             >
               <span>Change Trekker</span>
             </button>
@@ -435,17 +442,18 @@ export function AdvancedBuilderClient() {
             <button
               type="button"
               onClick={() => setActivePotentialsSlot(firstAssigned)}
-              className="px-4 py-2 rounded-lg border border-border bg-surface-card celestial-card hover:bg-surface-elevated hover:border-border-hover text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition-colors flex items-center justify-center text-center cursor-pointer press-feedback focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-secondary text-xs sm:text-sm"
             >
               <span>Choose Potentials</span>
             </button>
           </div>
         )}
 
-        <p className="text-xs text-slate-500 dark:text-white/60 text-center select-none">
+        <p className="text-xs text-text-muted text-center">
           Select a slot to assign a Trekker, or drag cards to swap seats.
         </p>
-      </div>
+        </div>
+      </section>
 
       <PresetCodeBar
         key={revision}

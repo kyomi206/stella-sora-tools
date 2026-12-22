@@ -66,7 +66,7 @@ export function RoadmapPopup({ popup, timezone, id, onEnter, onLeave, onHide }: 
       ref={ref}
       id={id}
       role="tooltip"
-      className="roadmap-popup"
+      className="roadmap-popup kit-float"
       data-below={pos.below || undefined}
       style={{ left: pos.left, top: pos.top, visibility: pos.ready ? 'visible' : 'hidden' }}
       onPointerEnter={onEnter}

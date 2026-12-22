@@ -5,10 +5,10 @@
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: .85rem;
-  background: var(--color-surface-card);
-  color: var(--color-foreground);
+  border: 0;
+  border-radius: 1.05rem;
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
   box-shadow: 0 12px 36px rgb(5 20 35 / .28);
 }
 .bond-gift-details:not([data-side]) { visibility: hidden; }
@@ -18,7 +18,7 @@
   grid-template-columns: 2.75rem minmax(0, 1fr) 2.25rem;
   align-items: center;
   gap: .6rem;
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
   padding: .7rem .85rem;
 }
 .bond-gift-details-header > img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
@@ -28,18 +28,19 @@
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--color-border);
+  border: none;
+  background: var(--color-surface-card);
   border-radius: .5rem;
   cursor: pointer;
 }
 .bond-gift-details-close:hover { background: var(--color-surface-hover); }
-.bond-gift-details-close:focus-visible, .bond-gift-details-source:focus-visible { outline: 2px solid #4386b9; outline-offset: 2px; }
+.bond-gift-details-close:focus-visible, .bond-gift-details-source:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .bond-gift-details-body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: .8rem .9rem 1rem;
-  color: var(--color-foreground);
+  color: var(--color-text);
   font-size: .85rem;
   line-height: 1.45;
 }
@@ -56,7 +57,10 @@
   background: linear-gradient(var(--color-surface-subtle), var(--color-surface-subtle)) padding-box,
     linear-gradient(135deg, #e0a7ff, #9065de 55%, #635bc1) border-box;
 }
-.bond-gift-neutral { flex-shrink: 0; padding: .55rem .9rem; border-top: 1px solid var(--color-border); font-size: .8rem; font-weight: 600; }
-.bond-gift-details-body li[data-current] { outline: 2px solid #eeab3a; outline-offset: 1px; }
+.bond-gift-neutral { flex-shrink: 0; padding: .55rem .9rem; background: var(--color-surface-subtle); font-size: .8rem; font-weight: 600; }
+.bond-gift-details-body li[data-current] { position: relative; }
+.bond-current-mark { position: absolute; inset: auto 0 0 auto; display: grid; place-items: center; background: var(--color-text); color: var(--color-surface-card); border-radius: .35rem 0 0 0; width: 1rem; height: 1rem; }
 .bond-gift-details-body li img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .bond-gift-details-body li img[data-fallback] { object-fit: cover; object-position: center 28%; }
+
+@media (forced-colors: active) { .bond-gift-details { border: 1px solid CanvasText; } }

@@ -164,7 +164,7 @@ function ReadOnlyDiscSkillBubble({
         } ${disc.name}`}
         title={kind === 'main' ? 'Show Melody & Harmony skills' : 'Show starting notes'}
         className={cn(
-          'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+          'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
           open
             ? 'border-border bg-surface-elevated text-slate-900 dark:text-white'
             : 'border-border bg-surface-card text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white hover:border-slate-400'
@@ -379,7 +379,7 @@ function ReadOnlyDiscTile({ disc, badges, bubble, leftMeta }: ReadOnlyDiscTilePr
       <Link
         href={discHref}
         aria-label={`View ${disc.name} disc page`}
-        className="relative size-20 sm:size-24 shrink-0 overflow-hidden rounded-md border border-border bg-base focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        className="relative size-20 sm:size-24 shrink-0 overflow-hidden rounded-md border border-border bg-base focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
         <img
           src={getDiscOutfitIconUrl(disc.id, 'full')}
@@ -405,7 +405,7 @@ function ReadOnlyDiscTile({ disc, badges, bubble, leftMeta }: ReadOnlyDiscTilePr
         <div className="flex items-start justify-between gap-1.5">
           <Link
             href={discHref}
-            className="line-clamp-2 text-left text-xs font-bold leading-tight text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="line-clamp-2 text-left text-xs font-bold leading-tight text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             title={disc.name}
           >
             {disc.name}
@@ -732,7 +732,7 @@ export function BuildDetailClient({
       <div>
         <Link
           href={isLocal ? '/builds?tab=saved' : '/builds'}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-white/75 hover:text-slate-900 dark:hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>{isLocal ? 'My Saved Builds' : 'Community Builds'}</span>
@@ -740,7 +740,7 @@ export function BuildDetailClient({
       </div>
 
       {/* Two-Tier Editorial Header Card */}
-      <header className="game-card celestial-card p-4 sm:p-5 space-y-3.5">
+      <header className="kit-panel space-y-4 p-4 sm:p-6">
         {/* Top Row: Eyebrow + Title on left, Action Buttons on right */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="space-y-1.5 min-w-0">
@@ -812,7 +812,7 @@ export function BuildDetailClient({
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <Link
               href={`/builder/advanced?${buildQuery ?? 'community=' + encodeURIComponent(preset.id)}`}
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 border border-amber-600 text-xs font-bold text-slate-950 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               Open in Builder
             </Link>
@@ -820,7 +820,7 @@ export function BuildDetailClient({
             <button
               type="button"
               onClick={handleSaveCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {savedLocal ? (
                 <>
@@ -834,7 +834,7 @@ export function BuildDetailClient({
 
             <Link
               href={`/damage?${buildQuery ?? 'preset=' + encodeURIComponent(preset.id)}`}
-              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               Open in Damage Calc
             </Link>
@@ -843,7 +843,7 @@ export function BuildDetailClient({
               <button
                 type="button"
                 onClick={() => handleCopy(preset.inGameCode!, 'ingame')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 {copied && copiedKind === 'ingame' ? (
                   <>
@@ -861,7 +861,7 @@ export function BuildDetailClient({
                 type="button"
                 onClick={() => handleCopy(preset.advCode, 'advanced')}
                 title="Copy Advanced Builder code"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-card hover:bg-surface-hover text-xs font-semibold text-slate-700 dark:text-white/90 transition-colors cursor-pointer press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 {copied && copiedKind === 'advanced' ? (
                   <>
@@ -922,7 +922,7 @@ export function BuildDetailClient({
                       href={primarySource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 truncate"
+                      className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-focus truncate"
                     >
                       <span className="truncate">{primarySource.author}</span>
                       <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
@@ -962,7 +962,7 @@ export function BuildDetailClient({
           role="tablist"
           aria-label="Build views"
           onKeyDown={handleDetailTabKeyDown}
-          className="inline-flex items-center gap-1 p-1 rounded-xl border border-border bg-surface-card"
+          className="kit-well inline-flex max-w-full flex-wrap items-center gap-1 p-1"
         >
           {detailTabs.map(({ id, label }) => {
             const isSelected = activeTab === id;
@@ -976,12 +976,7 @@ export function BuildDetailClient({
                 aria-controls={`build-panel-${id}`}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => selectTab(id)}
-                className={cn(
-                  'px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                  isSelected
-                    ? 'bg-amber-500 text-slate-950 font-bold'
-                    : 'text-slate-700 dark:text-white/80 hover:bg-surface-hover hover:text-slate-900 dark:hover:text-white'
-                )}
+                className="kit-choice text-xs"
               >
                 {label}
               </button>
@@ -1001,7 +996,7 @@ export function BuildDetailClient({
         {/* 1. Squad & Potentials — Advanced Preset Visualizer style */}
         <section
           id="squad"
-          className="isolate game-card celestial-card p-4 sm:p-5 space-y-4"
+          className="isolate kit-panel space-y-5 p-4 sm:p-6"
         >
           <div className="border-b border-border pb-2.5">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1025,7 +1020,7 @@ export function BuildDetailClient({
                       href={`/trekkers/${encodeURIComponent(char.name.EN)}`}
                       aria-label={`View ${char.name.EN} Trekker page`}
                       className={cn(
-                        'group relative isolate w-24 sm:w-28 aspect-[3.4/4.4] rounded-lg overflow-hidden bg-white select-none shrink-0 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
+                        'group relative isolate w-24 sm:w-28 aspect-[3.4/4.4] rounded-lg overflow-hidden bg-white select-none shrink-0 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                         isFiveStar
                           ? 'ring-[1.5px] ring-purple-300/70 shadow-sm'
                           : 'ring-[1.5px] ring-yellow-300/70 shadow-sm'
@@ -1192,7 +1187,7 @@ export function BuildDetailClient({
                                   );
                                 }}
                                 className={cn(
-                                  'relative block w-[82px] sm:w-[96px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white transition-transform hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400',
+                                  'relative block w-[82px] sm:w-[96px] aspect-[87/107] shrink-0 cursor-pointer select-none bg-white transition-transform hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus',
                                   isPinnedThis && 'ring-2 ring-inset ring-amber-400'
                                 )}
                               >
@@ -1244,7 +1239,7 @@ export function BuildDetailClient({
         {/* 2. Runic Discs — Advanced Preset Visualizer 2-column grid */}
         <section
           id="discs"
-          className="game-card celestial-card p-4 sm:p-5 space-y-4"
+          className="kit-panel space-y-5 p-4 sm:p-6"
         >
           <div className="border-b border-border pb-2.5">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1431,7 +1426,7 @@ export function BuildDetailClient({
           className={cn(activeTab === 'notes' ? 'space-y-4' : 'hidden')}
         >
           {preset.potentialNote && (
-            <section className="game-card celestial-card p-4 text-xs sm:text-sm text-slate-700 dark:text-white/85 leading-relaxed">
+            <section className="kit-panel p-4 text-sm leading-relaxed text-text">
               <span className="font-bold text-slate-900 dark:text-white">Potential Priority: </span>
               {preset.potentialNote}
             </section>
@@ -1446,7 +1441,7 @@ export function BuildDetailClient({
             )}
           >
             {preset.rotation.length > 0 && (
-              <section className="game-card celestial-card p-4 sm:p-5 space-y-3">
+              <section className="kit-panel space-y-3 p-4 sm:p-6">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   Author Notes
                 </h2>
@@ -1461,7 +1456,7 @@ export function BuildDetailClient({
             )}
 
             {(preset.substitutions.length > 0 || externalSources.length > 0 || preset.isStale) && (
-              <section className="game-card celestial-card p-4 sm:p-5 space-y-4">
+              <section className="kit-panel space-y-5 p-4 sm:p-6">
                 {preset.substitutions.length > 0 && (
                   <div className="space-y-2.5">
                     <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1518,7 +1513,7 @@ export function BuildDetailClient({
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-surface-subtle hover:bg-surface-hover text-xs font-semibold text-sky-700 dark:text-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                         >
                           <span>
                             {src.label} ({src.author})

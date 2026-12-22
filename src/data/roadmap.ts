@@ -1,6 +1,7 @@
 export type RoadmapCategoryKey =
   | 'banners'
   | 'bossBlitz'
+  | 'playableEvents'
   | 'events'
   | 'mainStory'
   | 'cataclysm';
@@ -29,11 +30,18 @@ export const ROADMAP_CATEGORIES: RoadmapCategoryConfig[] = [
     description: 'Score-attack dual boss trials (Auth Lv. 21) against infinite HP pools to claim up to 10 stars and Stellanite Dust',
   },
   {
-    key: 'events',
-    label: 'Limited-Time Events',
+    key: 'playableEvents',
+    label: 'Playable Events',
     dotColor: 'bg-violet-400 shadow-violet-400/50',
-    badgeBg: 'bg-violet-600 text-slate-900 border-violet-500',
-    description: 'Themed story events, anniversary festivals, double drop campaigns, and seasonal galas',
+    badgeBg: 'bg-violet-600 text-white border-violet-500',
+    description: 'Limited-time story stages, challenges, raids, and minigames',
+  },
+  {
+    key: 'events',
+    label: 'Other Events',
+    dotColor: 'bg-emerald-400 shadow-emerald-400/50',
+    badgeBg: 'bg-emerald-700 text-white border-emerald-600',
+    description: 'Login rewards, rerun missions, drop bonuses, and reward exchanges',
   },
   {
     key: 'mainStory',
@@ -61,6 +69,7 @@ export interface RoadmapItem {
   badge?: string;    // e.g. "LIMITED", "FESTIVAL", "DEBUT UP", "RATE UP"
   colorTheme: 'purple' | 'amber' | 'blue' | 'rose' | 'emerald' | 'orange' | 'indigo';
   shopFor?: string;
+  headlineEvent?: true; // Main festival/story bar, above its simultaneous side activities.
   characterId?: number;
   characterName?: string;
   element?: 'Ignis' | 'Aqua' | 'Terra' | 'Ventus' | 'Umbra' | 'Lux';
@@ -829,7 +838,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-ghost-ship-oct25',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Daring Adventure! The Ghost Ship Haunts the Deep',
     subtitle: 'Phantom Fleet Exploration & Event Exchange Shop',
     startDate: '2025-10-27T13:00:00-07:00',
@@ -842,7 +852,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-guild-sweet-guild-nov25',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Guild Sweet Guild',
     subtitle: 'Main Story Chapter 3 Update & Cookie Workshop',
     startDate: '2025-11-17T13:00:00-07:00',
@@ -868,7 +879,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-beyond-the-dream-dec25',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Beyond the Dream',
     subtitle: 'Main Story Chapter 4 Update & Nazuka Debut',
     startDate: '2025-12-08T13:00:00-07:00',
@@ -881,7 +893,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-winter-gala-dec25',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Radiant Messenger, Holy Night Spirit',
     subtitle: 'Snowish Festival Gift Delivery & Festive Wishes',
     startDate: '2025-12-22T13:00:00-07:00',
@@ -894,7 +907,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-miracle-flicker-jan26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Miracle of a Flicker',
     subtitle: 'Major Version Update & Chapter 6 Celebration',
     startDate: '2026-01-12T13:00:00-07:00',
@@ -907,7 +921,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-spring-festival-feb26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Crackling Hint of Spring',
     subtitle: 'Cangwu Springseek Celebration & The Nian Beast',
     startDate: '2026-02-02T13:00:00-07:00',
@@ -920,7 +935,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-winter-requiem-feb26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Winter Requiem and the Trigger of Dawn',
     subtitle: 'Glacial Ruins Investigation & The Girl in White',
     startDate: '2026-02-23T13:00:00-07:00',
@@ -933,7 +949,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-to-my-dearest-you-mar26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'To My Dearest You',
     subtitle: 'Port Bellin Mail Crisis & The Gale Owl Hunt',
     startDate: '2026-03-16T13:00:00-07:00',
@@ -946,7 +963,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-solitary-waltz-apr26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: "Solitary Waltz in Night's Embrace",
     subtitle: 'Version 1.9 Flagship Themed Event',
     startDate: '2026-04-15T13:00:00-07:00',
@@ -959,7 +977,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-framing-feelings-may26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Framing the Feelings Unseen',
     subtitle: 'Version 1.10 Bunny Stickers Exchange Event',
     startDate: '2026-05-13T13:00:00-07:00',
@@ -972,7 +991,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-neo-rhapsody-jun26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Heartbeat! Neo-Inspired Rhapsody',
     subtitle: 'Version 1.11 Musical Showcase & Spare Parts Exchange',
     startDate: '2026-06-01T13:00:00-07:00',
@@ -985,7 +1005,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-sandstorm-gunfire-jun26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'A Sandstorm of Gunfire',
     subtitle: 'Version 1.12 Desert Showdown & Dark Magic Bullet',
     startDate: '2026-06-29T13:00:00-07:00',
@@ -998,7 +1019,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-summer-splash-jul26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Sunlit Breeze, Azure Seas, Checking In for A Cozy Summer~',
     subtitle: 'Summer Resort Getaway & Suntide Willow',
     startDate: '2026-07-20T13:00:00-07:00',
@@ -1011,7 +1033,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-surfing-splash-aug26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Surfing Splash: A Sparkling Holiday Adventure!',
     subtitle: 'High-Speed Surf Trials & Glopo Duke Showdown',
     startDate: '2026-08-17T13:00:00-07:00',
@@ -1024,7 +1047,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-training-handbook-sep26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Go, My Lady! Training Handbook Plus!',
     subtitle: 'Version 1.15 Eleanor Showdown Decree Challenge',
     startDate: '2026-09-07T13:00:00-07:00',
@@ -1037,7 +1061,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-summit-show-sep26',
-    category: 'events',
+    category: 'playableEvents',
     title: 'Summit Show',
     subtitle: 'Lilibea Stream Tournament & Peak Hype Challenge',
     startDate: '2026-09-28T13:00:00-07:00',
@@ -1050,7 +1074,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-reunion-dawn-oct26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: "Wholeness at Reunion's Dawn",
     subtitle: '1st Anniversary Core Celebration & Steam Launch',
     startDate: '2026-10-19T13:00:00-07:00',
@@ -1063,7 +1088,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-bouncing-bumper-s4-nov26',
-    category: 'events',
+    category: 'playableEvents',
     title: 'Bouncing Bumper Bash',
     subtitle: 'Monolith Arcade Mini-Game (Season 4)',
     startDate: '2026-11-02T21:00:00-07:00',
@@ -1089,7 +1114,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-map-uncharted-nov26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Map the Uncharted With Pen in Hand',
     subtitle: 'Version 2.1 Sunken Sea Expedition & Cooling Supply Station',
     startDate: '2026-11-12T21:00:00-07:00',
@@ -1102,7 +1128,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-joint-drill-s8-nov26',
-    category: 'events',
+    category: 'playableEvents',
     title: 'A Finale Echoing (Joint Drill S8)',
     subtitle: 'Multi-Squad Boss Challenge • Opera Ghost: Rovina',
     startDate: '2026-11-25T21:00:00-07:00',
@@ -1128,7 +1154,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-riot-of-blooms-dec26',
-    category: 'events',
+    category: 'playableEvents',
+    headlineEvent: true,
     title: 'Sweetness Brewing, Rich as Wine',
     subtitle: 'Playable event, story & Lucky Treasure Shovel',
     startDate: '2026-12-03T21:00:00-07:00',
@@ -1155,7 +1182,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   {
     // ss-data EN TraceHuntControl[7] + siege[5009,5010,5011].
     id: 'event-shadow-siege-s7-dec26',
-    category: 'events',
+    category: 'playableEvents',
     title: 'Operation: Shadow Siege (Beta)',
     subtitle: 'Whirling Thunder Claw, Fluffy Knight of Order, Blazing Space Walker',
     startDate: '2026-11-30T13:00:00-07:00',
@@ -1180,7 +1207,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'event-summit-gala-tour-s1-dec26',
-    category: 'events',
+    category: 'playableEvents',
     title: 'Summit Gala Tour (Season 1)',
     subtitle: 'Version 2.2 Seasonal Challenge Tour',
     startDate: '2026-12-17T21:00:00-07:00',
@@ -1222,7 +1249,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // EN TraceHuntControl[8], joined to processed siege boss IDs.
   {
     id: 'event-shadow-siege-s8-jan27',
-    category: 'events',
+    category: 'playableEvents',
     title: 'Operation: Shadow Siege (Beta)',
     subtitle: 'Gale Owl, Ablaze Hunter, Oppressor of Torrents',
     startDate: '2027-01-01T04:00:00+08:00',
@@ -1235,7 +1262,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // Track playable cutoffs instead of leaving completed mini-games active until their shops expire.
   {
     id: "event-snowy-night-duel-dec26",
-    category: "events",
+    category: "playableEvents",
+    headlineEvent: true,
     title: "Snowy Night Duel: Suspect X on the Enchanted Stage",
     subtitle: "Playable event, story & festival stages",
     startDate: "2026-12-21T21:00:00-07:00",
@@ -1258,7 +1286,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: "event-cookie-house-dec26",
-    category: "events",
+    category: "playableEvents",
     title: "Cozy Cookie House",
     subtitle: "Snowish Festival baking mini-game",
     startDate: "2026-12-21T21:00:00-07:00",
@@ -1269,7 +1297,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: "event-summit-show-dec26",
-    category: "events",
+    category: "playableEvents",
     title: "Summit Show",
     subtitle: "Trekker illusion challenges",
     startDate: "2026-12-21T21:00:00-07:00",
@@ -1280,7 +1308,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: "event-fatebound-deck-dec26",
-    category: "events",
+    category: "playableEvents",
     title: "Fatebound Stellar Deck",
     subtitle: "Card-matching mini-game",
     startDate: "2026-12-21T21:00:00-07:00",
@@ -1346,7 +1374,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: "event-finale-echoing-s9-jan27",
-    category: "events",
+    category: "playableEvents",
     title: "A Finale Echoing (Joint Drill S9)",
     subtitle: "Joint Drill combat period",
     startDate: "2027-01-04T21:00:00-07:00",

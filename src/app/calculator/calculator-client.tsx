@@ -124,26 +124,26 @@ export function CalculatorClient() {
   return (
     <div className="resource-calculator mx-auto flex w-full max-w-7xl flex-col gap-3.5 px-3.5 pt-4 sm:px-6 sm:pt-6 lg:gap-5">
       <header>
-        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
           Resource Calculator
         </h1>
-        <p className="mt-1 max-w-2xl text-xs text-slate-600 sm:text-sm">
+        <p className="mt-1 max-w-2xl text-xs text-text-muted sm:text-sm">
           Plan Dorra and materials for breakthroughs and skill upgrades.<span className="lg:hidden"> Excludes leveling EXP and ordinary level-up costs.</span>
         </p>
       </header>
       <div className="resource-workspace grid min-w-0 items-start gap-3 lg:gap-4">
         <section data-resource-plan aria-label="Upgrade plan" className="resource-config grid min-w-0 gap-3">
           <div className="resource-setup">
-            <section aria-label="Selected Trekker" className="resource-trekker min-w-0 rounded-xl border border-border bg-surface-card p-2.5">
+            <section aria-label="Selected Trekker" className="resource-trekker kit-panel min-w-0 p-3">
               <div className="resource-portrait-frame">
                 <TrekkerPortraitButton selectedId={selectedCharId} onClick={() => setPickerOpen(true)} className="resource-trekker-portrait" />
               </div>
               <div className="resource-trekker-info min-w-0">
-                <h2 className="resource-trekker-name min-w-0 break-words text-base font-bold text-slate-900">{trekkerName}</h2>
+                <h2 className="resource-trekker-name min-w-0 break-words text-base font-bold text-text">{trekkerName}</h2>
                 <button
                   type="button"
                   onClick={() => setPickerOpen(true)}
-                  className="resource-switch-trekker mt-1.5 min-h-9 rounded-lg border border-border bg-surface-subtle px-2.5 text-xs font-semibold text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="resource-switch-trekker kit-action kit-action-quiet mt-1.5 text-xs"
                 >Switch Trekker</button>
               </div>
             </section>
@@ -155,14 +155,14 @@ export function CalculatorClient() {
           <SkillsMatrix skills={skills} character={activeChar} onChange={handleSkillChange} onBulkSet={handleBulkSkillSet} onReset={handleResetSkills} />
         </section>
 
-        <aside aria-label="Materials bill" className="hidden min-w-0 lg:sticky lg:top-14 lg:block">
+        <aside aria-label="Materials bill" className="hidden min-w-0 lg:sticky lg:top-16 lg:block">
           <MaterialsBill {...billProps} variant="desktop" />
         </aside>
       </div>
 
-      <section aria-label="Plan cost summary" className="resource-dorra-dock fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-card px-3.5 pt-2 shadow-md lg:hidden">
+      <section aria-label="Plan cost summary" className="resource-dorra-dock fixed inset-x-0 bottom-0 z-40 bg-surface-elevated px-3.5 pt-2 lg:hidden">
         <div className="mx-auto grid max-w-lg grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-text-muted">
             Total Dorra <strong className="ml-1 text-sm font-bold text-foreground tabular-nums">{format(tally.dorra)}</strong>
           </p>
           <button
@@ -172,15 +172,15 @@ export function CalculatorClient() {
             aria-expanded={isMobileDrawerOpen}
             aria-controls={isMobileDrawerOpen ? 'resource-bill-drawer' : undefined}
             onClick={() => setIsMobileDrawerOpen(true)}
-            className="row-span-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-amber-500 px-2.5 text-xs font-bold !text-[#1c1508] hover:bg-amber-400 focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="kit-action kit-action-primary row-span-2 min-h-11 gap-1.5 px-3 text-xs"
           >
             <FileText className="size-3.5" aria-hidden="true" />
             View Bill ({tally.allMaterials.length})
           </button>
-          <p className="flex flex-wrap gap-x-2 text-[11px] text-slate-600 tabular-nums">
+          <p className="flex flex-wrap gap-x-2 text-[11px] text-text-muted tabular-nums">
             <span>Breakthroughs {format(tally.breakthroughDorra)}</span><span>Skills {format(tally.skillDorra)}</span>
           </p>
-          <p className="col-span-2 text-[11px] text-slate-600">
+          <p className="col-span-2 text-[11px] text-text-muted">
             {activeSkillTargets.length ? `Skill targets: ${activeSkillTargets.join(' · ')}` : 'No skill upgrades planned'}
           </p>
         </div>
@@ -200,14 +200,14 @@ export function CalculatorClient() {
             if (event.clientY < bounds.top || event.clientY > bounds.bottom || event.clientX < bounds.left || event.clientX > bounds.right) closeDrawer();
           }}
         >
-          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-surface-card px-4 py-2">
+          <header className="flex shrink-0 items-center justify-between gap-3 bg-surface-subtle px-4 py-2">
             <h2 id="resource-bill-drawer-title" className="text-sm font-bold">Materials Bill</h2>
             <button
               ref={drawerCloseRef}
               type="button"
               aria-label="Close bill drawer"
               onClick={closeDrawer}
-              className="grid size-9 place-items-center rounded-lg border border-border text-foreground hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="kit-action kit-action-quiet size-11"
             ><X className="size-4" aria-hidden="true" /></button>
           </header>
           <div className="resource-bill-scroll min-h-0 overflow-y-auto overscroll-contain px-3 pt-3">

@@ -78,13 +78,13 @@ export function ResetTimer() {
   return (
     <section
       aria-label="Server reset countdowns"
-      className="flex min-w-0 flex-col justify-center border-t border-border px-3 py-1.5 sm:gap-1 sm:border-l sm:border-t-0 sm:px-4 sm:py-2.5"
+      className="home-timers"
     >
-      <dl className="grid grid-cols-2 gap-4">
+      <dl className="grid grid-cols-2 gap-4 sm:gap-6">
         <TimerReading label="Daily reset" countdown={timerState?.daily} />
         <TimerReading label="Weekly reset" countdown={timerState?.weekly} />
       </dl>
-      <p className="text-xs leading-5 text-slate-600">
+      <p className="text-xs leading-5 text-text-muted">
         {timerState ? `Resets at ${timerState.localResetText} local` : 'Resets at 20:00 UTC'}
       </p>
     </section>
@@ -97,8 +97,8 @@ function TimerReading({ label, countdown }: { label: string; countdown?: Countdo
 
   return (
     <div>
-      <dt className="text-xs font-medium leading-5 text-slate-600">{label}</dt>
-      <dd className="text-base font-semibold leading-6 whitespace-nowrap tabular-nums xl:text-lg">
+      <dt className="text-xs font-medium leading-5 text-text-muted">{label}</dt>
+      <dd className="text-[1rem] text-text font-semibold leading-6 whitespace-nowrap tabular-nums xl:text-lg">
         {countdown ? (
           <time dateTime={`P${days}DT${hours}H${minutes}M${seconds}S`}>
             {days > 0 ? `${days}d ` : ''}{clock}
