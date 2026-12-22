@@ -1347,7 +1347,8 @@
     "char": [
       "Nazuka",
       "Fuyuka",
-      "Nazuna"
+      "Nazuna",
+      "Kaede"
     ],
     "mainSkill": {
       "id": 3002,
@@ -6215,7 +6216,9 @@
       "Skills",
       "Shield"
     ],
-    "char": [],
+    "char": [
+      "Leafia"
+    ],
     "mainSkill": {
       "id": 4013,
       "name": "Voyage Blueprint",
@@ -6370,7 +6373,8 @@
     "char": [
       "Nazuka",
       "Fuyuka",
-      "Nazuna"
+      "Nazuna",
+      "Kaede"
     ],
     "mainSkill": {
       "id": 4014,
@@ -7452,7 +7456,10 @@
       "DMG RES"
     ],
     "char": [
-      "Fuyuka"
+      "Nazuka",
+      "Fuyuka",
+      "Nazuna",
+      "Kaede"
     ],
     "mainSkill": {
       "id": 4021,
@@ -8080,8 +8087,8 @@
     "secondarySkill1": {
       "id": 40261,
       "name": "Splashing Moves",
-      "desc": "After the main Aqua Trekker deals DMG {1} times in total, increases Aqua squadmates' ATK by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s.",
-      "params": "20,14%,10,15/20,28%,10,15/20,42%,10,15/20,56%,10,15/20,70%,10,15",
+      "desc": "After the Main Trekker deals DMG {1} times in total, increases Aqua squadmates' ATK by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s.",
+      "params": "20,14%,10,10/20,28%,10,10/20,42%,10,10/20,56%,10,10/20,70%,10,10",
       "requirements": [
         {
           "Melody of Pummel": 10,
@@ -13834,7 +13841,7 @@
       "nameKR": "파도를 가르며",
       "desc": "When a Support Trekker deals Auto Attack DMG, they gain 1 stack of Voyage: increases Terra Auto Attack DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to 5 times.\u000bTerra Main Trekkers deal <color=#ec6d21>{3}</color> more Skill DMG to targets inflicted with Calibration.",
       "descCN": "援护角色造成普攻伤害时，自身获得1层「巡途」：地系普攻伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加5层。\u000b地系主控角色对附带「定标」的目标造成的技能伤害提升<color=#ec6d21>{3}</color>。",
-      "descJP": "支援巡遊者が通常攻撃ダメージを与えた時、自身に活路を1付与する。活路：{2}秒間、地属性の通常攻撃ダメージが<color=#ec6d21>{1}</color>増加する。この効果は最大5回まで重複できる。\u000b地属性の主力巡遊者は標定点の付いた敵に与えるスキルダメージが<color=#ec6d21>{3}</color>増加する。",
+      "descJP": "支援巡遊者が通常攻撃でダメージを与えた時、自身に活路を1付与する。活路：{2}秒間、地属性の通常攻撃ダメージが<color=#ec6d21>{1}</color>増加する。この効果は最大5回まで重複できる。\u000b地属性の主力巡遊者は標定点の付いた敵に与えるスキルダメージが<color=#ec6d21>{3}</color>増加する。",
       "descKR": "지원 캐릭터가 일반 공격 피해를 입히면, 자신이 「순항」을 1스택 획득해, 땅 속성 일반 공격 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 5스택 중첩된다. \u000b땅 속성 메인 캐릭터가 「표식 지정」을 보유한 목표에게 입히는 스킬 피해가 <color=#ec6d21>{3}</color> 증가한다.",
       "effectType": [
         "ELEMENTTYPE_:(Terra) Auto Attack DMG"
@@ -14317,7 +14324,7 @@
   },
   "214071": {
     "id": 214071,
-    "name": "Welcome Back",
+    "name": "Welcome Home",
     "star": 5,
     "element": "Ignis",
     "tag": [
@@ -14496,6 +14503,1515 @@
       "lv90": {
         "ATK": 883,
         "Ignis DMG": "12%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214025": {
+    "id": 214025,
+    "name": "Right On Your Heels",
+    "star": 5,
+    "element": "Lux",
+    "tag": [
+      "Element",
+      "Shield",
+      "Auto Attack"
+    ],
+    "char": [
+      "Tilia",
+      "Minova"
+    ],
+    "mainSkill": {
+      "id": 4025,
+      "name": "Right On Your Heels",
+      "nameCN": "就在你身后",
+      "nameJP": "スリップストリーム",
+      "nameKR": "너의 뒤에서",
+      "desc": "Increases the squad's Lux DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Lux Trekker deals DMG, the Lux Main Trekker gains Scorching Sun: increases Lux DMG by {2} for {3}s.\u000bAfter the battle begins, the Lux Main Trekker gains a shield equal to {4} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队光系伤害提升<color=#ec6d21>{1}</color>。\u000b任意光系角色造成伤害时，光系主控角色获得「骄阳」：光系伤害提升{2}，持续{3}秒。\u000b战斗开始后，光系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の光属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の光属性巡遊者がダメージを与えた時、光属性の主力巡遊者は陽光のきらめきを獲得し、{3}秒間、光属性ダメージが{2}増加する。\u000b戦闘開始時に加え、その後20秒ごとに、光属性の主力巡遊者は10秒間持続する、基礎最大HPの{4}分のシールドを獲得する。",
+      "descKR": "팀 전체의 빛 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b빛 속성 캐릭터가 피해를 입히면, 빛 속성 메인 캐릭터가 「뜨거운 태양」을 획득해 빛 속성 피해가 {2} 증가한다. {3}초간 지속된다. \u000b전투 시작 후 빛 속성 메인 캐릭터가 기본 최대 HP {4}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Lux DMG (base)",
+        "ADDBUFF:Lux DMG",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214025_Buff"
+      ],
+      "params": "10%,5%,5,8%/12%,5%,5,8%/14%,5%,5,8%/16%,5%,5,8%/18%,5%,5,8%/20%,5%,5,8%",
+      "icon": "DiscSkill_214025",
+      "iconBg": "db_DiscSkill_3"
+    },
+    "secondarySkill1": {
+      "id": 40251,
+      "name": "Clear Sky",
+      "nameCN": "万里天晴",
+      "nameJP": "果てなき晴天",
+      "nameKR": "쾌청한 하늘",
+      "desc": "If the Main Trekker is inflicted with Scorching Sun, increases Lux squadmates' Auto Attack DMG to elite or higher-tier targets by <color=#ec6d21>{1}</color>.",
+      "descCN": "如果主控角色附带「骄阳」，队伍中光系角色对精英及以上目标造成普攻伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "主力巡遊者に陽光のきらめきが付与されている場合、チーム内の光属性巡遊者はエリート以上の敵に与える通常攻撃ダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "메인 캐릭터가 「뜨거운 태양」을 보유한 경우, 팀 내 빛 속성 캐릭터가 정예 이상 목표에게 입히는 일반 공격 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Auto Attack DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "6%/12%/18%/24%/30%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Focus": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Focus": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Focus": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Focus": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Focus": 70
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_3"
+    },
+    "secondarySkill2": {
+      "id": 40252,
+      "name": "Radiance",
+      "nameCN": "熠熠生辉",
+      "nameJP": "光輝燦然",
+      "nameKR": "눈부신 빛",
+      "desc": "When a Lux Support Trekker casts a skill or Ultimate, increases the squad's Lux DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "光系援护角色每次施放技能或绝招时，全队光系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "光属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の光属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "빛 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 빛 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Lux DMG",
+        "Lux DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Burst": 15,
+          "Melody of Skill": 15,
+          "Melody of Lux": 15
+        },
+        {
+          "Melody of Burst": 30,
+          "Melody of Skill": 30,
+          "Melody of Lux": 30
+        },
+        {
+          "Melody of Burst": 45,
+          "Melody of Skill": 45,
+          "Melody of Lux": 45
+        },
+        {
+          "Melody of Burst": 60,
+          "Melody of Skill": 60,
+          "Melody of Lux": 60
+        },
+        {
+          "Melody of Burst": 75,
+          "Melody of Skill": 75,
+          "Melody of Lux": 75
+        }
+      ],
+      "icon": "DiscSkill_14",
+      "iconBg": "db_DiscSkill_3"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Lux": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Lux": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Lux": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Lux": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Lux": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Lux": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Lux": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Lux": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Lux": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Lux Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Lux Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Lux Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214034": {
+    "id": 214034,
+    "name": "The Audience",
+    "star": 5,
+    "element": "Umbra",
+    "tag": [
+      "Element",
+      "ATK",
+      "Shield"
+    ],
+    "char": [
+      "Caramel"
+    ],
+    "mainSkill": {
+      "id": 4034,
+      "name": "The Audience",
+      "nameCN": "观众",
+      "nameJP": "熱狂的ステージ",
+      "nameKR": "관중",
+      "desc": "Increases the squad's Umbra DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Umbra Trekker deals DMG, the Umbra Main Trekker gains Haunting Note: increases ATK by {2} for {3}s.\u000bAfter the battle begins, the Umbra Main Trekker gains a shield equal to {4} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队暗系伤害提升<color=#ec6d21>{1}</color>。\u000b任意暗系角色造成伤害时，暗系主控角色获得「靡音」：攻击力提升{2}，持续{3}秒。\u000b战斗开始后，暗系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の闇属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の闇属性巡遊者がダメージを与えた時、闇属性の主力巡遊者は魅惑の調べを獲得し、{3}秒間、攻撃力が{2}上昇する。\u000b戦闘開始時に加え、その後20秒ごとに、闇属性の主力巡遊者は10秒間持続する、基礎最大HPの{4}分のシールドを獲得する。",
+      "descKR": "팀 전체의 어둠 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b어둠 속성 캐릭터가 피해를 입히면, 어둠 속성 메인 캐릭터가 「매혹의 선율」을 획득해 공격력이 {2} 증가한다. {3}초간 지속된다. \u000b전투 시작 후 어둠 속성 메인 캐릭터가 기본 최대 HP {4}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Umbra DMG (base)",
+        "ADDBUFF:ATK",
+        "ATK (%)",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214034_Buff"
+      ],
+      "params": "10%,5%,5,8%/12%,5%,5,8%/14%,5%,5,8%/16%,5%,5,8%/18%,5%,5,8%/20%,5%,5,8%",
+      "icon": "DiscSkill_214034",
+      "iconBg": "db_DiscSkill_6"
+    },
+    "secondarySkill1": {
+      "id": 40341,
+      "name": "Haunting Melody",
+      "nameCN": "幽夜迷音",
+      "nameJP": "闇夜のレクイエム",
+      "nameKR": "깊은 밤의 몽환곡",
+      "desc": "If the Main Trekker is inflicted with Haunting Note, increases Umbra squadmates' Ultimate DMG to elite or higher-tier targets by <color=#ec6d21>{1}</color>.",
+      "descCN": "如果主控角色附带「靡音」，队伍中暗系角色对精英及以上目标造成绝招伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "主力巡遊者に魅惑の調べが付与されている場合、チーム内の闇属性巡遊者はエリート以上の敵に与える必殺技ダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "메인 캐릭터가 「매혹의 선율」을 보유한 경우, 팀 내 어둠 속성 캐릭터가 정예 이상 목표에게 입히는 필살기 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Ultimate DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "15%/30%/45%/60%/75%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Ultimate": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Ultimate": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Ultimate": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Ultimate": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Ultimate": 70
+        }
+      ],
+      "icon": "DiscSkill_1",
+      "iconBg": "db_DiscSkill_6"
+    },
+    "secondarySkill2": {
+      "id": 40342,
+      "name": "Lingering Echoes",
+      "nameCN": "余音绕梁",
+      "nameJP": "静寂の音色",
+      "nameKR": "귓가에 맴도는 여운",
+      "desc": "When an Umbra Support Trekker casts a skill or Ultimate, increases the squad's Umbra DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "暗系援护角色每次施放技能或绝招时，全队暗系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "闇属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の闇属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "어둠 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 어둠 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Umbra DMG",
+        "Umbra DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Burst": 15,
+          "Melody of Umbra": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Burst": 30,
+          "Melody of Umbra": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Burst": 45,
+          "Melody of Umbra": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Burst": 60,
+          "Melody of Umbra": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Burst": 75,
+          "Melody of Umbra": 75
+        }
+      ],
+      "icon": "DiscSkill_10",
+      "iconBg": "db_DiscSkill_6"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Umbra": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Umbra": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Umbra": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Umbra": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Umbra": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Umbra": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Umbra": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Umbra": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Umbra": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Umbra Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Umbra Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Umbra Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214035": {
+    "id": 214035,
+    "name": "The Maritime Hunt",
+    "star": 5,
+    "element": "Aqua",
+    "tag": [
+      "Element",
+      "VUL",
+      "Shield"
+    ],
+    "char": [
+      "Laru"
+    ],
+    "mainSkill": {
+      "id": 4035,
+      "name": "The Maritime Hunt",
+      "nameCN": "海猎时刻",
+      "nameJP": "海釣りの醍醐味",
+      "nameKR": "바다 사냥의 순간",
+      "desc": "Increases the squad's Aqua DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Aqua Trekker deals DMG, there is a {2} chance to inflict Fishing Season on the target: increases Aqua DMG Taken by {3} for {4}s.\u000bAfter the battle begins, the Aqua Main Trekker gains a shield equal to {5} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队水系伤害提升<color=#ec6d21>{1}</color>。\u000b任意水系角色造成伤害时，{2}概率对目标附加「渔汛」：受到水系伤害提升{3}，持续{4}秒。\u000b战斗开始后，水系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の水属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の水属性巡遊者がダメージを与えた時、{2}の確率で敵に釣り時を{4}秒間付与する。釣り時を付与された敵が受ける水属性ダメージが{3}増加する。\u000b戦闘開始時に加え、その後20秒ごとに、水属性の主力巡遊者は10秒間持続する、基礎最大HPの{5}分のシールドを獲得する。",
+      "descKR": "팀 전체의 물 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b물 속성 캐릭터가 피해를 입히면 {2} 확률로 「풍어의 계절」을 부여해 받는 물 속성 피해가 {3} 증가한다. {4}초간 지속된다. \u000b전투 시작 후 물 속성 메인 캐릭터가 기본 최대 HP {5}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Aqua DMG (base)",
+        "ADDBUFF:Aqua DMG Taken @ 35%",
+        "Aqua DMG Taken (base)",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_CommonBuff_DefenseDown"
+      ],
+      "params": "10%,35%,10%,5,8%/12%,35%,10%,5,8%/14%,35%,10%,5,8%/16%,35%,10%,5,8%/18%,35%,10%,5,8%/20%,35%,10%,5,8%",
+      "icon": "DiscSkill_214035",
+      "iconBg": "db_DiscSkill_5"
+    },
+    "secondarySkill1": {
+      "id": 40351,
+      "name": "Behemoth's Breach",
+      "nameCN": "巨兽破水",
+      "nameJP": "大海のヌシ",
+      "nameKR": "수면을 가르는 거수",
+      "desc": "Increases Aqua Trekkers' Skill DMG dealt to targets inflicted with Fishing Season by <color=#ec6d21>{1}</color>.",
+      "descCN": "队伍中水系角色对附带「渔汛」的目标造成技能伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "チーム内の水属性巡遊者が釣り時を付与された敵に与えるスキルダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "팀 내 물 속성 캐릭터가 「풍어의 계절」을 보유한 목표에게 입히는 스킬 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Skill DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "6%/12%/18%/24%/30%",
+      "requirements": [
+        {
+          "Melody of Pummel": 10,
+          "Melody of Skill": 10
+        },
+        {
+          "Melody of Pummel": 25,
+          "Melody of Skill": 25
+        },
+        {
+          "Melody of Pummel": 40,
+          "Melody of Skill": 40
+        },
+        {
+          "Melody of Pummel": 55,
+          "Melody of Skill": 55
+        },
+        {
+          "Melody of Pummel": 70,
+          "Melody of Skill": 70
+        }
+      ],
+      "icon": "DiscSkill_1",
+      "iconBg": "db_DiscSkill_5"
+    },
+    "secondarySkill2": {
+      "id": 40352,
+      "name": "Wave Chasing",
+      "nameCN": "逐浪而行",
+      "nameJP": "好機の波",
+      "nameKR": "파도를 따라서",
+      "desc": "When an Aqua Support Trekker casts a skill or Ultimate, increases the squad's Aqua DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "水系援护角色每次施放技能或绝招时，全队水系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "水属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の水属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "물 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 물 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Aqua DMG",
+        "Aqua DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Burst": 15,
+          "Melody of Aqua": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Burst": 30,
+          "Melody of Aqua": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Burst": 45,
+          "Melody of Aqua": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Burst": 60,
+          "Melody of Aqua": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Burst": 75,
+          "Melody of Aqua": 75
+        }
+      ],
+      "icon": "DiscSkill_12",
+      "iconBg": "db_DiscSkill_5"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Aqua": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Aqua": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Aqua": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Aqua": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Aqua": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Aqua": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Aqua": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Aqua": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Aqua": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Aqua Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Aqua Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Aqua Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214063": {
+    "id": 214063,
+    "name": "Exit to Summer",
+    "star": 5,
+    "element": "Ventus",
+    "tag": [
+      "Element",
+      "ATK",
+      "Shield"
+    ],
+    "char": [],
+    "mainSkill": {
+      "id": 4063,
+      "name": "Exit to Summer",
+      "nameCN": "回到夏日的出口",
+      "nameJP": "陽炎の向こう側",
+      "nameKR": "여름으로 돌아가는 출구",
+      "desc": "Increases the squad's Ventus DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Ventus Trekker deals DMG, the Ventus Main Trekker gains Zephyr: increases ATK by {2} for {3}s.\u000bAfter the battle begins, the Ventus Main Trekker gains a shield equal to {4} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队风系伤害提升<color=#ec6d21>{1}</color>。\u000b任意风系角色造成伤害时，风系主控角色获得「过隙之风」：攻击力提升{2}，持续{3}秒。\u000b战斗开始后，风系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の風属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の風属性巡遊者がダメージを与えた時、風属性の主力巡遊者は夏風の後押しを獲得し、{3}秒間、攻撃力が{2}上昇する。\u000b戦闘開始時に加え、その後20秒ごとに、風属性の主力巡遊者は10秒間持続する、基礎最大HPの{4}分のシールドを獲得する。",
+      "descKR": "팀 전체의 바람 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b바람 속성 캐릭터가 피해를 입히면, 바람 속성 메인 캐릭터가 「스쳐 가는 바람」을 획득해 공격력이 {2} 증가한다. {3}초간 지속된다. \u000b전투 시작 후 바람 속성 메인 캐릭터가 기본 최대 HP {4}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Ventus DMG (base)",
+        "ADDBUFF:ATK",
+        "ATK (%)",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214063_Buff"
+      ],
+      "params": "10%,5%,5,8%/12%,5%,5,8%/14%,5%,5,8%/16%,5%,5,8%/18%,5%,5,8%/20%,5%,5,8%",
+      "icon": "DiscSkill_214063",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill1": {
+      "id": 40631,
+      "name": "Zephyr's Passage",
+      "nameCN": "清风过隙",
+      "nameJP": "風の吹く先",
+      "nameKR": "틈새로 스치는 바람",
+      "desc": "If the Main Trekker has Zephyr, increases Ventus squadmates' Skill DMG dealt to elite or higher-tier targets by <color=#ec6d21>{1}</color>.",
+      "descCN": "如果主控角色附带「过隙之风」，队伍中风系角色对精英及以上目标造成技能伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "主力巡遊者に夏風の後押しが付与されている場合、チーム内の風属性巡遊者はエリート以上の敵に与えるスキルダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "메인 캐릭터가 「스쳐 가는 바람」을 보유한 경우, 팀 내 바람 속성 캐릭터가 정예 이상 목표에게 입히는 스킬 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Skill DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "6%/12%/18%/24%/30%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Skill": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Skill": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Skill": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Skill": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Skill": 70
+        }
+      ],
+      "icon": "DiscSkill_9",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill2": {
+      "id": 40632,
+      "name": "Zephyr's Dance",
+      "nameCN": "蝶翼乘风",
+      "nameJP": "風に舞う蝶",
+      "nameKR": "바람에 실린 날갯짓",
+      "desc": "When a Ventus Support Trekker casts a skill or Ultimate, increases the squad's Ventus DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "风系援护角色每次施放技能或绝招时，全队风系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "風属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の風属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "바람 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 바람 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Ventus DMG",
+        "Ventus DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Burst": 15,
+          "Melody of Ventus": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Burst": 30,
+          "Melody of Ventus": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Burst": 45,
+          "Melody of Ventus": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Burst": 60,
+          "Melody of Ventus": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Burst": 75,
+          "Melody of Ventus": 75
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Ventus": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Ventus": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Ventus": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Ventus": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Ventus": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Ventus": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Ventus": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Ventus": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Ventus": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Ventus Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Ventus Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Ventus Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214064": {
+    "id": 214064,
+    "name": "Apex of Darkness",
+    "star": 5,
+    "element": "Ignis",
+    "tag": [
+      "Element",
+      "VUL",
+      "Shield"
+    ],
+    "char": [
+      "Chaton",
+      "Noya",
+      "Iris",
+      "Amber"
+    ],
+    "mainSkill": {
+      "id": 4064,
+      "name": "Apex of Darkness",
+      "nameCN": "决战暗黑之巅",
+      "nameJP": "降臨せし漆黒",
+      "nameKR": "칠흑의 정상 결전",
+      "desc": "Increases the squad's Ignis DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Ignis Trekker deals DMG, there is a {2} chance to inflict Blackflame on the target: increases Ignis DMG Taken by {3} for {4}s.\u000bAfter the battle begins, the Ignis Main Trekker gains a shield equal to {5} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队火系伤害提升<color=#ec6d21>{1}</color>。\u000b任意火系角色造成伤害时，{2}概率对目标附加「黑炎」：受到火系伤害提升{3}，持续{4}秒。\u000b战斗开始后，火系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の火属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の火属性巡遊者がダメージを与えた時、{2}の確率で敵に黒炎を{4}秒間付与する。黒炎を付与された敵が受ける火属性ダメージが{3}増加する。\u000b戦闘開始時に加え、その後20秒ごとに、火属性の主力巡遊者は10秒間持続する、基礎最大HPの{5}分のシールドを獲得する。",
+      "descKR": "팀 전체의 불 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b불 속성 캐릭터가 피해를 입히면 {2} 확률로 「검은 불꽃」을 부여해 받는 불 속성 피해가 {3} 증가한다. {4}초간 지속된다. \u000b전투 시작 후 불 속성 메인 캐릭터가 기본 최대 HP {5}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Ignis DMG (base)",
+        "ADDBUFF:Ignis DMG Taken @ 35%",
+        "Ignis DMG Taken (base)",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_CommonBuff_DefenseDown"
+      ],
+      "params": "10%,35%,10%,5,8%/12%,35%,10%,5,8%/14%,35%,10%,5,8%/16%,35%,10%,5,8%/18%,35%,10%,5,8%/20%,35%,10%,5,8%",
+      "icon": "DiscSkill_214064",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill1": {
+      "id": 40641,
+      "name": "Ebon Inferno",
+      "nameCN": "漆黑烈炎",
+      "nameJP": "漆黒の烈焔",
+      "nameKR": "칠흑의 열화",
+      "desc": "Increases Ignis Trekkers' Skill DMG dealt to targets inflicted with Blackflame by <color=#ec6d21>{1}</color>.",
+      "descCN": "队伍中火系角色对附带「黑炎」的目标造成技能伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "チーム内の火属性巡遊者が黒炎を付与された敵に与えるスキルダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "팀 내 불 속성 캐릭터가 「검은 불꽃」을 보유한 목표에게 입히는 스킬 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Skill DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "6%/12%/18%/24%/30%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Skill": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Skill": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Skill": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Skill": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Skill": 70
+        }
+      ],
+      "icon": "DiscSkill_1",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "secondarySkill2": {
+      "id": 40642,
+      "name": "Raging Blackflame",
+      "nameCN": "黑炎焚身",
+      "nameJP": "漆黒の劫火",
+      "nameKR": "흑염의 업화",
+      "desc": "When an Ignis Support Trekker casts a skill or Ultimate, increases the squad's Ignis DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "火系援护角色每次施放技能或绝招时，全队火系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "火属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の火属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "불 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 불 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Ignis DMG",
+        "Ignis DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Burst": 15,
+          "Melody of Ignis": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Burst": 30,
+          "Melody of Ignis": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Burst": 45,
+          "Melody of Ignis": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Burst": 60,
+          "Melody of Ignis": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Burst": 75,
+          "Melody of Ignis": 75
+        }
+      ],
+      "icon": "DiscSkill_13",
+      "iconBg": "db_DiscSkill_1"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Ignis": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Ignis": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Ignis": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Ignis": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Ignis": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Ignis": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Ignis": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Ignis Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Ignis Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Ignis Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214065": {
+    "id": 214065,
+    "name": "Destined to Arrive",
+    "star": 5,
+    "element": "Terra",
+    "tag": [
+      "Element",
+      "VUL",
+      "Shield"
+    ],
+    "char": [
+      "Freesia",
+      "Donna",
+      "Teresa"
+    ],
+    "mainSkill": {
+      "id": 4065,
+      "name": "Destined to Arrive",
+      "nameCN": "终将抵达",
+      "nameJP": "想いをつなぐ",
+      "nameKR": "언젠가는 닿으리라",
+      "desc": "Increases the squad's Terra DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Terra Trekker deals DMG, there is a {2} chance to inflict Letter Path on the target: increases Terra DMG Taken by {3} for {4}s.\u000bAfter the battle begins, the Terra Main Trekker gains a shield equal to {5} of Base Max HP for 10s. This effect can only be triggered once every 20s.",
+      "descCN": "全队地系伤害提升<color=#ec6d21>{1}</color>。\u000b任意地系角色造成伤害时，{2}概率对目标附加「信之途径」：受到地系伤害提升{3}，持续{4}秒。\u000b战斗开始后，地系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+      "descJP": "チーム全体の地属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000bチーム内の地属性巡遊者がダメージを与えた時、{2}の確率で敵に配達ルートを{4}秒間付与する。配達ルートを付与された敵が受ける地属性ダメージが{3}増加する。\u000b戦闘開始時に加え、その後20秒ごとに、地属性の主力巡遊者は10秒間持続する、基礎最大HPの{5}分のシールドを獲得する。",
+      "descKR": "팀 전체의 땅 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b땅 속성 캐릭터가 피해를 입히면 {2} 확률로 「편지의 길」을 부여해 받는 땅 속성 피해가 {3} 증가한다. {4}초간 지속된다. \u000b전투 시작 후 땅 속성 메인 캐릭터가 기본 최대 HP {5}의 보호막을 획득한다. 10초간 지속되며, 해당 효과는 20초마다 최대 1회 발동한다.",
+      "effectType": [
+        "Terra DMG (base)",
+        "ADDBUFF:Terra DMG Taken @ 35%",
+        "Terra DMG Taken (base)",
+        "ADD_SHIELD"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_CommonBuff_DefenseDown"
+      ],
+      "params": "10%,35%,10%,5,8%/12%,35%,10%,5,8%/14%,35%,10%,5,8%/16%,35%,10%,5,8%/18%,35%,10%,5,8%/20%,35%,10%,5,8%",
+      "icon": "DiscSkill_214065",
+      "iconBg": "db_DiscSkill_2"
+    },
+    "secondarySkill1": {
+      "id": 40651,
+      "name": "Over Mountains and Seas",
+      "nameCN": "翻山越海",
+      "nameJP": "配達人の使命",
+      "nameKR": "산 넘고 바다 건너",
+      "desc": "Increases Terra Trekkers' Auto Attack DMG dealt to targets inflicted with Letter Path by <color=#ec6d21>{1}</color>.",
+      "descCN": "队伍中地系角色对附带「信之途径」的目标造成普攻伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "チーム内の地属性巡遊者が配達ルートを付与された敵に与える通常攻撃ダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "팀 내 땅 속성 캐릭터가 「편지의 길」을 보유한 목표에게 입히는 일반 공격 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "HITTED_ADDITIONAL_:Auto Attack DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": "6%/12%/18%/24%/30%",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Focus": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Focus": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Focus": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Focus": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Focus": 70
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_2"
+    },
+    "secondarySkill2": {
+      "id": 40652,
+      "name": "Courier's Circuit",
+      "nameCN": "信使往来",
+      "nameJP": "行き交う便り",
+      "nameKR": "오가는 배달원",
+      "desc": "When a Terra Support Trekker casts a skill or Ultimate, increases the squad's Terra DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.",
+      "descCN": "地系援护角色每次施放技能或绝招时，全队地系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。",
+      "descJP": "地属性の支援巡遊者がスキルまたは必殺技を発動するたびに、{2}秒間、チーム全体の地属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。",
+      "descKR": "땅 속성 지원 캐릭터가 스킬 또는 필살기를 시전할 때마다 팀 전체의 땅 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다.",
+      "effectType": [
+        "ADDBUFF:Terra DMG",
+        "Terra DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "2%,10,3/4%,10,3/6%,10,3/8%,10,3/10%,10,3",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Burst": 15,
+          "Melody of Terra": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Burst": 30,
+          "Melody of Terra": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Burst": 45,
+          "Melody of Terra": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Burst": 60,
+          "Melody of Terra": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Burst": 75,
+          "Melody of Terra": 75
+        }
+      ],
+      "icon": "DiscSkill_11",
+      "iconBg": "db_DiscSkill_2"
+    },
+    "supportNote": [
+      {
+        "Melody of Luck": 4,
+        "Melody of Terra": 2
+      },
+      {
+        "Melody of Luck": 4,
+        "Melody of Terra": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Terra": 3
+      },
+      {
+        "Melody of Luck": 5,
+        "Melody of Terra": 4
+      },
+      {
+        "Melody of Luck": 6,
+        "Melody of Terra": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Terra": 4
+      },
+      {
+        "Melody of Luck": 7,
+        "Melody of Terra": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Terra": 5
+      },
+      {
+        "Melody of Luck": 8,
+        "Melody of Terra": 6
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Terra Skill DMG": "3%"
+      },
+      "lv80": {
+        "ATK": 889,
+        "Terra Skill DMG": "25%"
+      },
+      "lv90": {
+        "ATK": 932,
+        "Terra Skill DMG": "25%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214072": {
+    "id": 214072,
+    "name": "Starlight in My Palm",
+    "star": 5,
+    "element": "Ventus",
+    "tag": [
+      "Skills",
+      "Ultimate",
+      "Crit DMG"
+    ],
+    "char": [
+      "Snowish Nazuna"
+    ],
+    "mainSkill": {
+      "id": 4072,
+      "name": "Starlight in My Palm",
+      "nameCN": "掌间星芒",
+      "nameJP": "小さな星明かり",
+      "nameKR": "손안의 성망",
+      "desc": "When the Ventus Main Trekker deals Skill or Ultimate DMG, inflicts 1 stack of Starfall on the target for {1}s. Stacks up to 20 times.\u000bWhen the target has 10 or more stacks of Starfall, increases Ventus Skill and Ultimate DMG taken by the target by <color=#ec6d21>{2}</color>.\u000bWhen the target has 20 stacks of Starfall, increases the squad's Ventus Skill Crit DMG dealt to targets with Starfall by <color=#ec6d21>{3}</color>.\u000bWhen the Main Trekker triggers the ##Ventus Mark#1017# to generate Blossom, increases own Skill and Ultimate Crit Rate by <color=#ec6d21>{4}</color> for {5}s.",
+      "descCN": "风系主控角色造成技能或绝招伤害时，给目标附加1层「星陨」，持续{1}秒，可叠加20层。\u000b「星陨」层数达到10层及以上时，使目标受到风系技能和绝招伤害提升<color=#ec6d21>{2}</color>。\u000b「星陨」层数达到20层时，全队对附带「星陨」的目标造成的风系技能暴击伤害提升<color=#ec6d21>{3}</color>。\u000b主控角色触发##风系印记#1017#产生「绽放」时，自身技能和绝招暴击率提升<color=#ec6d21>{4}</color>，持续{5}秒。",
+      "descJP": "風属性の主力巡遊者がスキルダメージ、または必殺技ダメージを与えた時、敵に{1}秒間持続する、落星を1付与する。この効果は20回まで重複できる。\u000b落星が10以上付与されている敵は、風属性のスキル被ダメージと必殺技被ダメージが<color=#ec6d21>{2}</color>増加する。\u000b落星が20付与されている敵に対して、チーム全体の風属性のスキル会心ダメージが<color=#ec6d21>{3}</color>増加する。\u000b主力巡遊者が##風属性の印#1017#を発動させて満開を発生させた時、{5}秒間、自身のスキルと必殺技の会心率が<color=#ec6d21>{4}</color>上昇する。",
+      "descKR": "바람 속성 메인 캐릭터가 스킬 또는 필살기 피해를 입히면, 목표에게 「추락의 별」을 1스택 부여한다. {1}초간 지속되며, 최대 20스택 중첩된다. \u000b「추락의 별」이 10스택 이상이 되면, 목표가 받는 바람 속성 스킬 및 필살기 피해가 <color=#ec6d21>{2}</color> 증가한다. \u000b「추락의 별」이 20스택이 되면 팀 전체가 「추락의 별」을 보유한 목표에게 입히는 바람 속성 스킬 치명타 피해가 <color=#ec6d21>{3}</color> 증가한다. \u000b메인 캐릭터가 ##바람 속성 표식#1017#을 발동해 「만개」를 생성하면 자신의 스킬 및 필살기 치명타율이 <color=#ec6d21>{4}</color> 증가한다. {5}초간 지속된다.",
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Skill DMG Taken",
+        "ELEMENTTYPE_:(Ventus) Ultimate DMG Taken",
+        "Skill Crit Rate (base)",
+        "Ultimate Crit Rate (base)"
+      ],
+      "addAttrType": [
+        "Skill Crit DMG (base)"
+      ],
+      "buffIcon": [
+        "Icon_DiscBuff_214072_Debuff",
+        "No Icon"
+      ],
+      "params": "6,15%,20%,15%,8/6,18%,24%,18%,8/6,21%,28%,21%,8/6,24%,32%,24%,8/6,27%,36%,27%,8/6,30%,40%,30%,8",
+      "icon": "DiscSkill_214072",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill1": {
+      "id": 40721,
+      "name": "Starcatcher",
+      "nameCN": "摘星揽风",
+      "nameJP": "星を摘む者",
+      "nameKR": "별을 따고, 바람을 안고",
+      "desc": "Increases the squad's Ventus DMG by <color=#ec6d21>{1}</color>.\u000bAfter the Ventus Main Trekker casts a skill, gains Scattered Stars: increases Ultimate Crit DMG by <color=#ec6d21>{2}</color> for {3}s.",
+      "descCN": "全队风系伤害提升<color=#ec6d21>{1}</color>。\u000b风系主控角色施放技能后，获得「疏星」：绝招暴击伤害提升<color=#ec6d21>{2}</color>，持续{3}秒。",
+      "descJP": "チーム全体の風属性ダメージが<color=#ec6d21>{1}</color>増加する。\u000b風属性の主力巡遊者がスキルを発動した後、星しるべを獲得する。\u000b星しるべ：{3}秒間、必殺技の会心ダメージが<color=#ec6d21>{2}</color>増加する。",
+      "descKR": "팀 전체 바람 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. \u000b바람 속성 메인 캐릭터가 스킬을 시전한 후 「희미한 별」을 획득해 필살기 치명타 피해가 <color=#ec6d21>{2}</color> 증가한다. {3}초간 지속된다.",
+      "effectType": [
+        "Ventus DMG (base)",
+        "Ultimate Crit DMG (base)"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214072_Buff"
+      ],
+      "params": "5%,20%,30/10%,25%,30/15%,30%,30/20%,35%,30/25%,40%,30",
+      "requirements": [
+        {
+          "Melody of Burst": 10,
+          "Melody of Ventus": 10
+        },
+        {
+          "Melody of Burst": 25,
+          "Melody of Ventus": 25
+        },
+        {
+          "Melody of Burst": 40,
+          "Melody of Ventus": 40
+        },
+        {
+          "Melody of Burst": 55,
+          "Melody of Ventus": 55
+        },
+        {
+          "Melody of Burst": 70,
+          "Melody of Ventus": 70
+        }
+      ],
+      "icon": "DiscSkill_9",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill2": {
+      "id": 40722,
+      "name": "Starwind Rising",
+      "nameCN": "星落风起",
+      "nameJP": "夜風のぬくもり",
+      "nameKR": "떨어지는 별, 올라가는 바람",
+      "desc": "When the Main Trekker gains Scattered Stars, increases the ATK of Ventus squadmates by <color=#ec6d21>{1}</color> for {2}s.\u000bScattered Stars gains an additional effect: increases own Skill and Ultimate DMG by <color=#ec6d21>{3}</color>.",
+      "descCN": "主控角色获得「疏星」时，队伍中风系角色攻击力提升<color=#ec6d21>{1}</color>，持续{2}秒。\u000b「疏星」获得额外效果：自身造成的技能和绝招伤害提升<color=#ec6d21>{3}</color>。",
+      "descJP": "主力巡遊者が星しるべを獲得した時、{2}秒間、チーム内の風属性巡遊者の攻撃力が<color=#ec6d21>{1}</color>上昇する。\u000b星しるべに追加効果が付与される：自身が与えるスキルダメージと必殺技ダメージが<color=#ec6d21>{3}</color>増加する。",
+      "descKR": "메인 캐릭터가 「희미한 별」을 획득하면, 팀 내 바람 속성 캐릭터의 공격력이 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속된다. \u000b「희미한 별」이 추가 효과를 획득해 자신이 입히는 스킬 및 필살기 피해가 <color=#ec6d21>{3}</color> 증가한다.",
+      "effectType": [
+        "ATK (%)",
+        "ELEMENTTYPE_:(Ventus) Skill DMG",
+        "ELEMENTTYPE_:(Ventus) Ultimate DMG"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "10%,15,10%/20%,15,20%/30%,15,30%/40%,15,40%/50%,15,50%",
+      "requirements": [
+        {
+          "Melody of Luck": 15,
+          "Melody of Burst": 15,
+          "Melody of Ventus": 15
+        },
+        {
+          "Melody of Luck": 30,
+          "Melody of Burst": 30,
+          "Melody of Ventus": 30
+        },
+        {
+          "Melody of Luck": 45,
+          "Melody of Burst": 45,
+          "Melody of Ventus": 45
+        },
+        {
+          "Melody of Luck": 60,
+          "Melody of Burst": 60,
+          "Melody of Ventus": 60
+        },
+        {
+          "Melody of Luck": 75,
+          "Melody of Burst": 75,
+          "Melody of Ventus": 75
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "supportNote": [
+      {
+        "Melody of Pummel": 4,
+        "Melody of Luck": 2
+      },
+      {
+        "Melody of Pummel": 5,
+        "Melody of Luck": 2
+      },
+      {
+        "Melody of Pummel": 6,
+        "Melody of Luck": 2
+      },
+      {
+        "Melody of Pummel": 6,
+        "Melody of Luck": 3
+      },
+      {
+        "Melody of Pummel": 7,
+        "Melody of Luck": 3
+      },
+      {
+        "Melody of Pummel": 8,
+        "Melody of Luck": 3
+      },
+      {
+        "Melody of Pummel": 8,
+        "Melody of Luck": 4
+      },
+      {
+        "Melody of Pummel": 9,
+        "Melody of Luck": 4
+      },
+      {
+        "Melody of Pummel": 10,
+        "Melody of Luck": 4
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 15,
+        "Ventus DMG": "2%"
+      },
+      "lv80": {
+        "ATK": 936,
+        "Ventus DMG": "15%"
+      },
+      "lv90": {
+        "ATK": 981,
+        "Ventus DMG": "15%"
+      }
+    },
+    "dupeAtk": [
+      130,
+      260,
+      390,
+      520,
+      650
+    ]
+  },
+  "214073": {
+    "id": 214073,
+    "name": "Curtain Call",
+    "star": 5,
+    "element": "Ventus",
+    "tag": [
+      "Element",
+      "Skills",
+      "ATK"
+    ],
+    "char": [
+      "Snowish Nazuna",
+      "Nazuka",
+      "Freesia"
+    ],
+    "mainSkill": {
+      "id": 4073,
+      "name": "Curtain Call",
+      "nameCN": "谢幕时刻",
+      "nameJP": "カーテンコール",
+      "nameKR": "커튼콜의 순간",
+      "desc": "When the Ventus Main Trekker deals Skill or Ultimate DMG, they gain 1 stack of Afterglow: increases Ventus DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times.\u000bWhen Afterglow is at max stacks, increases the squad's Ventus Skill DMG by <color=#ec6d21>{4}</color>.",
+      "descCN": "风系主控角色造成技能或绝招伤害时，获得1层「余欢」：风系伤害提升<color=#ec6d21>{1}</color>，持续{2}秒，可叠加{3}层。\u000b「余欢」满层时，全队风系技能伤害提升<color=#ec6d21>{4}</color>。",
+      "descJP": "風属性の主力巡遊者がスキルダメージ、または必殺技ダメージを与えた時、賞賛を1獲得し、{2}秒間、風属性ダメージが<color=#ec6d21>{1}</color>増加する。この効果は{3}回まで重複できる。\u000b賞賛が上限に達している時、チーム全体の風属性のスキルダメージが<color=#ec6d21>{4}</color>増加する。",
+      "descKR": "바람 속성 메인 캐릭터가 스킬 또는 필살기 피해를 입히면, 「즐거움의 여운」을 1스택 획득해 바람 속성 피해가 <color=#ec6d21>{1}</color> 증가한다. {2}초간 지속되며, 최대 {3}스택 중첩된다. \u000b「즐거움의 여운」이 최대 스택이 되면 팀 전체 바람 속성 스킬 피해가 <color=#ec6d21>{4}</color> 증가한다.",
+      "effectType": [
+        "Ventus DMG (base)",
+        "ELEMENTTYPE_:(Ventus) Skill DMG"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_DiscBuff_214073_Buff",
+        "No Icon"
+      ],
+      "params": "1%,10,10,2.5%/1.2%,10,10,3%/1.4%,10,10,3.5%/1.6%,10,10,4%/1.8%,10,10,4.5%/2%,10,10,5%",
+      "icon": "DiscSkill_214073",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill1": {
+      "id": 40731,
+      "name": "Winter's Theater",
+      "nameCN": "雪夜剧场",
+      "nameJP": "クリスマスステージ",
+      "nameKR": "설야 극장",
+      "desc": "Increases the ATK of Ventus squadmates by <color=#ec6d21>{1}</color>.\u000bAfterglow gains an additional effect: Each stack increases own Auto Attack DMG and Skill DMG by <color=#ec6d21>{2}</color>.",
+      "descCN": "队伍中风系角色攻击力提升<color=#ec6d21>{1}</color>。\u000b「余欢」获得额外效果：每层使自身普攻伤害和技能伤害提升<color=#ec6d21>{2}</color>。",
+      "descJP": "チーム内の風属性巡遊者の攻撃力が<color=#ec6d21>{1}</color>上昇する。\u000b賞賛に追加効果が付与される：賞賛1ごとに、自身が与える通常攻撃ダメージとスキルダメージが<color=#ec6d21>{2}</color>増加する。",
+      "descKR": "팀 내 바람 속성 캐릭터의 공격력이 <color=#ec6d21>{1}</color> 증가한다. \u000b「즐거움의 여운」이 추가 효과를 획득해, 1스택마다 자신의 일반 공격 피해 및 스킬 피해가 <color=#ec6d21>{2}</color> 증가한다.",
+      "effectType": [
+        "ATK (%)"
+      ],
+      "addAttrType": [
+        "Auto Attack DMG (base)",
+        "Skill DMG (base)"
+      ],
+      "buffIcon": [],
+      "params": "1.6%,0.4%/3.2%,0.8%/4.8%,1.2%/6.4%,1.6%/8%,2%",
+      "requirements": [
+        {
+          "Melody of Pummel": 10,
+          "Melody of Skill": 10
+        },
+        {
+          "Melody of Pummel": 25,
+          "Melody of Skill": 25
+        },
+        {
+          "Melody of Pummel": 40,
+          "Melody of Skill": 40
+        },
+        {
+          "Melody of Pummel": 55,
+          "Melody of Skill": 55
+        },
+        {
+          "Melody of Pummel": 70,
+          "Melody of Skill": 70
+        }
+      ],
+      "icon": "DiscSkill_4",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "secondarySkill2": {
+      "id": 40732,
+      "name": "A Night to Remember",
+      "nameCN": "今宵难忘",
+      "nameJP": "聖夜の主役たち",
+      "nameKR": "잊을 수 없는 밤",
+      "desc": "When Afterglow is at max stacks, increases Ventus Vanguard Trekkers' Ultimate DMG dealt by <color=#ec6d21>{1}</color>.",
+      "descCN": "「余欢」满层时，队伍内风系先锋角色造成的绝招伤害提升<color=#ec6d21>{1}</color>。",
+      "descJP": "賞賛が上限に達している時、チーム内の風属性のアタッカー巡遊者が与える必殺技ダメージが<color=#ec6d21>{1}</color>増加する。",
+      "descKR": "「즐거움의 여운」 최대 스택 시 팀 내 바람 속성 딜러 캐릭터가 입히는 필살기 피해가 <color=#ec6d21>{1}</color> 증가한다.",
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Ultimate DMG"
+      ],
+      "addAttrType": [],
+      "buffIcon": [
+        "No Icon"
+      ],
+      "params": "12%/24%/36%/48%/60%",
+      "requirements": [
+        {
+          "Melody of Pummel": 15,
+          "Melody of Ultimate": 15,
+          "Melody of Ventus": 15
+        },
+        {
+          "Melody of Pummel": 30,
+          "Melody of Ultimate": 30,
+          "Melody of Ventus": 30
+        },
+        {
+          "Melody of Pummel": 45,
+          "Melody of Ultimate": 45,
+          "Melody of Ventus": 45
+        },
+        {
+          "Melody of Pummel": 60,
+          "Melody of Ultimate": 60,
+          "Melody of Ventus": 60
+        },
+        {
+          "Melody of Pummel": 75,
+          "Melody of Ultimate": 75,
+          "Melody of Ventus": 75
+        }
+      ],
+      "icon": "DiscSkill_1",
+      "iconBg": "db_DiscSkill_4"
+    },
+    "supportNote": [
+      {
+        "Melody of Burst": 4,
+        "Melody of Ventus": 2
+      },
+      {
+        "Melody of Burst": 5,
+        "Melody of Ventus": 2
+      },
+      {
+        "Melody of Burst": 6,
+        "Melody of Ventus": 2
+      },
+      {
+        "Melody of Burst": 6,
+        "Melody of Ventus": 3
+      },
+      {
+        "Melody of Burst": 7,
+        "Melody of Ventus": 3
+      },
+      {
+        "Melody of Burst": 8,
+        "Melody of Ventus": 3
+      },
+      {
+        "Melody of Burst": 8,
+        "Melody of Ventus": 4
+      },
+      {
+        "Melody of Burst": 9,
+        "Melody of Ventus": 4
+      },
+      {
+        "Melody of Burst": 10,
+        "Melody of Ventus": 4
+      }
+    ],
+    "stats": {
+      "lv1": {
+        "ATK": 14,
+        "Ventus DMG": "2%"
+      },
+      "lv80": {
+        "ATK": 842,
+        "Ventus DMG": "12%"
+      },
+      "lv90": {
+        "ATK": 883,
+        "Ventus DMG": "12%"
       }
     },
     "dupeAtk": [

@@ -23,6 +23,8 @@ test('getDiscIconUrl computes WikiTide disc icon URL', () => {
     getDiscIconUrl(214068).endsWith('/Disc_icon_Beneath_Billowing_Sails.png'),
     'Should resolve Version 2.1 Beneath Billowing Sails disc icon'
   );
+  assert.match(getDiscIconUrl(214072), /outfit_4072_a\.webp$/);
+  assert.match(getDiscIconUrl('Welcome Home'), /outfit_4071_a\.webp$/);
   assert.strictEqual(getDiscIconUrl(undefined), '');
 });
 

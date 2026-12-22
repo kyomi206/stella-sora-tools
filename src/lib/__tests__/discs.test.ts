@@ -24,9 +24,9 @@ interface RawChar {
 }
 
 describe('Runic Disc catalog and exclusive banner helpers', () => {
-  it('loads all 108 discs with unique non-empty slugs', () => {
+  it('loads all 116 discs with unique non-empty slugs', () => {
     const all = getAllDiscs();
-    assert.equal(all.length, 108);
+    assert.equal(all.length, 116);
 
     const slugs = new Set<string>();
     for (const disc of all) {
@@ -51,7 +51,7 @@ describe('Runic Disc catalog and exclusive banner helpers', () => {
 
     const fiveStars = chars.filter((c) => c.star === 5);
     const fourStars = chars.filter((c) => c.star !== 5);
-    assert.equal(fiveStars.length, 27);
+    assert.equal(fiveStars.length, 28);
 
     for (const char of fiveStars) {
       const byId = getExclusiveDiscForTrekker(char.id);
@@ -112,4 +112,11 @@ describe('Runic Disc catalog and exclusive banner helpers', () => {
       catGod.supportNote[catGod.supportNote.length - 1]
     );
   });
+});
+
+it('preserves the published Trekker associations for the December data refresh', () => {
+  assert.deepEqual(getDiscBySlugOrId('seasonal-waves')?.char, ['Nazuka', 'Fuyuka', 'Nazuna', 'Kaede']);
+  assert.deepEqual(getDiscBySlugOrId('voyage-blueprint')?.char, ['Leafia']);
+  assert.deepEqual(getDiscBySlugOrId('sweet-times')?.char, ['Nazuka', 'Fuyuka', 'Nazuna', 'Kaede']);
+  assert.deepEqual(getDiscBySlugOrId('united-by-fate')?.char, ['Nazuka', 'Fuyuka', 'Nazuna', 'Kaede']);
 });

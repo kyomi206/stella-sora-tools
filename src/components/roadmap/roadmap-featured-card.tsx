@@ -77,6 +77,27 @@ function BannerArt({ item }: { item: RoadmapItem }) {
 function FeaturedTitle({ item, label, art }: { item: RoadmapItem; label: string; art?: boolean }) {
   const href = getRoadmapTargetHref(item);
   const name = item.characterName ?? item.discName ?? item.title;
+  if (item.rateUp5Star && item.rateUp5Star.length > 1) {
+    return (
+      <span className="roadmap-featured-target roadmap-featured-multi">
+        {art && <BannerArt item={item} />}
+        <span className="roadmap-featured-labels">
+          <span className="roadmap-featured-kind">{label}</span>
+          {item.rateUp5Star.map((unit) => {
+            const unitHref = getRoadmapTargetHref({
+              ...item,
+              ...(item.bannerType === 'character' ? { characterId: unit.id } : { discId: unit.id }),
+            });
+            return unitHref ? (
+              <Link key={unit.id} href={unitHref} prefetch={false}
+                aria-label={`${label}: ${unit.name}`} data-roadmap-portion={item.id}
+                className="roadmap-featured-name">{unit.name}</Link>
+            ) : <span key={unit.id} className="roadmap-featured-name">{unit.name}</span>;
+          })}
+        </span>
+      </span>
+    );
+  }
   const body = (
     <>
       {art && <BannerArt item={item} />}

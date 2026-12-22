@@ -281,7 +281,7 @@
         "7%/8.1%/9.1%/12.3%/13.2%/14.2%/16.2%/17%/17.9%/19.5%/20.9%/22.3%/23.7%",
         "37%/42%/48%/64%/69%/75%/85%/89%/94%/103%/110%/117%/125%",
         "39%/44%/50%/67%/73%/78%/89%/94%/98%/107%/115%/123%/131%",
-        "54%/62%/70%/94%/102%/109%/124%/131%/137%/150%/161%/171%/182%"
+        "86%/99%/112%/150%/163%/175%/199%/209%/219%/240%/257%/274%/292%"
       ],
       "icon": "11001_Normal",
       "energyLimit": 12.55
@@ -291,7 +291,7 @@
       "desc": "Unleashes combo slashes with the cane sword, dealing <color=#ec6d21>&Param1& x3</color> of ATK as Umbra Skill DMG. When casting the Main Skill, summons 1 ##Shadow Clone#4002# and orders all ##Shadow Clones#4002# to unleash combo slashes, dealing <color=#ec6d21>&Param2& x3</color> of ATK as Umbra Minion DMG. It can be cast 2 times initially.\u000bElegant Parade (Main Skill) and ##Shadow Clones#4002# can trigger ##Umbra Mark#1019#, dealing &Param3& of ATK as Umbra Mark DMG and inflicting ##Dark Burn#4005#.",
       "params": [
         "109%/125%/142%/191%/206%/221%/252%/265%/278%/304%/326%/348%/370%",
-        "40.5%/46.6%/52.7%/70.9%/76.6%/82.3%/93.7%/98.5%/103.4%/113.1%/121.2%/129.3%/137.4%",
+        "65%/75%/84%/114%/123%/132%/150%/158%/165%/181%/194%/207%/220%",
         "37%/48%/59%/70%/81%/92%/103%/114%/125%",
         "4.1%/5.3%/6.6%/7.8%/9%/10.3%/11.5%/12.7%/14%",
         5
@@ -1178,7 +1178,7 @@
     },
     "supportSkill": {
       "name": "Ember Sanctuary",
-      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhen ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and applying ##Ignis Mark: Sacred Flame#2013#.",
+      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhile ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and inflicting ##Ignis Mark: Sacred Flame#2013#.",
       "params": [
         "429%/493%/557%/750%/810%/870%/990%/1041%/1093%/1200%/1286%/1363%/1440%",
         12,
@@ -3534,6 +3534,86 @@
       "icon": "16201_Ultra_1",
       "cooldown": "30s",
       "energy": 235
+    }
+  },
+  "166": {
+    "id": 166,
+    "name": "Snowish Nazuna",
+    "star": 5,
+    "element": "Ventus",
+    "class": "Vanguard",
+    "stats": {
+      "1": {
+        "atk": 115,
+        "hp": 807,
+        "vul": 0.0,
+        "def": 190
+      },
+      "70": {
+        "atk": 5651,
+        "hp": 39557,
+        "vul": 0.0,
+        "def": 190
+      },
+      "80": {
+        "atk": 7196,
+        "hp": 50370,
+        "vul": 0.0,
+        "def": 190
+      },
+      "90": {
+        "atk": 7542,
+        "hp": 52791,
+        "vul": 0.0,
+        "def": 190
+      }
+    },
+    "normalAtk": {
+      "name": "Surprise from Above",
+      "desc": "Summons an object from the sky to attack the target.\nStrike 1: <color=#ec6d21>&Param1&</color> of ATK as Ventus Auto Attack DMG.\nStrike 2: <color=#ec6d21>&Param2&</color> of ATK as Ventus Auto Attack DMG.\nStrike 3: <color=#ec6d21>&Param3&</color> of ATK as Ventus Auto Attack DMG.\nStrike 4: Casts Sherlock Slam to deal <color=#ec6d21>&Param4&</color> of ATK as Ventus Skill DMG.",
+      "params": [
+        "37.8%/43.4%/49.1%/66.1%/71.4%/76.7%/87.3%/91.8%/96.3%/105%/113%/121%/128%",
+        "41.4%/47.6%/53.9%/72.5%/78.3%/84.1%/95.7%/101%/106%/116%/124%/132%/140%",
+        "47.6%/54.7%/61.8%/83.2%/89.9%/96.6%/110%/116%/121%/133%/142%/152%/161%",
+        "42.8%/49.2%/55.7%/74.9%/80.9%/86.9%/98.9%/104%/109%/119%/128%/137%/145%"
+      ],
+      "icon": "16601_Normal",
+      "energyLimit": 4.47
+    },
+    "skill": {
+      "name": "Jingle Bells",
+      "desc": "Waves the staff continuously for 3s, firing 2 Snowish Bells at the target every 0.5s. Each bell deals <color=#ec6d21>&Param1&</color> of ATK as Ventus Skill DMG. Then summons Sherlock Slam to deal <color=#ec6d21>&Param2&</color> of ATK as Ventus Skill DMG.\nJingle Bells (Main Skill) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "params": [
+        "36.2%/41.6%/47.1%/63.4%/68.4%/73.5%/83.6%/88%/92%/101%/108%/115%/123%",
+        "208%/240%/271%/365%/394%/423%/481%/506%/531%/581%/623%/665%/706%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "icon": "16601_Skill_Main",
+      "energyLimit": 38.79,
+      "cooldown": "11s"
+    },
+    "supportSkill": {
+      "name": "Cream Rush",
+      "desc": "Snowish Nazuna rides Sherlock forward in a charge, crashing into the target to deal <color=#ec6d21>&Param1&</color> of ATK as AoE Ventus Skill DMG, and creates Cream Domain that lasts for 5s. This effect can only be triggered once per cast. The Cream Domain deals <color=#ec6d21>&Param2&</color> of ATK as AoE Ventus Ultimate DMG every 0.5s.\nCream Rush (Support Skill) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "params": [
+        "249%/286%/323%/435%/470%/504%/574%/604%/634%/693%/743%/793%/842%",
+        "95%/109%/123%/166%/179%/192%/219%/230%/242%/265%/284%/302%/321%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "icon": "16601_Skill_Support",
+      "cooldown": "12s"
+    },
+    "ultimate": {
+      "name": "Cake Waltz",
+      "desc": "Snowish Nazuna and Sherlock make a strawberry cake, granting the Main Trekker Sweet Time for &Param1&s. While Sweet Time is active, fires 2 Cream Missiles at the target every 0.5s, each dealing <color=#ec6d21>&Param2&</color> of ATK as AoE Ventus Ultimate DMG.\nCake Waltz (Ultimate) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "params": [
+        10,
+        "61%/70%/79%/106%/114%/123%/140%/147%/154%/169%/181%/193%/205%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "icon": "16601_Ultra",
+      "cooldown": "40s",
+      "energy": 200
     }
   }
 }

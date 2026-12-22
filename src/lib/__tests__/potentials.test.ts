@@ -256,10 +256,10 @@ describe('formatDiscSkillSegments', () => {
 });
 
 describe('character combat skills and potential brief descriptions', () => {
-  it('all 41 characters have cooldowns and ultimate energy in character-combat.json', async () => {
+  it('all 44 characters have cooldowns and ultimate energy in character-combat.json', async () => {
     const combat = (await import('../../data/character-combat.json', { with: { type: 'json' } })).default as Record<string, any>;
     const ids = Object.keys(combat);
-    assert.strictEqual(ids.length, 43);
+    assert.strictEqual(ids.length, 44);
 
     for (const id of ids) {
       const c = combat[id];
@@ -289,10 +289,10 @@ describe('character combat skills and potential brief descriptions', () => {
     }
   });
 
-  it('all 41 characters have briefDesc on potentials in potentials-db.json', async () => {
+  it('all 44 characters have briefDesc on potentials in potentials-db.json', async () => {
     const potentialsDb = (await import('../../data/potentials-db.json', { with: { type: 'json' } })).default as Record<string, any[]>;
     const ids = Object.keys(potentialsDb);
-    assert.strictEqual(ids.length, 43);
+    assert.strictEqual(ids.length, 44);
 
     for (const id of ids) {
       const pots = potentialsDb[id];
@@ -310,3 +310,13 @@ describe('character combat skills and potential brief descriptions', () => {
   });
 });
 
+
+it('stores numeric Energy Limits only for the seven confirmed potential records', async () => {
+  const { getCharacterPotentials } = await import('../potentials.ts');
+  const ids = (await import('../../data/characters.json', { with: { type: 'json' } })).default;
+  const entries = Object.keys(ids).flatMap((id) => getCharacterPotentials(Number(id)))
+    .filter((pot) => pot.energyLimit !== undefined).map((pot) => [pot.id, pot.energyLimit]);
+  assert.deepEqual(Object.fromEntries(entries), {
+    510801: 9.33, 510802: 9.33, 513001: 3.09, 513010: 3.09, 514001: 13, 514003: 8, 514403: 31.22,
+  });
+});

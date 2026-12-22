@@ -2080,7 +2080,7 @@
       "nameJP": "落火散華・錦焔",
       "nameKR": "불꽃의 비호",
       "cooldown": "16s",
-      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhen ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and applying ##Ignis Mark: Sacred Flame#2013#.",
+      "desc": "Kaede throws her shield to protect the Main Trekker, applying ##Sanctuary#4060#.\nShe then turns to the Main Trekker's target and unleashes Crimson Lunge, dealing <color=#fb8037>&Param1&</color> of ATK as Ignis Auto Attack DMG.\nWhile ##Sanctuary#4060# is active, fires 1 Spark Wheel at the Main Trekker's target every 1.5s, dealing <color=#fb8037>&Param3&</color> of ATK as Ignis Skill DMG and inflicting ##Ignis Mark: Sacred Flame#2013#.",
       "descCN": "枫扔出盾牌保护主控角色，对其施加##庇护#4060#。\u000b随后枫会转向主控目标，对其施放一次「飞红刺」：造成攻击力<color=#fb8037>&Param1&</color>的火系普攻伤害。\u000b##庇护#4060#持续期间，每间隔1.5秒会发射1枚「火花转轮」攻击主控角色的目标，造成攻击力<color=#fb8037>&Param3&</color>的火系技能伤害，并附加##火系印记：圣焰#2013#。\u000bParam2: &Param2& (BuffValue,Time)",
       "descJP": "カエデは盾を投げて主力巡遊者を守り、##気くばり#4060#を付与する。\u000b続けて主力巡遊者のターゲットに向き直り、錦穿火を1回放ち、攻撃力の<color=#fb8037>&Param1&</color>の火属性の通常攻撃ダメージを与える。\u000b##気くばり#4060#持続中、1.5秒ごとに主力巡遊者のターゲットに華一輪を1つ放って攻撃し、攻撃力の<color=#fb8037>&Param3&</color>の火属性のスキルダメージを与え、##火属性の印:聖炎#2013#を付与する。\u000bParam2: &Param2& (BuffValue,Time)",
       "descKR": "카에데가 방패를 던져 메인 캐릭터를 보호하고, ##비호#4060#를 부여한다. \u000b이후 카에데가 메인 목표에게 돌아서서 「붉은 잎 찌르기」를 1회 가해, 공격력 <color=#fb8037>&Param1&</color>의 불 속성 일반 공격 피해를 입힌다. \u000b##비호#4060# 지속 기간 동안 1.5초마다 「불꽃 회전륜」을 1개 발사해 메인 캐릭터의 목표를 공격하고, 공격력 <color=#fb8037>&Param3&</color>의 불 속성 스킬 피해를 입힌다. 또한 ##불 속성 표식: 성염#2013#을 부여한다.\u000bParam2: &Param2& (BuffValue,Time)",
@@ -5772,7 +5772,7 @@
           "damageType": "Mark (scale with Upgrade)",
           "hitDamageId": "161000001",
           "hitSources": [
-            "AreaEffectEntity(Snapshot): duration 1.8s, hit delay 0.1s, hit interval 3s, 1 hits, Circle (radius 2)"
+            "AreaEffectEntity(Snapshot): duration 1.8s, hit delay 0.1s (0.1333s), hit interval 3s (3.0333s), 1 hits, Circle (radius 2)"
           ]
         }
       ],
@@ -5804,7 +5804,7 @@
           "damageType": "Auto Attack (from Normal attack, scale with Skill)",
           "hitDamageId": "161320001",
           "hitSources": [
-            "AreaEffectEntity(Snapshot): duration 2s, hit delay 0.35s, hit interval 3s, 1 hits, Circle (radius 6)"
+            "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0.35s (0.3667s), hit interval 3s (3.0333s), 1 hits, Circle (radius 6)"
           ],
           "damageTag": [
             "16101_FWB_Mark",
@@ -5816,7 +5816,7 @@
           "damageType": "Auto Attack (from Normal attack, scale with Skill)",
           "hitDamageId": "161320002",
           "hitSources": [
-            "AreaEffectEntity: duration 30s, hit delay 0s, hit interval 2s, 15 hits, Circle (radius 6)"
+            "AreaEffectEntity: duration 30s (30.0333s), hit delay 0s, hit interval 2s (2.0333s), 15 hits, Circle (radius 6)"
           ],
           "areaEffectVariants": [
             {
@@ -5864,7 +5864,7 @@
           "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
           "hitDamageId": "161400001",
           "hitSources": [
-            "AreaEffectEntity: duration 20s, hit delay 0s, hit interval 3s, 7 hits, Circle (radius 9)"
+            "AreaEffectEntity: duration 20s (20.0333s), hit delay 0s, hit interval 3s (3.0333s), 7 hits, Circle (radius 9)"
           ],
           "areaEffectVariants": [
             {
@@ -6013,6 +6013,427 @@
       "name": "Empyrean Starender",
       "desc": "Firstlight Noya's Ultimate has two forms, attacking with the greatsword [Daybreak] and the longsword [Dawn] respectively. She enters battle with the greatsword-form Ultimate by default.\u000bGreatsword Form: Leaps into the air and swings the greatsword, dealing <color=#fb8037>&Param1& x5</color> and <color=#fb8037>&Param2&</color> of Max HP as AoE Lux Auto Attack DMG in a large area.\u000bLongsword Form: Dashes quickly and attacks at high speed, dealing <color=#fb8037>&Param3& x7</color> of Max HP as AoE Lux Skill DMG in a large area, then generates a field that deals <color=#fb8037>&Param4& x7</color> of Max HP as AoE Lux Skill DMG in a large area.\u000bWhen casting Empyrean Starender (Ultimate), Firstlight Noya gains Starender: increases &Param5& by <color=#fb8037>&Param6&</color> for &Param7&s.\u000bEmpyrean Starender (Ultimate) can trigger ##Lux Mark#1015# to generate ##Lucent#4028#: deals &Param8& of Max HP as AoE Lux Mark DMG and inflicts 1 stack of ##Glimmer#4029#.",
       "icon": "16201_Ultra_1"
+    }
+  },
+  "166": {
+    "id": 166,
+    "name": "Snowish Nazuna",
+    "element": "Ventus",
+    "class": "Vanguard",
+    "attackType": "Ranged",
+    "star": 5,
+    "upgrade": [
+      {
+        "Faint Wick": 5,
+        "Dorra": 7900
+      },
+      {
+        "Faint Wick": 5,
+        "Lumen Essence": 10,
+        "Dorra": 19800
+      },
+      {
+        "Faint Wick": 10,
+        "Lumen Essence": 15,
+        "Dorra": 44400
+      },
+      {
+        "Faint Wick": 15,
+        "Lumen Essence": 25,
+        "Dorra": 66600
+      },
+      {
+        "Faint Wick": 20,
+        "Lumen Essence": 40,
+        "Dorra": 146100
+      },
+      {
+        "Faint Wick": 30,
+        "Lumen Essence": 55,
+        "Eternal Gloom Core": 20,
+        "Dorra": 291600
+      },
+      {
+        "Lumen Essence": 75,
+        "Eternal Gloom Core": 30,
+        "Dorra": 560200
+      },
+      {
+        "Lumen Essence": 95,
+        "Eternal Gloom Core": 50,
+        "Dorra": 1121300
+      }
+    ],
+    "skillUpgrade": [
+      {
+        "Tapping Game Cartridge": 6,
+        "Chess Piece of Skill": 2,
+        "Dorra": 13300
+      },
+      {
+        "Tapping Game Cartridge": 12,
+        "Chess Piece of Skill": 6,
+        "Dorra": 17600
+      },
+      {
+        "Tapping Game Cartridge": 24,
+        "Rhythm Game Cartridge": 3,
+        "Chess Piece of Skill": 10,
+        "Dorra": 49800
+      },
+      {
+        "Tapping Game Cartridge": 38,
+        "Rhythm Game Cartridge": 8,
+        "Chess Piece of Skill": 24,
+        "Dorra": 100000
+      },
+      {
+        "Tapping Game Cartridge": 70,
+        "Rhythm Game Cartridge": 14,
+        "Magic Sound Game Cartridge": 6,
+        "Chess Piece of Skill": 55,
+        "Dorra": 400000
+      },
+      {
+        "Silken Hair Ribbon": 1,
+        "Rhythm Game Cartridge": 50,
+        "Magic Sound Game Cartridge": 18,
+        "Chess Piece of Skill": 232,
+        "Dorra": 900000
+      },
+      {
+        "Silken Hair Ribbon": 2,
+        "Rhythm Game Cartridge": 90,
+        "Magic Sound Game Cartridge": 34,
+        "Chess Piece of Skill": 323,
+        "Dorra": 1600000
+      },
+      {
+        "Silken Hair Ribbon": 3,
+        "Rhythm Game Cartridge": 140,
+        "Magic Sound Game Cartridge": 50,
+        "Chess Piece of Skill": 478,
+        "Dorra": 2300000
+      },
+      {
+        "Silken Hair Ribbon": 6,
+        "Rhythm Game Cartridge": 200,
+        "Magic Sound Game Cartridge": 70,
+        "Chess Piece of Skill": 927,
+        "Dorra": 3400000
+      }
+    ],
+    "normalAtk": {
+      "id": 16610000,
+      "name": "Surprise from Above",
+      "nameCN": "惊喜从天降",
+      "nameJP": "サプライズプレゼント",
+      "nameKR": "하늘에서 떨어진 깜짝 선물",
+      "energyLimit": 4.47,
+      "desc": "Summons an object from the sky to attack the target.\nStrike 1: <color=#ec6d21>&Param1&</color> of ATK as Ventus Auto Attack DMG.\nStrike 2: <color=#ec6d21>&Param2&</color> of ATK as Ventus Auto Attack DMG.\nStrike 3: <color=#ec6d21>&Param3&</color> of ATK as Ventus Auto Attack DMG.\nStrike 4: Casts Sherlock Slam to deal <color=#ec6d21>&Param4&</color> of ATK as Ventus Skill DMG.",
+      "descCN": "产生天降之物进行攻击。\u000b一段：攻击力<color=#ec6d21>&Param1&</color>风系普攻伤害\u000b二段：攻击力<color=#ec6d21>&Param2&</color>风系普攻伤害\u000b三段：攻击力<color=#ec6d21>&Param3&</color>风系普攻伤害\u000b四段：产生「夏洛克重压」造成攻击力<color=#ec6d21>&Param4&</color>风系技能伤害",
+      "descJP": "空から様々な物を降らせて敵を攻撃する。\u000b1撃目：攻撃力の<color=#ec6d21>&Param1&</color>の風属性の通常攻撃ダメージを与える。\u000b2撃目：攻撃力の<color=#ec6d21>&Param2&</color>の風属性の通常攻撃ダメージを与える。\u000b3撃目：攻撃力の<color=#ec6d21>&Param3&</color>の風属性の通常攻撃ダメージを与える。\u000b4撃目：シャロプレスを発生させ、攻撃力の<color=#ec6d21>&Param4&</color>の風属性のスキルダメージを与える。",
+      "descKR": "하늘에서 떨어지는 물체를 생성해 공격한다. \u000b1단계: 공격력 <color=#ec6d21>&Param1&</color>의 바람 속성 일반 공격 피해\u000b2단계: 공격력 <color=#ec6d21>&Param2&</color>의 바람 속성 일반 공격 피해\u000b3단계: 공격력 <color=#ec6d21>&Param3&</color>의 바람 속성 일반 공격 피해\u000b4단계: 「샤로 프레스」를 생성해 공격력 <color=#ec6d21>&Param4&</color>의 바람 속성 스킬 피해를 입힌다.",
+      "damageType": [
+        "Auto Attack (4.47e, from Normal attack, scale with Normal attack)",
+        "Auto Attack (3.88e, from Normal attack, scale with Normal attack)",
+        "Auto Attack (3.28e, from Normal attack, scale with Normal attack)",
+        "Skill (2.98e, from Skill, scale with Normal attack)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": [
+        "37.8%/43.4%/49.1%/66.1%/71.4%/76.7%/87.3%/91.8%/96.3%/105%/113%/121%/128%",
+        "41.4%/47.6%/53.9%/72.5%/78.3%/84.1%/95.7%/101%/106%/116%/124%/132%/140%",
+        "47.6%/54.7%/61.8%/83.2%/89.9%/96.6%/110%/116%/121%/133%/142%/152%/161%",
+        "42.8%/49.2%/55.7%/74.9%/80.9%/86.9%/98.9%/104%/109%/119%/128%/137%/145%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Auto Attack (4.47e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "166100001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0.85s (0.8667s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ],
+          "damageTag": [
+            "166NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (3.88e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "166100002",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0.85s (0.8667s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ],
+          "damageTag": [
+            "166NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Auto Attack (3.28e, from Normal attack, scale with Normal attack)",
+          "hitDamageId": "166100003",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0.85s (0.8667s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ],
+          "damageTag": [
+            "166NrmAtk"
+          ]
+        },
+        {
+          "damageType": "Skill (2.98e, from Skill, scale with Normal attack)",
+          "hitDamageId": "166100004",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 3s (3.0333s), hit delay 0.65s (0.6667s), hit interval 0s, 1 hits, Circle (radius 4)"
+          ],
+          "damageTag": [
+            "166NrmAtk",
+            "166QiEFall",
+            "166QiE"
+          ]
+        }
+      ],
+      "icon": "16601_Normal"
+    },
+    "skill": {
+      "id": 16631000,
+      "name": "Jingle Bells",
+      "nameCN": "铃儿响叮当",
+      "nameJP": "メリーベルパーティー",
+      "nameKR": "징글벨",
+      "cooldown": "11s",
+      "energyLimit": 38.79,
+      "desc": "Waves the staff continuously for 3s, firing 2 Snowish Bells at the target every 0.5s. Each bell deals <color=#ec6d21>&Param1&</color> of ATK as Ventus Skill DMG. Then summons Sherlock Slam to deal <color=#ec6d21>&Param2&</color> of ATK as Ventus Skill DMG.\nJingle Bells (Main Skill) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "descCN": "持续摇动法杖3秒，每0.5秒发射2发「雪愿铃铛」攻击目标，每发造成攻击力<color=#ec6d21>&Param1&</color>风系技能伤害。随后产生「夏洛克重压」造成攻击力<color=#ec6d21>&Param2&</color>风系技能伤害。\u000b主控技「铃儿响叮当」可触发##风系印记#1017#，产生「绽放」：造成攻击力&Param3&的范围风系印记伤害。",
+      "descJP": "3秒間、杖を掲げて、0.5秒ごとに雪願の鈴を2発放ち、敵を攻撃する。雪願の鈴1発につき攻撃力の<color=#ec6d21>&Param1&</color>の風属性のスキルダメージを与える。続けてシャロプレスが発生し、攻撃力の<color=#ec6d21>&Param2&</color>の風属性のスキルダメージを与える。\u000b主力スキルは##風属性の印#1017#を発動させることができる。発動させると、満開を発生させ、範囲内の敵に攻撃力の&Param3&の風属性の印ダメージを与える。",
+      "descKR": "지팡이를 3초 동안 지속적으로 흔들며, 0.5초마다 「소원의 종」 2개를 발사해 목표를 공격한다. 각각 공격력 <color=#ec6d21>&Param1&</color>의 바람 속성 스킬 피해를 입힌다. 이후 「샤로 프레스」를 생성해 공격력 <color=#ec6d21>&Param2&</color>의 바람 속성 스킬 피해를 입힌다. \u000b메인 스킬 「징글벨」이 ##바람 속성 표식#1017#을 발동하며, 「만개」를 생성해 공격력 &Param3&의 바람 속성 범위 표식 피해를 입힌다.",
+      "damageType": [
+        "Skill (3.05e, from Skill, scale with Skill)",
+        "Skill (2.19e, from Skill, scale with Skill)",
+        "Mark (scale with Upgrade)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": [
+        "36.2%/41.6%/47.1%/63.4%/68.4%/73.5%/83.6%/88%/92%/101%/108%/115%/123%",
+        "208%/240%/271%/365%/394%/423%/481%/506%/531%/581%/623%/665%/706%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Skill (3.05e, from Skill, scale with Skill)",
+          "hitDamageId": "166300001",
+          "hitSources": [
+            "AdventureBullet(Snapshot): 15 speed, 1.5s lifetime, pierce, Rectangle (5 × 2)"
+          ],
+          "damageTag": [
+            "166MainSkillBell",
+            "166WindTagTrigger",
+            "166P6P10"
+          ]
+        },
+        {
+          "damageType": "Skill (2.19e, from Skill, scale with Skill)",
+          "hitDamageId": "166300002",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 3s (3.0333s), hit delay 0.65s (0.6667s), hit interval 0s, 1 hits, Circle (radius 4)"
+          ],
+          "damageTag": [
+            "166QiEFall",
+            "166WindTagTrigger",
+            "166QiE",
+            "166P6P10"
+          ]
+        },
+        {
+          "damageType": "Mark (scale with Upgrade)",
+          "hitDamageId": "166000001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 3s (3.0333s), hit delay 0.2s (0.2333s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ]
+        }
+      ],
+      "icon": "16601_Skill_Main"
+    },
+    "supportSkill": {
+      "id": 16632000,
+      "name": "Cream Rush",
+      "nameCN": "奶油大突袭",
+      "nameJP": "クリームシャロ",
+      "nameKR": "크림 대습격",
+      "cooldown": "12s",
+      "desc": "Snowish Nazuna rides Sherlock forward in a charge, crashing into the target to deal <color=#ec6d21>&Param1&</color> of ATK as AoE Ventus Skill DMG, and creates Cream Domain that lasts for 5s. This effect can only be triggered once per cast. The Cream Domain deals <color=#ec6d21>&Param2&</color> of ATK as AoE Ventus Ultimate DMG every 0.5s.\nCream Rush (Support Skill) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "descCN": "圣夜小禾骑乘夏洛克向前冲锋撞击，造成攻击力<color=#ec6d21>&Param1&</color>的范围风系技能伤害。同时产生「奶油领域」持续5秒，该效果每次技能最多触发1次。「奶油领域」每0.5秒造成攻击力<color=#ec6d21>&Param2&</color>的范围风系绝招伤害。\u000b援护技「奶油大突袭」可触发##风系印记#1017#，产生「绽放」：造成攻击力&Param3&的范围风系印记伤害。",
+      "descJP": "ナズナ（聖夜）はシャロに乗って前方へ突進し、範囲内の敵に攻撃力の<color=#ec6d21>&Param1&</color>の風属性のスキルダメージを与え、同時にデコレーションエリアを5秒間展開する。この効果はスキル1回につき1回まで発動できる。\u000bデコレーションエリアは0.5秒ごとに範囲内の敵に攻撃力の<color=#ec6d21>&Param2&</color>の風属性の必殺技ダメージを与える。\u000b支援スキルは##風属性の印#1017#を発動させることができる。発動させると、満開を発生させ、範囲内の敵に攻撃力の&Param3&の風属性の印ダメージを与える。",
+      "descKR": "나즈나(이브)가 샤로를 타고 전방으로 돌진하고, 공격력 <color=#ec6d21>&Param1&</color>의 바람 속성 범위 스킬 피해를 입힌다. 동시에 「크림 영역」을 생성해 5초 동안 지속된다. 해당 효과는 스킬을 시전할 때마다 최대 1회 발동한다. 「크림 영역」은 0.5초마다 공격력 <color=#ec6d21>&Param2&</color>의 바람 속성 범위 필살기 피해를 입힌다.\u000b지원 스킬 「크림 대습격」이 ##바람 속성 표식#1017#을 발동하고, 「만개」를 생성해 공격력 &Param3&의 바람 속성 범위 표식 피해를 입힌다.",
+      "damageType": [
+        "Skill (from Skill, scale with Skill)",
+        "Ultimate (from Skill, scale with Skill)",
+        "Mark (scale with Upgrade)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [],
+      "params": [
+        "249%/286%/323%/435%/470%/504%/574%/604%/634%/693%/743%/793%/842%",
+        "95%/109%/123%/166%/179%/192%/219%/230%/242%/265%/284%/302%/321%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "paramsTooltips": [
+        {
+          "damageType": "Skill (from Skill, scale with Skill)",
+          "hitDamageId": "166300011",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 1s (1.0333s), hit delay 0s, hit interval 0s, 1 hits, Circle (radius 4)"
+          ],
+          "areaEffectVariants": [
+            {
+              "class": "AreaEffectEntity",
+              "snapshot": true,
+              "duration": 1,
+              "hitDelay": 0,
+              "hitInterval": 0,
+              "hits": 1,
+              "shape": "circle",
+              "radius": 3,
+              "size": "radius 3"
+            }
+          ],
+          "damageTag": [
+            "SkillSupDashBoom",
+            "166WindTagTrigger"
+          ]
+        },
+        {
+          "damageType": "Ultimate (from Skill, scale with Skill)",
+          "hitDamageId": "166300012",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 5s (5.0333s), hit delay 0s, hit interval 0.5s (0.5333s), 10 hits, Circle (radius 4)"
+          ],
+          "areaEffectVariants": [
+            {
+              "class": "AreaEffectEntity",
+              "snapshot": true,
+              "duration": 10,
+              "hitDelay": 0,
+              "hitInterval": 0.5,
+              "hits": 19,
+              "shape": "circle",
+              "radius": 8,
+              "size": "radius 8"
+            },
+            {
+              "class": "AreaEffectEntity",
+              "snapshot": true,
+              "duration": 5,
+              "hitDelay": 0,
+              "hitInterval": 0.5,
+              "hits": 10,
+              "shape": "circle",
+              "radius": 8,
+              "size": "radius 8"
+            },
+            {
+              "class": "AreaEffectEntity",
+              "snapshot": true,
+              "duration": 10,
+              "hitDelay": 0,
+              "hitInterval": 0.5,
+              "hits": 19,
+              "shape": "circle",
+              "radius": 4
+            }
+          ],
+          "damageTag": [
+            "166WindTagTrigger",
+            "166Ultra",
+            "SkillSupCakeOcean"
+          ]
+        },
+        {
+          "damageType": "Mark (scale with Upgrade)",
+          "hitDamageId": "166000001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 3s (3.0333s), hit delay 0.2s (0.2333s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ]
+        }
+      ],
+      "icon": "16601_Skill_Support"
+    },
+    "ultimate": {
+      "id": 16640000,
+      "name": "Cake Waltz",
+      "nameCN": "蛋糕轮舞曲",
+      "nameJP": "ベリーメリーケーキ",
+      "nameKR": "케이크 론도",
+      "cooldown": "40s",
+      "energy": 200,
+      "desc": "Snowish Nazuna and Sherlock make a strawberry cake, granting the Main Trekker Sweet Time for &Param1&s. While Sweet Time is active, fires 2 Cream Missiles at the target every 0.5s, each dealing <color=#ec6d21>&Param2&</color> of ATK as AoE Ventus Ultimate DMG.\nCake Waltz (Ultimate) can trigger ##Ventus Mark#1017# and create a Blossom, dealing &Param3& of ATK as AoE Ventus Mark DMG.",
+      "descCN": "圣夜小禾和夏洛克制作草莓蛋糕，为主控角色附加「甜蜜时光」：持续&Param1&秒，期间每0.5秒发射2发「奶油飞弹」攻击目标，每发造成攻击力<color=#ec6d21>&Param2&</color>的范围风系绝招伤害。\u000b绝招「蛋糕轮舞曲」可触发##风系印记#1017#，产生「绽放」：造成攻击力&Param3&的范围风系印记伤害。",
+      "descJP": "ナズナ（聖夜）とシャロがイチゴのケーキを作り、主力巡遊者にスイートタイムを&Param1&秒間付与する。スイートタイム持続中は0.5秒ごとにミサイルケーキを2発放ち、1発につき範囲内の敵に攻撃力の<color=#ec6d21>&Param2&</color>の風属性の必殺技ダメージを与える。\u000b必殺技は##風属性の印#1017#を発動させることができる。発動させると、満開を発生させ、範囲内の敵に攻撃力の&Param3&の風属性の印ダメージを与える。",
+      "descKR": "나즈나(이브)와 샤로가 딸기 케이크를 제작해, 메인 캐릭터에게 「달콤한 시간」을 부여한다. &Param1&초간 지속되며, 기간 중 0.5초마다 「크림 미사일」 2발을 발사해 목표를 공격한다. 각각 공격력 <color=#ec6d21>&Param2&</color>의 바람 속성 범위 필살기 피해를 입힌다. \u000b필살기 「케이크 론도」가 ##바람 속성 표식#1017#을 발동하고, 「만개」를 생성해 공격력 &Param3&의 바람 속성 범위 표식 피해를 입힌다.",
+      "damageType": [
+        "Ultimate (from Ultimate, scale with Ultimate)",
+        "Mark (scale with Upgrade)"
+      ],
+      "effectType": [],
+      "addAttrType": [],
+      "buffIcon": [
+        "Icon_Buff_16601_Ultra"
+      ],
+      "buffs": [
+        {
+          "id": 16600013,
+          "icon": "Icon_Buff_16601_Ultra",
+          "duration": 10
+        }
+      ],
+      "params": [
+        10,
+        "61%/70%/79%/106%/114%/123%/140%/147%/154%/169%/181%/193%/205%",
+        "15.4%/17.7%/20%/26.9%/29%/31.2%/35.5%/37.3%/39.2%"
+      ],
+      "paramsTooltips": [
+        {
+          "buffIcon": "Icon_Buff_16601_Ultra",
+          "buffId": 16600013,
+          "buffDuration": 10
+        },
+        {
+          "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
+          "hitDamageId": "166900001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 1s (1.0333s), hit delay 0s, hit interval 0s, 1 hits, Circle (radius 3)"
+          ],
+          "areaEffectVariants": [
+            {
+              "class": "AreaEffectEntity",
+              "snapshot": true,
+              "duration": 1,
+              "hitDelay": 0,
+              "hitInterval": 0,
+              "hits": 1,
+              "shape": "circle",
+              "radius": 4,
+              "size": "radius 4"
+            }
+          ],
+          "damageTag": [
+            "166Ultra",
+            "166WindTagTrigger",
+            "166P3"
+          ]
+        },
+        {
+          "damageType": "Mark (scale with Upgrade)",
+          "hitDamageId": "166000001",
+          "hitSources": [
+            "AreaEffectEntity(Snapshot): duration 3s (3.0333s), hit delay 0.2s (0.2333s), hit interval 0s, 1 hits, Circle (radius 3)"
+          ]
+        }
+      ],
+      "icon": "16601_Ultra"
     }
   }
 }

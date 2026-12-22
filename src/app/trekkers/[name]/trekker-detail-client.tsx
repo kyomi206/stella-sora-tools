@@ -1822,6 +1822,12 @@ export default function TrekkerDetailClient({
                 Max Lv: {inspectedPotential.maxLevel}
               </span>
 
+              {inspectedPotential.energyLimit !== undefined && (
+                <span className="px-2 py-0.5 rounded bg-surface-elevated border border-border-subtle text-slate-600 dark:text-white/80 tabular-nums">
+                  Energy Limit: {inspectedPotential.energyLimit}
+                </span>
+              )}
+
               {inspectedPotential.damageType && inspectedPotential.damageType.map((dt, idx) => (
                 <span
                   key={idx}

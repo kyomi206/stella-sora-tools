@@ -59,3 +59,12 @@ test('missing encyclopedia entries never generate links to nonexistent pages', (
   assert.equal(getRoadmapTargetHref({ ...kaede, characterId: 999999 }), undefined);
   assert.equal(getRoadmapTargetHref({ ...labor, discId: 999999 }), undefined);
 });
+
+test('the Snowy Night exchange has no separate bar or extension past the playable deadline', () => {
+  const festival = data.find(i => i.id === 'event-snowy-night-duel-dec26')!;
+  const exchange = data.find(i => i.id === 'event-snowy-night-duel-shop-dec26')!;
+  for (const selection of [[festival, exchange], [exchange]]) {
+    const entries = buildRoadmapTimelineEntries(selection, data);
+    assert.deepEqual(entries.map(e => [e.item.id, e.endDate, e.shop?.id]), [[festival.id, festival.endDate, exchange.id]]);
+  }
+});

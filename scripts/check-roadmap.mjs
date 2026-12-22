@@ -202,3 +202,23 @@ test('shop-only search keeps the event bar at play duration and exposes the clos
     assert.ok(await card.evaluate((node) => node === document.activeElement));
   }, { fixedAt: '2026-12-16T00:00:00Z' });
 });
+
+test('2.3 dual-rate-up exposes all four encyclopedia targets without adding a separate shop bar', async () => {
+  await withRoadmap(async (page) => {
+    const port = await getTimeline(page);
+    const card = port.locator('[data-roadmap-item="banner-gacha-10166"]');
+    for (const [name, href] of [
+      ['Trekker: Snowish Nazuna', '/trekkers/Snowish%20Nazuna'],
+      ['Trekker: Snowish Laru', '/trekkers/Snowish%20Laru'],
+      ['Runic Disc: Starlight in My Palm', '/discs/starlight-in-my-palm'],
+      ['Runic Disc: Snowy Night Surprise', '/discs/snowy-night-surprise'],
+    ]) {
+      const link = card.getByRole('link', { name, exact: true });
+      assert.equal(await link.getAttribute('href'), href);
+    }
+    await search(page).fill('Snowish Laru');
+    await results(page).getByRole('button', { name: /Snowish Nazuna.*Snowish Laru/ }).first().click();
+    await card.waitFor();
+    assert.equal(await port.locator('[data-roadmap-item="event-snowy-night-duel-shop-dec26"]').count(), 0);
+  }, { fixedAt: '2026-12-22T11:00:00Z' });
+});

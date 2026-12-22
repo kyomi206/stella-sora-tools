@@ -1533,7 +1533,8 @@
       "damageType": [
         "Skill (from Skill, scale with Skill)"
       ],
-      "briefDesc": "The Main Skill reloads only one bullet. After casting, the next shot deals additional DMG."
+      "briefDesc": "The Main Skill reloads only one bullet. After casting, the next shot deals additional DMG.",
+      "energyLimit": 9.33
     },
     {
       "id": 510802,
@@ -1559,7 +1560,8 @@
       "damageType": [
         "Skill (from Skill, scale with Skill)"
       ],
-      "briefDesc": "When Incendiary Shells deal DMG, inflicts burn on targets hit."
+      "briefDesc": "When Incendiary Shells deal DMG, inflicts burn on targets hit.",
+      "energyLimit": 9.33
     },
     {
       "id": 510803,
@@ -2236,16 +2238,16 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_01",
-      "descTemplate": "When casting Elegant Parade (Main Skill), Firenze deals an additional <color=#0abec5>&Param1& x3</color> of ATK as AoE Umbra Skill DMG.",
+      "descTemplate": "When casting Elegant Parade (Main Skill), Firenze deals an additional <color=#0abec5>&Param1& x3</color> of ATK as AoE Umbra Skill DMG. Firenze gains Super Armor when casting Elegant Parade (Main Skill).",
       "params": [
-        "55%/63%/71%/95%/103%/111%/126%/133%/139%/152%/163%/174%/185%"
+        "85%/97%/110%/148%/160%/172%/195%/205%/216%/236%/253%/270%/287%"
       ],
       "maxLevel": 1,
       "effectType": [],
       "damageType": [
         "Skill (3.5e, from Skill, scale with Skill)"
       ],
-      "briefDesc": "The Main Skill deals additional damage."
+      "briefDesc": "The Main Skill deals additional damage. Casting Elegant Parade (Main Skill) grants Super Armor."
     },
     {
       "id": 511002,
@@ -2260,21 +2262,24 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_02",
-      "descTemplate": "After Firenze's Elegant Parade (Main Skill) deals DMG <color=#0abec5>6</color> times, it creates a domain for &Param1&s, dealing <color=#0abec5>&Param2&</color> of ATK as AoE Umbra Skill DMG every 0.5s and increases Firenze's &Param3& by <color=#0abec5>&Param4&</color>. The domain's DMG can trigger Umbra Mark.",
+      "descTemplate": "After Firenze's Elegant Parade (Main Skill) deals DMG <color=#0abec5>6</color> times, it creates a domain for &Param1&s. When active, it deals <color=#0abec5>&Param2&</color> of ATK as AoE Umbra Skill DMG every 0.5s, and increases Firenze's &Param3& by <color=#0abec5>&Param4&</color> and &Param5& by <color=#0abec5>&Param6&</color>. The domain's DMG can trigger ##Umbra Mark#1019#.",
       "params": [
         7,
-        "67%/77%/87%/118%/127%/137%/155%/164%/172%/188%/201%/215%/228%",
+        "95%/109%/123%/166%/179%/193%/219%/231%/242%/265%/284%/303%/322%",
         "Skill DMG",
-        "5%"
+        "45%",
+        "DEF",
+        110
       ],
       "maxLevel": 1,
       "effectType": [
-        "ELEMENTTYPE_:(Umbra) Skill DMG"
+        "ELEMENTTYPE_:(Umbra) Skill DMG",
+        "DEF (base)"
       ],
       "damageType": [
         "Skill (from Skill, scale with Skill)"
       ],
-      "briefDesc": "When Firenze's Main Skill deals DMG for a certain number of times, she creates a domain that deals continuous AoE DMG and boosts her Skill DMG."
+      "briefDesc": "When Firenze's Main Skill deals DMG for a certain number of times, she creates a domain that deals continuous AoE DMG and boosts her Skill DMG and DEF."
     },
     {
       "id": 511003,
@@ -2289,14 +2294,14 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "11001_Potential_03",
-      "descTemplate": "Firenze generates <color=#0abec5>1</color> Shadow Clone every <color=#0abec5>5</color>s.\nWhen casting Elegant Parade (Main Skill), increases the number of Shadow Clones summoned by <color=#0abec5>&Param1&</color>.",
+      "descTemplate": "Firenze generates <color=#0abec5>1</color> ##Shadow Clone#4002# every <color=#0abec5>4</color>s.\nWhen casting Elegant Parade (Main Skill), increases the number of ##Shadow Clones#4002# summoned by <color=#0abec5>&Param1&</color>.",
       "params": [
         1
       ],
       "maxLevel": 1,
       "effectType": [],
       "damageType": [],
-      "briefDesc": "Firenze automatically summons Shadow CloneShadow Clone is Firenze's minion and has 100% of Firenze's ATK. It is immune to DMG and lasts for 5s. Up to 2 Shadow Clones can exist at the same time.. When casting the Main Skill, increases the number of Shadow CloneShadow Clone is Firenze's minion and has 100% of Firenze's ATK. It is immune to DMG and lasts for 5s. Up to 2 Shadow Clones can exist at the same time. summoned."
+      "briefDesc": "Firenze automatically summons ##Shadow Clones#4002#. When casting the Main Skill, increases the number of ##Shadow Clones#4002# summoned."
     },
     {
       "id": 511004,
@@ -2313,7 +2318,7 @@
       "icon": "11001_Potential_04",
       "descTemplate": "Upon vanishing, Firenze's Shadow Clones will explode, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Umbra Minion DMG.\nThe max limit of Shadow Clones increases by <color=#0abec5>&Param2&</color> for every other Umbra Trekker in the squad.",
       "params": [
-        "117%/135%/152%/205%/221%/238%/271%/285%/299%/327%/350%/374%/397%",
+        "187%/215%/244%/328%/354%/380%/433%/455%/478%/523%/560%/598%/635%",
         1
       ],
       "maxLevel": 1,
@@ -2338,7 +2343,7 @@
       "icon": "11001_Potential_01",
       "descTemplate": "When Firenze deals Skill DMG, there is a &Param2& chance to deal an additional <color=#ec6d21>&Param1&</color> of ATK as Umbra Skill DMG. The chance is increased to &Param3& if the target is inflicted with Umbra Burn. This effect can only be triggered &Param4& times every second.",
       "params": [
-        "64%/103%/141%/180%/218%/256%/295%/333%/372%",
+        "90%/145%/199%/253%/307%/362%/416%/470%/524%",
         "40%",
         "80%",
         2
@@ -2392,7 +2397,7 @@
       "descTemplate": "When Firenze deals DMG with an Auto Attack, increases her &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to <color=#ec6d21>&Param4&</color> times. The effect ends if Elegant Parade (Main Skill) is cast.",
       "params": [
         "Skill DMG",
-        "4%/6%/9%/11%/13%/15%/18%/20%/22%",
+        "6%/9%/13%/16%/20%/23%/27%/30%/34%",
         5,
         3
       ],
@@ -2418,7 +2423,7 @@
       "icon": "11001_Potential_03",
       "descTemplate": "Shadow Clone lasts <color=#ec6d21>&Param1&</color>s longer on the battlefield. Also increases &Param2& by <color=#ec6d21>&Param3&</color>.",
       "params": [
-        "1/1/1/2/2/3/3/3/4",
+        "1/2/3/4/5/6/6/6/6",
         "Minion DMG",
         "19%/31%/43%/54%/66%/77%/89%/101%/112%"
       ],
@@ -2467,17 +2472,20 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "11001_Potential_04",
-      "descTemplate": "For each Umbra Trekker in the squad, increases Firenze's &Param1& by <color=#ec6d21>&Param2&</color>.",
+      "descTemplate": "For each Umbra Trekker in the squad, increases Firenze's &Param1& by <color=#ec6d21>&Param2&</color>. When Firenze triggers an ##Umbra Mark#1019#, restores <color=#ec6d21>&Param3&</color> Energy to herself. This effect can only be triggered up to &Param5& times every &Param4&s.",
       "params": [
         "Umbra DMG",
-        "7%/11%/15%/19%/23%/27%/31%/35%/39%"
+        "7%/11%/15%/19%/23%/27%/31%/35%/39%",
+        "2.06/2.75/3.44/4.13/4.82/5.5/6.19/6.88/7.57",
+        1,
+        1
       ],
       "maxLevel": 9,
       "effectType": [
         "Umbra DMG (base)"
       ],
       "damageType": [],
-      "briefDesc": "Each Umbra Trekker in the squad increases Firenze's Umbra DMG."
+      "briefDesc": "Each Umbra Trekker in the squad increases Firenze's Umbra DMG. When Firenze triggers an ##Umbra Mark#1019#, restores a certain amount of Energy to herself."
     },
     {
       "id": 511013,
@@ -2520,7 +2528,7 @@
       "icon": "11001_Potential_03",
       "descTemplate": "Increases Shadow Clone's max limit by &Param1& and &Param2& by <color=#ec6d21>&Param3&</color>.",
       "params": [
-        1,
+        2,
         "Umbra DMG",
         "14%/22%/31%/39%/47%/55%/64%/72%/80%"
       ],
@@ -10843,7 +10851,7 @@
       "rarity": "rare",
       "rarityNum": 1,
       "icon": "Common_Potential_14",
-      "descTemplate": "When dodging, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "descTemplate": "Kaede can dodge one more time. When dodging, increases Kaede's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
       "params": [
         "ATK",
         "12%/19.2%/26.4%/33.6%/40.8%/48%/52.8%/56.4%/60%",
@@ -10854,7 +10862,7 @@
         "ATK (%)"
       ],
       "damageType": [],
-      "briefDesc": "When dodging, increases Kaede's ATK."
+      "briefDesc": "Kaede can dodge one more time. When dodging, increases her &Param1&."
     },
     {
       "id": 512113,
@@ -10992,7 +11000,7 @@
       "rarity": "core",
       "rarityNum": 0,
       "icon": "12101_Potential_22",
-      "descTemplate": "After casting Ember Sanctuary (Support Skill), periodically gains Whirlblade, up to 6 stacks.\nWhile Sanctuary is active, each time Kaede gains Whirlblade, she fires a Whirling Hexblade from the Main Trekker at their target, dealing <color=#0abec5>&Param1&</color> of ATK as Ignis Skill DMG and applying Ignis Mark: Sacred Flame.",
+      "descTemplate": "After casting Ember Sanctuary (Support Skill), gains 1 stack of ##Whirlblade#4061# per second, up to 6 stacks.\nWhile ##Sanctuary#4060# is active, each time Kaede gains ##Whirlblade#4061#, she fires a Whirling Hexblade from the Main Trekker at their target, dealing <color=#0abec5>&Param1&</color> of ATK as Ignis Skill DMG and inflicting ##Ignis Mark: Sacred Flame#2013#.",
       "params": [
         "162%/187%/211%/284%/307%/330%/375%/395%/414%/455%/487%/516%/546%"
       ],
@@ -11001,7 +11009,7 @@
       "damageType": [
         "Skill (from Skill, scale with Skill)"
       ],
-      "briefDesc": "After casting Ember Sanctuary (Support Skill), periodically gains . While is active, upon gaining , fires Whirling Hexblade at the Main Trekker's target and applies ."
+      "briefDesc": "After casting Ember Sanctuary (Support Skill), periodically gains ##Whirlblade#4061#.\nWhile ##Sanctuary#4060# is active, upon gaining ##Whirlblade#4061#, fires Whirling Hexblade at the Main Trekker's target and inflicts ##Ignis Mark: Sacred Flame#2013#."
     },
     {
       "id": 512123,
@@ -14491,7 +14499,8 @@
       "damageType": [
         "Skill (from Skill, scale with Skill)"
       ],
-      "briefDesc": "Extends the duration of Donna's AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State. While AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State is active, Auto Attacks accumulate water orbs which will all be fired to deal DMG after AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State ends."
+      "briefDesc": "Extends the duration of Donna's AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State. While AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State is active, Auto Attacks accumulate water orbs which will all be fired to deal DMG after AgileDonna more agile, enhancing her Auto Attacks and allowing her to shoot while moving. State ends.",
+      "energyLimit": 3.09
     },
     {
       "id": 513002,
@@ -14756,7 +14765,8 @@
       "damageType": [
         "Minion (from Skill)"
       ],
-      "briefDesc": "The Advertising DollAdvertising Doll inherits 100% of Donna's Base Max HP and 100% of her ATK for 12s. gains a shield. When the shield disappears, deals AoE DMG."
+      "briefDesc": "The Advertising DollAdvertising Doll inherits 100% of Donna's Base Max HP and 100% of her ATK for 12s. gains a shield. When the shield disappears, deals AoE DMG.",
+      "energyLimit": 3.09
     },
     {
       "id": 513012,
@@ -18359,11 +18369,11 @@
       "params": [
         "11%/15%/18%/22%/25%/29%/33%/36%/40%",
         10,
-        "FRONT_ADD_ENERGY"
+        "Charge Efficiency (Main)"
       ],
       "maxLevel": 9,
       "effectType": [
-        "PLAYER_:FRONT_ADD_ENERGY (base)"
+        "PLAYER_:Charge Efficiency (Main) (base)"
       ],
       "damageType": [],
       "briefDesc": "Energy Charge Efficiency increases when Mistique casts the Main Skill or Support Skill."
@@ -19936,7 +19946,8 @@
       "damageType": [
         "Skill (0.62e, from Skill, scale with Skill)"
       ],
-      "briefDesc": "When Sparkla is in Bunny Rapid Fire ModeHold the Main Skill Button to enter a rapid attack mode that deals multiple instances of DMG over a period of time., activates Bunny Rapid Fire to deal damage. Can trigger Terra MarkThe generic name for all Terra Marks. When triggered by specific Terra Trekkers' attacks, the status is removed, and a special effect is activated.. When in an All-Terra squad, increases Bunny Rapid Fire's Skill DMG."
+      "briefDesc": "When Sparkla is in Bunny Rapid Fire ModeHold the Main Skill Button to enter a rapid attack mode that deals multiple instances of DMG over a period of time., activates Bunny Rapid Fire to deal damage. Can trigger Terra MarkThe generic name for all Terra Marks. When triggered by specific Terra Trekkers' attacks, the status is removed, and a special effect is activated.. When in an All-Terra squad, increases Bunny Rapid Fire's Skill DMG.",
+      "energyLimit": 13
     },
     {
       "id": 514002,
@@ -19991,7 +20002,8 @@
       "damageType": [
         "Skill (2.67e, from Skill, scale with Skill)"
       ],
-      "briefDesc": "When Sparkla is in Bunny Jaws ModeSelect the Main Skill Button to enter a slow attack mode that deals AoE DMG for a period of time., activates Bunny Roar to deal damage. Can trigger Terra MarkThe generic name for all Terra Marks. When triggered by specific Terra Trekkers' attacks, the status is removed, and a special effect is activated.. When channeling Bunny Roar, Sparkla cannot move or dodge. When in an All-Terra squad, Sparkla gains a shield while Bunny Roar is active and increases the Skill DMG of Bunny Roar."
+      "briefDesc": "When Sparkla is in Bunny Jaws ModeSelect the Main Skill Button to enter a slow attack mode that deals AoE DMG for a period of time., activates Bunny Roar to deal damage. Can trigger Terra MarkThe generic name for all Terra Marks. When triggered by specific Terra Trekkers' attacks, the status is removed, and a special effect is activated.. When channeling Bunny Roar, Sparkla cannot move or dodge. When in an All-Terra squad, Sparkla gains a shield while Bunny Roar is active and increases the Skill DMG of Bunny Roar.",
+      "energyLimit": 8
     },
     {
       "id": 514004,
@@ -22976,7 +22988,8 @@
       "damageType": [
         "Skill (3.86e, from Skill, scale with Skill)"
       ],
-      "briefDesc": "Requires fewer Torrent Flash casts to unleash Torrent Flash: Scale. Also enhances Torrent Flash: Scale."
+      "briefDesc": "Requires fewer Torrent Flash casts to unleash Torrent Flash: Scale. Also enhances Torrent Flash: Scale.",
+      "energyLimit": 31.22
     },
     {
       "id": 514404,
@@ -30862,7 +30875,12 @@
       ],
       "maxLevel": 9,
       "effectType": [
-        "Aqua DMG Taken (base)"
+        "Aqua DMG Taken (base)",
+        "Ignis DMG Taken (base)",
+        "Terra DMG Taken (base)",
+        "Ventus DMG Taken (base)",
+        "Lux DMG Taken (base)",
+        "Umbra DMG Taken (base)"
       ],
       "damageType": [
         "Skill (from Skill)"
@@ -31504,7 +31522,9 @@
         "20%/32%/44%/56%/68%/80%/92%/104%/116%"
       ],
       "maxLevel": 6,
-      "effectType": [],
+      "effectType": [
+        "Terra Auto Attack DMG"
+      ],
       "damageType": [
         "Auto Attack (from Normal attack)"
       ],
@@ -32821,6 +32841,766 @@
       ],
       "damageType": [],
       "briefDesc": "While in the Starender state, Noya gains additional Crit DMG and regularly restores Energy."
+    }
+  ],
+  "166": [
+    {
+      "id": 516601,
+      "characterId": 166,
+      "name": "Symphony of Bells",
+      "nameCN": "铃声交响",
+      "nameJP": "ジングルケーン",
+      "nameKR": "방울 교향곡",
+      "icon": "16601_Potential_01",
+      "params": [
+        "Skill Crit Rate",
+        "15%"
+      ],
+      "effectType": [
+        "Skill Crit Rate (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "Increases the staff-waving duration of Jingle Bells (Main Skill) by <color=#0abec5>4.5</color>s and reduces the interval between each Snowish Bell fired by <color=#0abec5>35%</color>. Increases Snowish Nazuna's &Param1& by <color=#0abec5>&Param2&</color>.",
+      "briefDesc": "Increases the staff-waving duration of the Main Skill. Reduces the firing interval of Snowish Bells. Increases Snowish Nazuna's Skill Crit Rate.",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516602,
+      "characterId": 166,
+      "name": "Bellbound Messenger",
+      "nameCN": "循铃使者",
+      "nameJP": "鈴音の使者",
+      "nameKR": "방울 소리를 따르는 사자",
+      "icon": "16601_Potential_02",
+      "params": [
+        15,
+        "208%/240%/271%/365%/394%/423%/481%/506%/531%/581%/623%/665%/706%",
+        "Skill Crit Rate",
+        "20%"
+      ],
+      "effectType": [
+        "Skill Crit Rate (base)"
+      ],
+      "damageType": [
+        "Skill (2.19e, from Skill, scale with Skill)"
+      ],
+      "descTemplate": "When a Snowish Bell deals DMG to the Main Trekker's target, there is a <color=#0abec5>&Param1&%</color> chance to cast Sherlock Slam, dealing <color=#0abec5>&Param2&</color> of ATK as Ventus Skill DMG. This can be triggered once per second. While casting Jingle Bells (Main Skill), increases the number of Snowish Bells fired with each attack by <color=#0abec5>1</color>, and increases Snowish Nazuna's &Param3& by <color=#0abec5>&Param4&</color>.",
+      "briefDesc": "When a Snowish Bell deals DMG to the Main Trekker's target, there is a chance to cast Sherlock Slam. While casting the Main Skill, increases the number of Snowish Bells fired with each attack, and increases Snowish Nazuna's Skill Crit Rate.",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516603,
+      "characterId": 166,
+      "name": "Sweetheart Locked On",
+      "nameCN": "甜心锁定",
+      "nameJP": "スイートロックオン",
+      "nameKR": "달콤한 고정",
+      "icon": "16601_Potential_03",
+      "params": [
+        20,
+        6,
+        "135%/156%/176%/237%/256%/275%/313%/329%/346%/378%/405%/432%/459%"
+      ],
+      "effectType": [],
+      "damageType": [
+        "Ultimate (from Skill, scale with Skill)"
+      ],
+      "descTemplate": "When Snowish Nazuna gains the Sweet Time effect, extends its duration to <color=#0abec5>&Param1&</color>s. When Cream Missiles deal DMG to the Main Trekker's target <color=#0abec5>&Param2&</color> times, casts Sweet Pincer Attack to deal <color=#0abec5>&Param3&</color> of ATK as Ventus Ultimate DMG and triggers ##Ventus Mark#1017#. This effect can only be triggered once every 0.7s.",
+      "briefDesc": "When Snowish Nazuna gains the Sweet Time effect, increases its duration. When Cream Missiles deal DMG to the Main Trekker's target, triggers Sweet Pincer Attack and ##Ventus Mark#1017#.",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516604,
+      "characterId": 166,
+      "name": "Sweet Dominion",
+      "nameCN": "甜蜜统御",
+      "nameJP": "スイートフィーバー",
+      "nameKR": "달콤한 지배",
+      "icon": "16601_Potential_04",
+      "params": [
+        2,
+        2,
+        "Charge Efficiency (Main)",
+        "30%",
+        "Ultimate Crit Rate",
+        "24%"
+      ],
+      "effectType": [
+        "PLAYER_:Charge Efficiency (Main) (base)",
+        "Ultimate Crit Rate (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When other Ventus Trekkers deal DMG, reduces the Ultimate Cooldown of Cake Waltz by <color=#0abec5>&Param1&</color>s. This effect can be triggered <color=#0abec5>once</color> every <color=#0abec5>&Param2&</color>s. While Sweet Time is active, increases the number of Cream Missiles launched per fire by <color=#0abec5>1</color>. While Snowish Nazuna is under the effect of Sweet Time, her &Param3& is increased by <color=#0abec5>&Param4&</color>, and her &Param5& is increased by <color=#0abec5>&Param6&</color>.",
+      "briefDesc": "When other Ventus Trekkers deal DMG, reduces the Cooldown of Cake Waltz (Ultimate). While Sweet Time is active, increases the number of Cream Missiles launched per fire. Snowish Nazuna gains increased Charge Efficiency (Main) and Ultimate Crit Rate while under the effect of Sweet Time.",
+      "group": "mainCore",
+      "slot": "vanguard",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516605,
+      "characterId": 166,
+      "name": "Wish to the Sky",
+      "nameCN": "飞往天空的心愿",
+      "nameJP": "飛び入りパーティー",
+      "nameKR": "하늘로 날아간 소원",
+      "icon": "16601_Potential_05",
+      "params": [
+        77,
+        "71.5%/114%/157%/200%/243%/286%/329%/372%/415%",
+        "Skill Crit DMG",
+        "12%/19.2%/26.4%/33.6%/40.8%/48%/55.2%/62.4%/69.6%",
+        "Skill Crit DMG",
+        "7.5%/12%/16.5%/21%/25.5%/30%/34.5%/39%/43.5%"
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Skill Crit DMG"
+      ],
+      "damageType": [
+        "Skill (from Skill)"
+      ],
+      "descTemplate": "When Sherlock Slam is triggered, there is a &Param1&% chance to cast Sherlock Tour, dealing <color=#ec6d21>&Param2&</color> of ATK as Ventus Skill DMG and triggering ##Ventus Mark#1017#. This effect can only be triggered once every 0.7s. Increases the &Param3& dealt by ##Sherlock#4066# by <color=#ec6d21>&Param4&</color> and the &Param5& of Versatile Ventus Trekkers in the squad by <color=#ec6d21>&Param6&</color>.",
+      "briefDesc": "When Sherlock Slam is triggered, there is a chance to cast Sherlock Tour and trigger ##Ventus Mark#1017#. Increases the Skill Crit DMG dealt by ##Sherlock#4066# and the Skill Crit DMG of Versatile Ventus Trekkers in the squad.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516606,
+      "characterId": 166,
+      "name": "Home Alone",
+      "nameCN": "小鬼当家",
+      "nameJP": "助手のサポート",
+      "nameKR": "나 홀로 집에",
+      "icon": "16601_Potential_01",
+      "params": [
+        "DMG multiplier",
+        "4%/6.4%/8.8%/11.2%/13.6%/16%/16.8%/17.6%/18.4%",
+        "Ventus DMG",
+        "14%/22.4%/30.8%/39.2%/47.6%/56%/58.8%/61.6%/64.4%"
+      ],
+      "effectType": [
+        "Ventus DMG (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "Increases Snowish Nazuna's &Param3& by <color=#ec6d21>&Param4&</color>. When there is only 1 Support Trekker in the squad, Snowish Nazuna gains Super Armor while casting Jingle Bells (Main Skill), increasing the &Param1& dealt by the Main Skill by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases Snowish Nazuna's Ventus DMG. When there is only 1 Support Trekker in the squad, Snowish Nazuna gains Super Armor while casting her Main Skill, and the DMG multiplier dealt by the Main Skill is increased.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516607,
+      "characterId": 166,
+      "name": "Snowish Partners",
+      "nameCN": "雪愿拍档",
+      "nameJP": "シャロのプレゼント",
+      "nameKR": "크리스마스 파트너",
+      "icon": "16601_Potential_02",
+      "params": [
+        "Skill DMG",
+        "1.6%/2.6%/3.6%/4.5%/5.5%/6.5%/6.8%/7.1%/7.5%",
+        "Skill Crit Rate",
+        "0.6%/1%/1.4%/1.8%/2.1%/2.5%/2.5%/2.5%/2.5%",
+        3,
+        10,
+        77,
+        77,
+        "0.9%/1.2%/1.4%/1.7%/1.9%/2.2%/2.2%/2.2%/2.2%",
+        1
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Skill DMG",
+        "Skill Crit Rate (base)",
+        "EFFECT_HP_RECOVERY"
+      ],
+      "damageType": [],
+      "descTemplate": "When Snowish Nazuna's HP is no higher than &Param7&% and ##Sherlock#4066# deals DMG, she has a &Param8&% chance to restore <color=#ec6d21>&Param9&</color> of her Max HP. This effect can only be triggered &Param10& times every 0.7s. When ##Sherlock#4066# deals DMG, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> and &Param3& by <color=#ec6d21>&Param4&</color> for &Param5&s, stacking up to &Param6& times.",
+      "briefDesc": "When Snowish Nazuna's HP is no higher than a set percentage and ##Sherlock#4066# deals DMG, she has a chance to restore her own HP. When ##Sherlock#4066# deals DMG, increases Snowish Nazuna's Skill DMG and Skill Crit Rate.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516608,
+      "characterId": 166,
+      "name": "Sweet Reflection",
+      "nameCN": "甜蜜反射",
+      "nameJP": "スペシャルホイップ",
+      "nameKR": "달콤한 반사",
+      "icon": "16601_Potential_08",
+      "params": [
+        5,
+        "46%/74%/101%/129%/157%/184%/212%/240%/267%",
+        "Ultimate Crit Rate",
+        "6.3%/10%/13.8%/17.5%/21.3%/25%/25%/25%/25%"
+      ],
+      "effectType": [],
+      "damageType": [
+        "Ultimate (from Skill)"
+      ],
+      "descTemplate": "When Sweet Pincer deals DMG, inflicts Cream on the target for &Param1&s. When Snowish Nazuna's Auto Attacks or Main Skill deal DMG to targets with Cream, triggers Cream Splash, dealing <color=#ec6d21>&Param2&</color> of ATK as AoE Ventus Ultimate DMG and triggers ##Ventus Mark#1017#. This effect can be triggered once per second. Increases the &Param3& dealt by Cake Waltz (Ultimate), Sweet Pincer, and Cream Splash by <color=#ec6d21>&Param4&</color>.",
+      "briefDesc": "When Sweet Pincer deals DMG, inflicts Cream on the target. When Snowish Nazuna deals DMG to targets with Cream, triggers Cream Splash and triggers ##Ventus Mark#1017#. Increases the Ultimate Crit Rate dealt by Cake Waltz (Ultimate), Sweet Pincer, and Cream Splash.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516609,
+      "characterId": 166,
+      "name": "Bells All Around",
+      "nameCN": "铃音满满",
+      "nameJP": "ジングルハーモニー",
+      "nameKR": "가득한 방울 소리",
+      "icon": "Common_Potential_22",
+      "params": [
+        50000,
+        "Ultimate Crit DMG",
+        "15%/24%/33%/42%/51%/60%/63%/66%/69%",
+        "Ultimate Crit Rate",
+        "2.5%/4%/5.5%/7%/8.5%/10%/10%/10%/10%"
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Ultimate Crit DMG",
+        "Ultimate Crit Rate (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When Snowish Nazuna casts Jingle Bells (Main Skill), restores her Ultimate Energy to full. This effect can only be triggered once every 5 min. While Jingle Bells is on cooldown, increases Snowish Nazuna's &Param2& by <color=#ec6d21>&Param3&</color> and &Param4& by <color=#ec6d21>&Param5&</color>.",
+      "briefDesc": "When Snowish Nazuna casts her Main Skill, restores her Ultimate Energy to full. While her Main Skill is on cooldown, increases her Ultimate Crit DMG and Ultimate Crit Rate.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516610,
+      "characterId": 166,
+      "name": "Bells' Rally",
+      "nameCN": "摇铃助威",
+      "nameJP": "ジングルエール",
+      "nameKR": "방울 응원",
+      "icon": "Common_Potential_5",
+      "params": [
+        "Ultimate Crit DMG",
+        "3.6%/5.8%/7.9%/10.1%/12.2%/14.4%/15.1%/15.8%/16.6%",
+        10,
+        5
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Ultimate Crit DMG"
+      ],
+      "damageType": [],
+      "descTemplate": "When Jingle Bells (Main Skill) deals DMG, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "briefDesc": "When the Main Skill deals DMG, increases Snowish Nazuna's Ultimate Crit DMG.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516611,
+      "characterId": 166,
+      "name": "Inspiration in the Snowwind",
+      "nameCN": "雪风中的鼓舞",
+      "nameJP": "雪風の贈り物",
+      "nameKR": "눈보라 속의 격려",
+      "icon": "Common_Potential_20",
+      "params": [
+        "Ventus PEN",
+        "8/13/18/22/27/32/37/42/46",
+        "Crit DMG",
+        "4.5%/7.2%/9.9%/12.6%/15.3%/18%/20.7%/23.4%/26.1%"
+      ],
+      "effectType": [
+        "Ventus PEN (base)",
+        "Crit DMG (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "For each Ventus Trekker in the squad, increases Snowish Nazuna's ##Ventus PEN#2073# by <color=#ec6d21>&Param2&</color> and other Ventus Trekkers' &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "briefDesc": "For each Ventus Trekker in the squad, increases Snowish Nazuna's ##Ventus PEN#2073# and other Ventus Trekkers' Crit DMG.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516612,
+      "characterId": 166,
+      "name": "Leap in the Snowwind",
+      "nameCN": "雪风中的轻跃",
+      "nameJP": "雪風のステップ",
+      "nameKR": "눈보라 속의 도약",
+      "icon": "Common_Potential_13",
+      "params": [
+        "DEF",
+        "40/64/88/112/136/160/168/176/184",
+        4
+      ],
+      "effectType": [
+        "DEF (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "Snowish Nazuna can dodge one more time. When Snowish Nazuna dodges or triggers ##Ventus Mark#1017#, increases &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "briefDesc": "Snowish Nazuna can dodge one more time. When Snowish Nazuna dodges or triggers ##Ventus Mark#1017#, increases DEF.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516613,
+      "characterId": 166,
+      "name": "Crossed Paths in the Snowwind",
+      "nameCN": "雪风中的交错",
+      "nameJP": "雪風のキャロル",
+      "nameKR": "눈보라 속의 교차",
+      "icon": "Common_Potential_23",
+      "params": [
+        "DEF PEN",
+        "8/12/17/21/26/30/32/33/35",
+        12,
+        2
+      ],
+      "effectType": [
+        "DEF PEN (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When a Ventus Trekker casts their Support Skill, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "briefDesc": "When a Ventus Trekker casts their Support Skill, increases Snowish Nazuna's DEF PEN.",
+      "group": "mainNormal",
+      "slot": "vanguard",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516641,
+      "characterId": 166,
+      "name": "Cream Splash",
+      "nameCN": "奶油飞溅",
+      "nameJP": "フォンダンクリーム",
+      "nameKR": "크림 스플래시",
+      "icon": "16601_Potential_41",
+      "params": [
+        "Ultimate DMG",
+        "10%/16%/22%/28%/34%/40%/42%/44%/46%"
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Ultimate DMG"
+      ],
+      "damageType": [],
+      "descTemplate": "Increases the Attack Range of the Cream Missiles fired by Cake Waltz (Ultimate). Increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases the Attack Range of the Cream Missiles fired by the Ultimate. Increases Snowish Nazuna's Ultimate DMG.",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516642,
+      "characterId": 166,
+      "name": "Endless Sweetness",
+      "nameCN": "甜蜜永无间",
+      "nameJP": "エンドレスクリスマス",
+      "nameKR": "영원한 달콤함",
+      "icon": "16601_Potential_41",
+      "params": [
+        "Skill Crit Rate",
+        "8%",
+        "ATK",
+        "9%/14.4%/19.8%/25.2%/30.6%/36%/37.8%/39.6%/41.4%"
+      ],
+      "effectType": [
+        "Skill Crit Rate (base)",
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "descTemplate": "Increases Snowish Nazuna's &Param1& by &Param2&. Increases her &Param3& by <color=#ec6d21>&Param4&</color> while Cake Waltz (Ultimate) is on cooldown.",
+      "briefDesc": "Increases Snowish Nazuna's Skill Crit Rate. Increases her ATK while her Ultimate is on cooldown.",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516643,
+      "characterId": 166,
+      "name": "Snowy Night Celebration",
+      "nameCN": "雪夜庆典",
+      "nameJP": "聖夜の甘い夢",
+      "nameKR": "설야의 축제",
+      "icon": "16601_Potential_41",
+      "params": [
+        "ATK",
+        "16%/25.6%/35.2%/44.8%/54.4%/64%/67.2%/70.4%/73.6%",
+        30
+      ],
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "descTemplate": "When casting Cake Waltz (Ultimate), increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.",
+      "briefDesc": "When casting the Ultimate, increases Snowish Nazuna's ATK.",
+      "group": "common",
+      "slot": "common",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516621,
+      "characterId": 166,
+      "name": "Multiple Assault",
+      "nameCN": "多重突袭",
+      "nameJP": "サービスタックル",
+      "nameKR": "다중 기습",
+      "icon": "16601_Potential_21",
+      "params": [],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "Increases the number of charge strikes of Cream Rush (Support Skill) by <color=#0abec5>3</color>.",
+      "briefDesc": "Increases the number of charge strikes of the Support Skill.",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516622,
+      "characterId": 166,
+      "name": "Coordinated Assault",
+      "nameCN": "联合突袭",
+      "nameJP": "飛び入り召喚",
+      "nameKR": "연합 기습",
+      "icon": "16601_Potential_22",
+      "params": [
+        "82.8%/95.2%/108%/145%/156%/168%/191%/201%/211%/231%/247%/264%/281%"
+      ],
+      "effectType": [],
+      "damageType": [
+        "Skill (from Skill, scale with Skill)"
+      ],
+      "descTemplate": "When Cream Rush (Support Skill)'s charge strikes deal DMG to the Main Trekker's target, casts Sherlock Tour, dealing <color=#0abec5>&Param1&</color> of ATK as Ventus Skill DMG and triggers ##Ventus Mark#1017#.",
+      "briefDesc": "When the Support Skill's charge strikes deal DMG to the Main Trekker's target, casts Sherlock Tour and triggers ##Ventus Mark#1017#.",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516623,
+      "characterId": 166,
+      "name": "Creamfrost Set",
+      "nameCN": "奶霜凝固",
+      "nameJP": "追加デコレーション",
+      "nameKR": "굳어 버린 크림",
+      "icon": "16601_Potential_23",
+      "params": [],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "Increases the duration of Cream Domain by <color=#0abec5>5</color>s.",
+      "briefDesc": "Increases the duration of Cream Domain.",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516624,
+      "characterId": 166,
+      "name": "Molten Burst",
+      "nameCN": "流心爆浆",
+      "nameJP": "炸裂ホイップ",
+      "nameKR": "터지는 크림 필링",
+      "icon": "16601_Potential_24",
+      "params": [
+        "73.4%/84.4%/95.5%/129%/139%/149%/170%/178%/187%/205%/220%/234%/249%"
+      ],
+      "effectType": [],
+      "damageType": [
+        "Ultimate (from Skill, scale with Skill)"
+      ],
+      "descTemplate": "When the Main Trekker deals DMG to targets within Cream Domain, triggers Cream Splash, dealing <color=#0abec5>&Param1&</color> of ATK as AoE Ventus Ultimate DMG and triggers ##Ventus Mark#1017#. This effect can only be triggered once per second.",
+      "briefDesc": "When the Main Trekker deals DMG to targets within Cream Domain, triggers Cream Splash and triggers ##Ventus Mark#1017#.",
+      "group": "supportCore",
+      "slot": "support",
+      "isCore": true,
+      "rarity": "core",
+      "rarityNum": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": 516625,
+      "characterId": 166,
+      "name": "Stall Upgrade",
+      "nameCN": "排挡升级",
+      "nameJP": "クリスマステンション",
+      "nameKR": "기어 업",
+      "icon": "16601_Potential_21",
+      "params": [
+        "DMG multiplier",
+        "7.5%/12%/16.5%/21%/25.5%/30%/34.5%/39%/43.5%"
+      ],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "Increases the Attack Range of the charge strikes of Cream Rush (Support Skill). Increases the &Param1& dealt by charge strikes and ##Sherlock#4066# by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases the Attack Range of the Support Skill's charge strikes. Increases the DMG multiplier dealt by charge strikes and ##Sherlock#4066#.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516626,
+      "characterId": 166,
+      "name": "Snowish Blessing",
+      "nameCN": "雪愿赐福",
+      "nameJP": "聖夜の祝福",
+      "nameKR": "크리스마스의 축복",
+      "icon": "Common_Potential_9",
+      "params": [
+        "Skill DMG",
+        "8%/12.8%/17.6%/22.4%/27.2%/32%/33.6%/35.2%/36.8%",
+        5,
+        2
+      ],
+      "effectType": [
+        "ELEMENTTYPE_:(Ventus) Skill DMG"
+      ],
+      "damageType": [],
+      "descTemplate": "When Cream Rush (Support Skill) performs a charge strike, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "briefDesc": "When the Support Skill performs a charge strike, increases Snowish Nazuna's Skill DMG.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516627,
+      "characterId": 166,
+      "name": "Straight to the Heart",
+      "nameCN": "正中甜心",
+      "nameJP": "独占プレゼント",
+      "nameKR": "달콤함 적중",
+      "icon": "16601_Potential_22",
+      "params": [
+        "Skill DMG",
+        "15%/24%/33%/42%/51%/60%/63%/66%/69%"
+      ],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "When Cream Rush (Support Skill) deals DMG to a single target with a charge strike, increases the &Param1& of that hit by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "When the Support Skill's charge strike deals DMG to a single target, increases the Skill DMG of that hit.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516628,
+      "characterId": 166,
+      "name": "Spreading Sweetness",
+      "nameCN": "甜味扩散",
+      "nameJP": "特盛デコレーション",
+      "nameKR": "단맛의 확산",
+      "icon": "16601_Potential_23",
+      "params": [
+        "DMG multiplier",
+        "7.5%/12%/16.5%/21%/25.5%/30%/34.5%/39%/43.5%"
+      ],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "Increases the Attack Range of Cream Domain. Increases the &Param1& dealt by Cream Domain by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases the Attack Range and DMG multiplier of Cream Domain.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516629,
+      "characterId": 166,
+      "name": "Fondant Favor",
+      "nameCN": "偏爱翻糖",
+      "nameJP": "切り札ケーキ",
+      "nameKR": "사탕을 향한 사랑",
+      "icon": "16601_Potential_24",
+      "params": [
+        "Ultimate DMG",
+        "15%/24%/33%/42%/51%/60%/63%/66%/69%"
+      ],
+      "effectType": [],
+      "damageType": [],
+      "descTemplate": "Increases the &Param1& dealt by Cream Domain against elite or higher-tier targets by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases the Ultimate DMG dealt by Cream Domain against elite or higher-tier targets.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516630,
+      "characterId": 166,
+      "name": "A Sweet Breeze",
+      "nameCN": "甜风轻抚",
+      "nameJP": "雪風の加護",
+      "nameKR": "달콤한 바람의 손길",
+      "icon": "Common_Potential_Wind_1",
+      "params": [
+        "Ventus DMG",
+        "6.8%/10.8%/14.9%/18.9%/23%/27%/28.4%/29.7%/31.1%",
+        4,
+        2
+      ],
+      "effectType": [
+        "Ventus DMG (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When any Trekker in the squad triggers ##Ventus Mark#1017#, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.",
+      "briefDesc": "When any Trekker in the squad triggers ##Ventus Mark#1017#, increases Snowish Nazuna's Ventus DMG.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516631,
+      "characterId": 166,
+      "name": "Ensemble in the Snowwind",
+      "nameCN": "雪风中的合奏",
+      "nameJP": "雪風のアンサンブル",
+      "nameKR": "눈보라 속의 합주",
+      "icon": "Common_Potential_18",
+      "params": [
+        "ATK",
+        "6.3%/10%/13.8%/17.5%/21.3%/25%/26.3%/27.5%/28.8%",
+        "Ventus DMG",
+        "5%/8%/11%/14%/17%/20%/21%/22%/23%"
+      ],
+      "effectType": [
+        "ATK (%)",
+        "Ventus DMG (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When all Trekkers in the squad are Ventus Trekkers, increases the squad's &Param1& by <color=#ec6d21>&Param2&</color> and Snowish Nazuna's &Param3& by <color=#ec6d21>&Param4&</color>.",
+      "briefDesc": "When all Trekkers in the squad are Ventus Trekkers, increases the squad's ATK and Snowish Nazuna's Ventus DMG.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "rare",
+      "rarityNum": 1,
+      "maxLevel": 3
+    },
+    {
+      "id": 516632,
+      "characterId": 166,
+      "name": "Blessings Beneath the Snowish Tree",
+      "nameCN": "雪愿树下的祝福",
+      "nameJP": "聖夜の一番星",
+      "nameKR": "트리 아래의 축복",
+      "icon": "Common_Potential_16",
+      "params": [
+        "ATK",
+        "12.5%/20%/27.5%/35%/42.5%/50%/57.5%/65%/72.5%"
+      ],
+      "effectType": [
+        "ATK (%)"
+      ],
+      "damageType": [],
+      "descTemplate": "Increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "Increases Snowish Nazuna's ATK.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": 516633,
+      "characterId": 166,
+      "name": "One-of-a-Kind Star",
+      "nameCN": "独一无二的伴星",
+      "nameJP": "名探偵の助手",
+      "nameKR": "하나뿐인 별",
+      "icon": "Common_Potential_23",
+      "params": [
+        "Ventus DMG",
+        "12%/19.2%/26.4%/33.6%/40.8%/48%/50.4%/52.8%/55.2%"
+      ],
+      "effectType": [
+        "Ventus DMG (base)"
+      ],
+      "damageType": [],
+      "descTemplate": "When there is only 1 Support Trekker in the squad, increases Snowish Nazuna's &Param1& by <color=#ec6d21>&Param2&</color>.",
+      "briefDesc": "When there is only 1 Support Trekker in the squad, increases Snowish Nazuna's Ventus DMG.",
+      "group": "supportNormal",
+      "slot": "support",
+      "isCore": false,
+      "rarity": "common",
+      "rarityNum": 2,
+      "maxLevel": 3
     }
   ]
 }

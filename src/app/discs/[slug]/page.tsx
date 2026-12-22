@@ -21,11 +21,11 @@ import DiscDetailClient, {
 export const ensureStatic = 'navigation';
 
 /**
- * Generate static paths for all 106 Runic Discs in the local dataset.
+ * Generate static paths for all Runic Discs in the local dataset.
  * Supports canonical lowercase slugs and numeric IDs.
  */
 export function generateStaticParams() {
-  const params: { slug: string }[] = [];
+  const params: { slug: string }[] = [{ slug: 'welcome-back' }];
   for (const disc of getAllDiscs()) {
     params.push({ slug: getDiscSlug(disc.name) });
     params.push({ slug: String(disc.id) });

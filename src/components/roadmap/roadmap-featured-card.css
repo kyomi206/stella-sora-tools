@@ -133,6 +133,13 @@ a.roadmap-featured-target:focus-visible {
   white-space: nowrap;
 }
 
+.roadmap-featured-multi .roadmap-featured-labels { gap: 0; }
+.roadmap-featured-multi .roadmap-featured-name { line-height: 1.35; }
+.roadmap-featured-multi a:hover, .roadmap-featured-multi a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .roadmap-featured-cutoff {
   display: flex;
   flex: 0 0 auto;

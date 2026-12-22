@@ -36,7 +36,7 @@ describe('WikiTide Trekker illustrations', () => {
     assert.equal(formatIllustrationVariantLabel('Firefly_Bright_a_02.png', 'Firefly'), 'Bright A');
   });
 
-  it('maps every Trekker in characters.json to at least one *_02.png illustration', () => {
+  it('provides released Trekkers a verified gallery or a local WebP fallback', () => {
     const charactersRaw = JSON.parse(
       fs.readFileSync(path.join(dataDir, 'characters.json'), 'utf8')
     ) as Record<string, { id: number; name: { EN: string } }> | Array<{ id: number; name: { EN: string } }>;
@@ -48,10 +48,11 @@ describe('WikiTide Trekker illustrations', () => {
     assert.ok(characters.length >= 41);
     for (const char of characters) {
       const files = illustrations[String(char.id)];
-      assert.ok(
-        Array.isArray(files) && files.length >= 1,
-        `Missing illustrations for ${char.name.EN} (${char.id})`
-      );
+      if (!files?.length) {
+        const portrait = fs.readFileSync(path.resolve(dataDir, '../../public/trekkers', `${char.id}.webp`));
+        assert.equal(portrait.toString('ascii', 8, 12), 'WEBP', `Missing portrait for ${char.name.EN}`);
+        continue;
+      }
       for (const file of files) {
         assert.match(file, /_02\.png$/);
       }

@@ -57,8 +57,10 @@ export interface RoadmapItem {
   imageUrl?: string;
   artworkUrl?: string;
   bannerTabUrl?: string;
+  rateUp5Star?: RateUpUnit[];
   rateUp4Star?: RateUpUnit[];
   pairedDisc?: PairedDisc;
+  shopFor?: string;
   bannerType?: 'character' | 'disc';
   isDatamined?: boolean;
 }

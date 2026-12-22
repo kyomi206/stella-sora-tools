@@ -4,8 +4,6 @@ import type { SSCharacter } from '../../types/index.ts';
 import type { RoadmapItem } from './types.ts';
 
 const CHARACTERS = charactersJson as Record<string, SSCharacter>;
-const SWEETNESS_PLAY_ID = 'event-riot-of-blooms-dec26';
-const SWEETNESS_SHOP_ID = 'event-sweetness-brewing-shop-dec26';
 
 export interface RoadmapTimelineEntry {
   item: RoadmapItem;
@@ -15,7 +13,7 @@ export interface RoadmapTimelineEntry {
 }
 
 export function isRoadmapShop(item: RoadmapItem): boolean {
-  return item.id === SWEETNESS_SHOP_ID;
+  return Boolean(item.shopFor);
 }
 
 export function getRoadmapTargetHref(item: RoadmapItem): string | undefined {
@@ -47,10 +45,14 @@ function confirmedCompanion(item: RoadmapItem, itemsById: Map<string, RoadmapIte
 
 export function buildRoadmapTimelineEntries(items: RoadmapItem[], schedule = items): RoadmapTimelineEntry[] {
   const itemsById = new Map(items.map((item) => [item.id, item]));
-  const play = schedule.find((item) => item.id === SWEETNESS_PLAY_ID);
-  const shop = schedule.find((item) => item.id === SWEETNESS_SHOP_ID);
-  const linkedShop = play && shop && Date.parse(shop.startDate) === Date.parse(play.startDate) &&
-    Date.parse(shop.endDate) > Date.parse(play.endDate) ? shop : undefined;
+  const allById = new Map(schedule.map((item) => [item.id, item]));
+  const shops = new Map<string, RoadmapItem>();
+  for (const shop of schedule) {
+    const play = shop.shopFor && allById.get(shop.shopFor);
+    if (play && Date.parse(shop.startDate) === Date.parse(play.startDate) && Date.parse(shop.endDate) > Date.parse(play.endDate)) {
+      shops.set(play.id, shop);
+    }
+  }
   const grouped = new Map<string, RoadmapTimelineEntry>();
   const consumed = new Set<string>();
   for (const item of items) {
@@ -63,12 +65,12 @@ export function buildRoadmapTimelineEntries(items: RoadmapItem[], schedule = ite
   return [...new Map(items.flatMap((match) => {
     if (consumed.has(match.id)) return [];
     // A shop match still jumps to its event. Only play time occupies the timeline.
-    const item = isRoadmapShop(match) ? (linkedShop ? play : undefined) : match;
+    const item = match.shopFor ? (shops.has(match.shopFor) ? allById.get(match.shopFor) : undefined) : match;
     if (!item) return [];
     const entry = grouped.get(item.id) ?? {
       item,
       endDate: item.endDate,
-      ...(item.id === SWEETNESS_PLAY_ID && linkedShop ? { shop: linkedShop } : {}),
+      ...(shops.has(item.id) ? { shop: shops.get(item.id) } : {}),
     };
     return [[item.id, entry] as const];
   })).values()];

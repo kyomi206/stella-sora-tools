@@ -24,16 +24,14 @@ export const ensureStatic = 'navigation';
 
 /**
  * Generate static paths for all Trekkers in the local dataset.
- * Supports canonical English names, URL-encoded names, and numeric IDs.
+ * Supply raw names; Next encodes route parameters. Pre-encoding names with spaces
+ * creates a second, double-encoded cache entry that can shadow the canonical page.
  */
 export function generateStaticParams() {
   const list = Object.values(charactersData);
   const params: { name: string }[] = [];
   for (const c of list) {
     params.push({ name: c.name.EN });
-    if (c.name.EN.includes(' ')) {
-      params.push({ name: encodeURIComponent(c.name.EN) });
-    }
     params.push({ name: String(c.id) });
   }
   return params;

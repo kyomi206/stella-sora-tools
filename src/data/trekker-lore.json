@@ -1288,5 +1288,35 @@
       "jp": "村田綾香 (Ayaka Murata)",
       "cn": "苏子芜 (Su Ziwu)"
     }
+  },
+  "166": {
+    "name": "Snowish Nazuna",
+    "profile": "Dressed in her Snowish Festival outfit and wielding a staff that summons sweet treats and gifts, Nazuna is ready to shine alongside her companions on stage this snowy night.",
+    "birthday": "March 3rd",
+    "address": "Petal Bloom Camp, Eastern Forest, Philae Outskirts",
+    "weapon": "Sweet Night's Journey",
+    "experience": "3 years",
+    "style": "Collector",
+    "faction": "Petal Bloom",
+    "skillsText": "Claw Machines, \"Solve Case\"",
+    "voiceActor": {
+      "jp": "Moe Ehara",
+      "cn": "Xie Ying"
+    }
+  },
+  "Snowish Nazuna": {
+    "name": "Snowish Nazuna",
+    "profile": "Dressed in her Snowish Festival outfit and wielding a staff that summons sweet treats and gifts, Nazuna is ready to shine alongside her companions on stage this snowy night.",
+    "birthday": "March 3rd",
+    "address": "Petal Bloom Camp, Eastern Forest, Philae Outskirts",
+    "weapon": "Sweet Night's Journey",
+    "experience": "3 years",
+    "style": "Collector",
+    "faction": "Petal Bloom",
+    "skillsText": "Claw Machines, \"Solve Case\"",
+    "voiceActor": {
+      "jp": "Moe Ehara",
+      "cn": "Xie Ying"
+    }
   }
 }

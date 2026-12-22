@@ -54,20 +54,20 @@ export const GIFT_FAMILIES: Record<
     icon: 'Moon',
     description: 'Moonlit companions, starlight eclipses, and miniature cosmic spheres.',
     lovedCharIds: [111, 113, 115, 121, 123, 125, 126, 132, 134, 140, 155, 159, 161, 162],
-    hatedCharIds: [135, 158],
+    hatedCharIds: [135, 158, 166],
   },
   Dessert: {
     label: 'Dessert & Ice',
     icon: 'IceCream',
     description: 'Sweet Ice Furry, fragrant iced delights, and shaved glacial fruits.',
-    lovedCharIds: [111, 114, 115, 116, 117, 119, 121, 123, 130, 133, 139, 141, 142, 143, 147, 158, 162],
+    lovedCharIds: [111, 114, 115, 116, 117, 119, 121, 123, 130, 133, 139, 141, 142, 143, 147, 158, 162, 166],
     hatedCharIds: [155],
   },
   Photo: {
     label: 'Photo & Media',
     icon: 'Camera',
     description: 'Card photo capturers, reflective twin mirrors, and precision lenses.',
-    lovedCharIds: [103, 115, 118, 132, 134, 135, 137, 141, 142, 156, 157, 159, 161],
+    lovedCharIds: [103, 115, 118, 132, 134, 135, 137, 141, 142, 156, 157, 159, 161, 166],
     hatedCharIds: [133, 143],
   },
   Wind: {
@@ -88,7 +88,7 @@ export const GIFT_FAMILIES: Record<
     label: 'Star & Stage',
     icon: 'Sparkles',
     description: 'Stage badges, emerging broadcast awards, and shining trophies.',
-    lovedCharIds: [103, 107, 114, 135, 140, 141, 142, 145, 147, 149, 158],
+    lovedCharIds: [103, 107, 114, 135, 140, 141, 142, 145, 147, 149, 158, 166],
     hatedCharIds: [110, 119, 130, 139, 144],
   },
 };

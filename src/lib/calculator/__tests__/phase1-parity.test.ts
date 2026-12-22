@@ -25,9 +25,9 @@ const combatDb = characterCombatData as unknown as Record<
 >;
 
 describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
-  it('resolves non-empty 5-tier talents for all 43 Trekkers including Kaede, Leafia and aliases', () => {
+  it('resolves non-empty 5-tier talents for all 44 Trekkers including Kaede, Leafia and aliases', () => {
     const roster = Object.values(characters);
-    assert.equal(roster.length, 43);
+    assert.equal(roster.length, 44);
 
     for (const char of roster) {
       const tiers = getTalentTiers(String(char.id), char.name.EN);
@@ -73,7 +73,7 @@ describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
     assert.ok(!lv90Stats.has('Crit rate%'), 'Lv.90 emblems cannot roll Omni Crit Rate%');
   });
 
-  it('parses all 172 skills across all 43 Trekkers without returning empty results', () => {
+  it('parses all 176 skills across all 44 Trekkers without returning empty results', () => {
     const sources: AbilitySource[] = ['normalAtk', 'skill', 'supportSkill', 'ultimate'];
     let skillCount = 0;
 
@@ -90,7 +90,7 @@ describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
       }
     }
 
-    assert.equal(skillCount, 172);
+    assert.equal(skillCount, 176);
   });
 
   it('extracts multi-part MVs, hits, scaling stats, and ignores buff/duration percentages', () => {
@@ -112,13 +112,13 @@ describe('Phase 1 talent, alias, emblem, and MV parser parity', () => {
       ]
     );
 
-    // 110 Firenze Main Skill: Skill (304% x3), Minion Clone (113.1% x3), Mark (125%)
+    // 110 Firenze Main Skill: Skill (304% x3), Minion Clone (181% x3), Mark (125%)
     const firenzeSkill = parseSkillParts(combatDb['110'].skill, 'skill', 10);
     assert.deepEqual(
       firenzeSkill.map((p) => [p.mvPct, p.hits, p.damageType]),
       [
         [304, 3, 'Skill'],
-        [113.1, 3, 'Minion'],
+        [181, 3, 'Minion'],
         [125, 1, 'Mark'],
       ]
     );

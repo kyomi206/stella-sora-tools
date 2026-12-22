@@ -728,6 +728,39 @@
     "startTime": "2026-10-20T12:00:00+08:00",
     "endTime": "2026-11-10T10:59:59+08:00"
   },
+  "10166": {
+    "id": 10166,
+    "type": "character",
+    "name": "Let Sweet Lights Brighten Your Night!",
+    "icon": "tab_gacha_10166_lang",
+    "rateUp5Star": [
+      {
+        "id": 166,
+        "name": "Snowish Nazuna",
+        "element": "Ventus"
+      },
+      {
+        "id": 158,
+        "name": "Snowish Laru",
+        "element": "Ignis",
+        "history": true
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 120,
+        "name": "Canace",
+        "element": "Ventus"
+      },
+      {
+        "id": 147,
+        "name": "Caramel",
+        "element": "Umbra"
+      }
+    ],
+    "startTime": "2026-12-22T12:00:00+08:00",
+    "endTime": "2027-01-12T10:59:59+08:00"
+  },
   "11110": {
     "id": 11110,
     "type": "character",
@@ -836,6 +869,33 @@
     "startTime": "2026-06-16T12:00:00+08:00",
     "endTime": "2026-07-07T03:59:59+08:00"
   },
+  "11130": {
+    "id": 11130,
+    "type": "character",
+    "name": "Heartfelt Messages, Delivered on Time",
+    "icon": "tab_gacha_11130_lang",
+    "rateUp5Star": [
+      {
+        "id": 130,
+        "name": "Donna",
+        "element": "Aqua"
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 127,
+        "name": "Teresa",
+        "element": "Aqua"
+      },
+      {
+        "id": 118,
+        "name": "Coronis",
+        "element": "Umbra"
+      }
+    ],
+    "startTime": "2026-12-22T12:00:00+08:00",
+    "endTime": "2027-01-05T10:59:59+08:00"
+  },
   "11133": {
     "id": 11133,
     "type": "character",
@@ -889,6 +949,33 @@
     ],
     "startTime": "2026-09-01T12:00:00+08:00",
     "endTime": "2026-09-22T10:59:59+08:00"
+  },
+  "11140": {
+    "id": 11140,
+    "type": "character",
+    "name": "The Ultimate Answer",
+    "icon": "tab_gacha_11140_lang",
+    "rateUp5Star": [
+      {
+        "id": 140,
+        "name": "Sparkla",
+        "element": "Terra"
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 116,
+        "name": "Ridge",
+        "element": "Terra"
+      },
+      {
+        "id": 108,
+        "name": "Kasimira",
+        "element": "Ignis"
+      }
+    ],
+    "startTime": "2027-01-05T12:00:00+08:00",
+    "endTime": "2027-01-19T10:59:59+08:00"
   },
   "11141": {
     "id": 11141,
@@ -1727,6 +1814,39 @@
     "startTime": "2026-10-20T12:00:00+08:00",
     "endTime": "2026-11-10T10:59:59+08:00"
   },
+  "20166": {
+    "id": 20166,
+    "type": "disc",
+    "name": "Catch the Brightest Snowish Star!",
+    "icon": "tab_gacha_20166_lang",
+    "rateUp5Star": [
+      {
+        "id": 214072,
+        "name": "Starlight in My Palm",
+        "element": "Ventus"
+      },
+      {
+        "id": 214048,
+        "name": "Snowy Night Surprise",
+        "element": "Ignis",
+        "history": true
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 213008,
+        "name": "Tranquil Retreat",
+        "element": "Ventus"
+      },
+      {
+        "id": 213012,
+        "name": "Starry Night Ode",
+        "element": "Umbra"
+      }
+    ],
+    "startTime": "2026-12-22T12:00:00+08:00",
+    "endTime": "2027-01-12T10:59:59+08:00"
+  },
   "21110": {
     "id": 21110,
     "type": "disc",
@@ -1835,6 +1955,33 @@
     "startTime": "2026-06-16T12:00:00+08:00",
     "endTime": "2026-07-07T03:59:59+08:00"
   },
+  "21130": {
+    "id": 21130,
+    "type": "disc",
+    "name": "Joy Sets Sail, Wishes Aloft",
+    "icon": "tab_gacha_21130_lang",
+    "rateUp5Star": [
+      {
+        "id": 214008,
+        "name": "Soaring Blue",
+        "element": "Aqua"
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 213010,
+        "name": "Steam Syndrome",
+        "element": "Aqua"
+      },
+      {
+        "id": 213011,
+        "name": "Meow Rhythm",
+        "element": "Umbra"
+      }
+    ],
+    "startTime": "2026-12-22T12:00:00+08:00",
+    "endTime": "2027-01-05T10:59:59+08:00"
+  },
   "21133": {
     "id": 21133,
     "type": "disc",
@@ -1888,6 +2035,33 @@
     ],
     "startTime": "2026-09-01T12:00:00+08:00",
     "endTime": "2026-09-22T10:59:59+08:00"
+  },
+  "21140": {
+    "id": 21140,
+    "type": "disc",
+    "name": "Brilliant Ideas, Crafted by Hand",
+    "icon": "tab_gacha_21140_lang",
+    "rateUp5Star": [
+      {
+        "id": 214054,
+        "name": "Little Paradise",
+        "element": "Terra"
+      }
+    ],
+    "rateUp4Star": [
+      {
+        "id": 213013,
+        "name": "Leaf Her to Me",
+        "element": "Terra"
+      },
+      {
+        "id": 213003,
+        "name": "Scorching Night's End",
+        "element": "Ignis"
+      }
+    ],
+    "startTime": "2027-01-05T12:00:00+08:00",
+    "endTime": "2027-01-19T10:59:59+08:00"
   },
   "21141": {
     "id": 21141,

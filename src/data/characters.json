@@ -600,5 +600,19 @@
     "element": "Lux",
     "class": "Vanguard",
     "attackType": "Melee"
+  },
+  "166": {
+    "id": 166,
+    "name": {
+      "EN": "Snowish Nazuna",
+      "KR": "나즈나(이브)",
+      "JP": "ナズナ（聖夜）",
+      "CN": "小禾（圣夜）",
+      "TW": "聖夜小禾"
+    },
+    "star": 5,
+    "element": "Ventus",
+    "class": "Vanguard",
+    "attackType": "Ranged"
   }
 }

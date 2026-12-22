@@ -71,3 +71,33 @@ test('Version 2.2 keeps event play, reward exchange and recruitment deadlines se
     assert.equal(activeAt(id, '2026-12-22T10:00:00+07:00'), false);
   }
 });
+
+test('December 2026 Global data separates Shadow Siege, Boss Blitz, celebration missions and bonus trials', () => {
+  const items = new Map(getMergedRoadmapItems().map((item) => [item.id, item]));
+  const siege = items.get('event-shadow-siege-s7-dec26')!;
+  assert.equal(Date.parse(siege.startDate), Date.parse('2026-12-01T04:00:00+08:00'));
+  assert.equal(Date.parse(siege.endDate), Date.parse('2027-01-01T03:59:59+08:00'));
+  assert.match(siege.subtitle!, /Whirling Thunder Claw, Fluffy Knight of Order, Blazing Space Walker/);
+  const blitz = items.get('blitz-s14-dec26')!;
+  assert.deepEqual(blitz.mechanics?.map((m) => m.name), [
+    'Bounty: Sealing Tower of Sand', 'Sinbane Bulwark', 'Bounty: Pearl Cascade', 'Fused Wick Rupture',
+  ]);
+  assert.equal(Date.parse(blitz.endDate), Date.parse('2027-01-01T03:00:00+08:00'));
+  assert.equal(Date.parse(items.get('event-chaton-rerun-dec26')!.endDate), Date.parse('2026-12-18T10:59:59+08:00'));
+  assert.match(items.get('event-urgent-bounty-dec26')!.description!, /Skill Trials and Emblem Trials share a daily allowance of 8/);
+});
+
+test('2.3 EN window keeps the festival playable cutoff separate from exchange and featured reruns', () => {
+  const data = new Map(getMergedRoadmapItems().map(i => [i.id, i]));
+  const play = data.get('event-snowy-night-duel-dec26')!;
+  const shop = data.get('event-snowy-night-duel-shop-dec26')!;
+  assert.equal(Date.parse(play.endDate), Date.parse('2027-01-05T03:00:00+07:00') - 1000);
+  assert.equal(Date.parse(shop.endDate), Date.parse('2027-01-12T10:00:00+07:00') - 1000);
+  assert.equal(Date.parse(data.get('event-cookie-house-dec26')!.endDate), Date.parse(play.endDate));
+  assert.equal(data.get('banner-gacha-10166')!.rateUp5Star?.length, 2);
+  assert.match(data.get('banner-gacha-10166')!.title, /Snowish Nazuna.*Snowish Laru/);
+  assert.match(data.get('banner-gacha-20166')!.title, /Starlight in My Palm.*Snowy Night Surprise/);
+  assert.equal(data.get('event-shadow-siege-s8-jan27')!.startDate, '2027-01-01T04:00:00+08:00');
+  assert.match(data.get('event-shadow-siege-s8-jan27')!.subtitle!, /Gale Owl, Ablaze Hunter, Oppressor of Torrents/);
+  assert.match(data.get('cataclysm-p20-dec26')!.description!, /Ventus and Terra/);
+});

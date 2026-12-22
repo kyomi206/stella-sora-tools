@@ -57,6 +57,7 @@ export interface SSPotentialFull {
   icon: string;
   descTemplate: string;
   briefDesc?: string;
+  energyLimit?: number;
   params: (string | number)[];
   maxLevel: number;
   effectType?: string[];

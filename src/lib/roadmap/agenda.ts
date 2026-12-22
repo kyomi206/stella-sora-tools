@@ -23,7 +23,7 @@ export function getRoadmapAgendaKind(item: RoadmapItem) {
     case 'banners': return item.bannerType === 'disc' ? 'Runic Disc banner' : 'Trekker banner';
     case 'bossBlitz': return 'Boss Blitz';
     case 'cataclysm': return 'Cataclysm Survivor';
-    case 'mainStory': return 'Main Story';
+    case 'mainStory': return 'Story release';
     case 'events':
       if (item.subtitle === 'Reward exchange only') return 'Reward exchange';
       if (item.subtitle?.startsWith('Playable event')) return 'Playable event';

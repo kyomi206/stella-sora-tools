@@ -1,3 +1,4 @@
+import { getDiscOutfitIconUrl } from '../../data/notes.ts';
 import type {
   RoadmapItem,
   RawGachaItem,
@@ -86,7 +87,9 @@ export const DISC_NAME_BY_ID: Record<number, string> = {
   214068: 'Beneath Billowing Sails',
   214069: 'Emergency Evacuation',
   214070: 'Labor of Love',
-  214071: 'Welcome Back',
+  214071: 'Welcome Home',
+  214072: 'Starlight in My Palm',
+  214073: 'Curtain Call',
 };
 
 export function formatDiscWikiName(name: string): string {
@@ -250,6 +253,11 @@ export function getWikiTideAssetUrl(filename: string): string {
 
 const SSASSETS = 'https://raw.githubusercontent.com/AutumnVN/ssassets/refs/heads/main/export/assets/assetbundles';
 
+// The patch's new / renamed discs have game-client art before wiki caches catch up.
+const PATCH_DISC_ASSETS = new Map(Object.entries(DISC_NAME_BY_ID)
+  .filter(([id]) => Number(id) >= 214071)
+  .map(([id, name]) => [name, Number(id)] as const));
+
 /**
  * Returns the direct static WikiTide CDN URL for a disc's icon.
  * (e.g. https://static.wikitide.net/stellasorawiki/6/69/Disc_icon_Stellar_Destination.png)
@@ -264,6 +272,8 @@ export function getDiscIconUrl(discIdentifier?: string | number): string {
     discName = DISC_NAME_BY_ID[normId] || '';
   }
   if (!discName) return '';
+  const assetId = PATCH_DISC_ASSETS.get(discName);
+  if (assetId) return getDiscOutfitIconUrl(assetId, 'a');
   return getWikiTideAssetUrl(`Disc_icon_${formatDiscWikiName(discName)}.png`);
 }
 
@@ -281,6 +291,8 @@ export function getDiscArtworkUrl(discIdentifier?: string | number): string {
     discName = DISC_NAME_BY_ID[normId] || '';
   }
   if (!discName) return '';
+  const assetId = PATCH_DISC_ASSETS.get(discName);
+  if (assetId) return getDiscOutfitIconUrl(assetId);
   return getWikiTideAssetUrl(`Disc_${formatDiscWikiName(discName)}.png`);
 }
 
@@ -336,19 +348,16 @@ export function formatRoadmapRemainingTime(
 export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): RoadmapItem[] {
   const gachaList = Object.values(rawGacha);
   
-  // Index disc banners by "startTime_endTime" to match companion discs to character banners
-  const discsByTime = new Map<string, RawGachaItem>();
-  for (const item of gachaList) {
-    if (item.type === 'disc') {
-      discsByTime.set(`${item.startTime}_${item.endTime}`, item);
-    }
-  }
-
   const items: RoadmapItem[] = [];
 
   for (const item of gachaList) {
     const isChar = item.type === 'character';
-    const primary5Star = item.rateUp5Star?.[0];
+    const rateUp5Star = (item.rateUp5Star ?? []).map((unit) => ({
+      ...unit,
+      name: isChar ? cleanCharacterName(unit.name, unit.id) : unit.name,
+    }));
+    const primary5Star = rateUp5Star[0];
+    const featuredNames = rateUp5Star.map((unit) => unit.name).join(' / ');
     const characterId = isChar ? primary5Star?.id : undefined;
     const characterName = isChar && primary5Star ? cleanCharacterName(primary5Star.name, primary5Star.id) : undefined;
     const element = primary5Star?.element as ElementType | undefined;
@@ -356,8 +365,8 @@ export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): R
 
     let pairedDisc: RoadmapItem['pairedDisc'] | undefined;
     if (isChar) {
-      const matchDisc = discsByTime.get(`${item.startTime}_${item.endTime}`);
-      if (matchDisc) {
+      const matchDisc = rawGacha[String(item.id + 10000)];
+      if (matchDisc?.type === 'disc' && matchDisc.startTime === item.startTime && matchDisc.endTime === item.endTime) {
         const disc5Star = matchDisc.rateUp5Star?.[0];
         const discName = disc5Star?.name;
         const discTabUrl = matchDisc.icon ? getGachaBannerTabUrl(matchDisc.icon) : undefined;
@@ -366,7 +375,7 @@ export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): R
         pairedDisc = {
           id: matchDisc.id,
           name: matchDisc.name,
-          discName,
+          discName: matchDisc.rateUp5Star?.map((unit) => unit.name).join(' / '),
           element: disc5Star?.element,
           imageUrl: discIconUrl || discTabUrl,
           artworkUrl: discArtworkUrl,
@@ -390,13 +399,10 @@ export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): R
       ? (getDiscArtworkUrl(discName || discId) || bannerTabUrl)
       : undefined;
 
-    const title = isChar
-      ? (characterName ? `${characterName} - ${item.name}` : item.name)
-      : (discName ? `${discName} - ${item.name}` : `[Disc] ${item.name}`);
-
-    const subtitle = isChar
-      ? (primary5Star ? `5★ ${primary5Star.element || 'Featured'} Trekker Recruitment` : 'Recruitment Pool')
-      : (disc5Star ? `5★ ${disc5Star.element || 'Featured'} Signature Disc Recruitment` : 'Featured 5★ Runic Disc Pool');
+    const title = featuredNames ? `${featuredNames} - ${item.name}` : item.name;
+    const subtitle = rateUp5Star.length > 1
+      ? (isChar ? 'Dual featured Trekker recruitment' : 'Dual featured Runic Disc recruitment')
+      : (isChar ? 'Featured Trekker recruitment' : 'Featured Runic Disc recruitment');
 
     const badge = isChar ? 'RATE UP' : 'RUNIC DISC';
 
@@ -406,16 +412,12 @@ export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): R
     }));
 
     const rewards: string[] = [];
-    if (primary5Star) {
-      rewards.push(`Featured 5★ ${primary5Star.name}`);
-    }
-    if (rateUp4Star && rateUp4Star.length > 0) {
+    if (featuredNames) rewards.push(`Featured 5★: ${featuredNames}`);
+    if (rateUp4Star?.length) {
       rewards.push(`Rate-Up 4★: ${rateUp4Star.map((u) => u.name).join(', ')}`);
     }
-    if (pairedDisc?.discName) {
-      rewards.push(`Signature Disc: ${pairedDisc.discName}`);
-    }
-    rewards.push('Hard Pity: 160 Pulls');
+    if (pairedDisc?.discName) rewards.push(`Featured Runic Disc: ${pairedDisc.discName}`);
+    if (item.id === 10166) rewards.push('After 120 recruits, select one featured 5★ Trekker once.');
 
     items.push({
       id: `banner-gacha-${item.id}`,
@@ -431,10 +433,9 @@ export function transformGachaBanners(rawGacha: Record<string, RawGachaItem>): R
       discId,
       discName,
       element,
-      description: isChar
-        ? `Official limited recruitment banner for 5★ ${characterName || 'Trekker'}. Includes guaranteed 5★ spark at 160 pulls and featured 4★ rate-up Trekkers.`
-        : `Featured Runic Disc recruitment banner featuring 5★ "${discName || item.name}". Includes rate-up pull rates and companion pity.`,
+      description: `${isChar ? 'Trekker' : 'Runic Disc'} recruitment featuring ${featuredNames || item.name}.`,
       rewards,
+      rateUp5Star,
       rateUp4Star,
       pairedDisc,
       bannerType: item.type === 'disc' ? 'disc' : 'character',

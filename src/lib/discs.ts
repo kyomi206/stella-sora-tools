@@ -49,6 +49,9 @@ const DISC_BY_SLUG = new Map<string, SSDisc>(
   ALL_DISCS_SORTED.map((d) => [getDiscSlug(d.name), d])
 );
 
+// The Global 2.3 localization renamed this disc. Keep saved links working.
+DISC_BY_SLUG.set('welcome-back', discsMap['214071']);
+
 const EXCLUSIVE_BY_TREKKER_ID = new Map<number, ExclusiveDiscBannerInfo>();
 const EXCLUSIVE_BY_DISC_ID = new Map<number, ExclusiveDiscBannerInfo>();
 

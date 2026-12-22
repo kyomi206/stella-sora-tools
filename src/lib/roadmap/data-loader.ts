@@ -38,23 +38,17 @@ export function getMergedRoadmapItems(): RoadmapItem[] {
     .filter((item) => item.category !== 'banners')
     .map((item) => {
       if (item.category === 'bossBlitz') {
-        const matchBoss = blitzBossList.find(
-          (b) =>
-            b.name.toLowerCase() === item.title.toLowerCase() ||
-            (item.bossName && item.bossName.toLowerCase().includes(b.name.toLowerCase())) ||
-            (item.subtitle && b.name.toLowerCase().includes(item.subtitle.toLowerCase()))
-        );
-        if (matchBoss) {
+        // A boss can return with different mechanics. Match both season and name.
+        const season = Number(item.badge?.match(/^SEASON (\d+)$/)?.[1]);
+        const names = item.bossName?.split(' / ') ?? [];
+        const bosses = blitzBossList.filter((boss) => boss.season === season && names.includes(boss.name));
+        if (bosses.length) {
           return {
             ...item,
-            bossResist: item.bossResist ?? matchBoss.resistTo,
-            mechanics: matchBoss.mechanic?.filter((m) => m.name !== '!NONEED!').map((m) => ({
-              name: m.name,
-              desc: m.desc,
-              descCN: m.descCN,
-              descJP: m.descJP,
-              icon: m.icon,
-            })),
+            bossResist: item.bossResist ?? bosses.map((boss) => boss.resistTo).filter(Boolean).join(' / '),
+            mechanics: bosses.flatMap((boss) => (boss.mechanic ?? [])
+              .filter((m) => m.name !== '!NONEED!')
+              .map((m) => ({ name: m.name, desc: m.desc, descCN: m.descCN, descJP: m.descJP, icon: m.icon }))),
           };
         }
       }

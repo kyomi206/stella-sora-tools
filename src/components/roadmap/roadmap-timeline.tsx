@@ -376,7 +376,7 @@ const MainStoryPin = memo(function MainStoryPin({ item, left, top, timezone, isS
       {/* Stacked text */}
       <div className="flex flex-col min-w-0">
         <span className="text-[11px] font-semibold text-sky-700 dark:text-sky-400 leading-none">
-          Main story
+          Story release
         </span>
         <div className="flex items-center gap-1.5 mt-1">
           <span className="text-xs font-bold text-slate-900 whitespace-nowrap leading-snug group-hover:text-sky-800 transition-colors">

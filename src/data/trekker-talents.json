@@ -5881,5 +5881,142 @@
         }
       ]
     }
+  ],
+  "166": [
+    {
+      "tier": 1,
+      "name": "A Light in the Winter Night",
+      "desc": "Increases the chance of triggering Sherlock Tour in Wish to the Sky (Potential) to <color=#0abec5>99%</color>. When any Trekker in the squad triggers ##Ventus Mark#1017#, increases Snowish Nazuna's Crit DMG by <color=#0abec5>30%</color> for 10s.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "120"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1380"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Ventus DMG",
+          "value": "3%"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "A Truth That Can't Be Hidden",
+      "desc": "Increases Snowish Nazuna's Main Charge Efficiency by <color=#0abec5>30%</color>. Increases the DMG multiplier of Snowish Bells by <color=#0abec5>22%</color> and Cream Missiles by <color=#0abec5>28%</color>.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "120"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1380"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Ventus DMG",
+          "value": "3%"
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "Little Sweetheart",
+      "desc": "When Snowish Nazuna deals Skill DMG to a target, increases her Skill DMG by <color=#0abec5>33%</color> and Ultimate DMG by <color=#0abec5>28%</color> for 15s.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "120"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1380"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Ventus DMG",
+          "value": "3%"
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "name": "Snowy Night Detective",
+      "desc": "When a Support Trekker is on the battlefield, increases the DMG multipliers of Sherlock Slam and Sweet Pincer Attack by <color=#0abec5>30%</color>.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "120"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1380"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Ventus DMG",
+          "value": "3%"
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "name": "Star of the Show",
+      "desc": "Increases Snowish Nazuna's DMG multiplier against elite or higher-tier targets by <color=#0abec5>22.5%</color>.",
+      "statBonuses": [
+        {
+          "stat": "Base ATK",
+          "value": "120"
+        },
+        {
+          "stat": "Base DEF",
+          "value": "20"
+        },
+        {
+          "stat": "Base HP",
+          "value": "1380"
+        },
+        {
+          "stat": "ATK",
+          "value": "3%"
+        },
+        {
+          "stat": "Ventus DMG",
+          "value": "3%"
+        }
+      ]
+    }
   ]
 }
